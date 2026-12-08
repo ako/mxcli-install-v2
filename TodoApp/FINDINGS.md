@@ -108,3 +108,34 @@ Surprises met while building this app, and how each was verified.
 - **Give `--plans` only the measurement's log lines.** Otherwise the seed's own 6-second INSERT
   is listed as the slowest plan (ako/mxcli#2939). When no journey statement reaches the threshold, the page
   says "no Postgres log given" although one was given (ako/mxcli#2940).
+
+## The same upgrade with Mendix CLI v2 (mendix 0.0.6-beta)
+
+Tried on scratch copies of the 9.24 and 10.24 versions from git. The project in this repo
+was not changed.
+
+- **One-step conversion**: `mendix convert -p --to 11.17` took the 9.24 project straight to
+  11.17 in 8 s, running the 10.x and 11.x conversion stages, with a dry run, a backup and a
+  conversion log. The 10.24 project converted the same way. Official `mx check` 11.17
+  accepts both.
+- **Its schema hash differs from Mendix's own tools'**: v2 writes
+  `{SHA256}it82zwGFeH2mKcRIvREsMZdSl225aNbaUJK0O/oWbuY=` (a blank v2 project carries the same
+  hash), while mxbuild 11.17.0 writes `{SHA256}nocVe9…`. mxcli's upgrade skill compares exactly
+  this hash, so it would read a v2-converted project as not converted.
+- **Settings mxcli cannot write**: `(set-setting! 'enableNewStringBehavior #t)` and
+  `'javaMajorVersion "25"` (Scheme). With the new string behaviour on, all 10 microflow tests
+  and 11 browser checks still pass. v2 has no setting for the React client: its skill leaves
+  that move to Studio Pro.
+- **Marketplace modules**: v2 cannot download (mxcli fetched the .mpk files). `module-import`
+  refuses an MPR v1 project with "Save once to convert this project to 11.17.0 (MPR v2)" even
+  though it is already 11.17, so the copy had to go to MPR v2 first. The three-way `update` then
+  refused the 9.0-era modules ("package ID … does not match"), so they were replaced, like
+  mxcli's `--no-baseline`.
+- **Widgets**: the project-wide `update-widgets` skips Marketplace modules. `(update-widgets!
+  'Module)` per module fixed 21 CE0463, but not the 7 in Atlas_Web_Content's **page templates**.
+  v2's own check does not report those, so it said "No errors found", but MxBuild refused to
+  build, and `mendix run-app` stopped with those 7 errors.
+- **Hybrid result**: after `mxcli fix widgets` on v2's output (the project stays MPR v2), official
+  mx check gives 0 errors, the microflow tests pass 10/10 and the browser test 11/11.
+- **No v2 equivalent** of mxcli's test runner, browser-test setup, lint, reports, or MDL scripts
+  for the model. v2 edits through Scheme instead.
