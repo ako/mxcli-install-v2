@@ -2,7 +2,7 @@
   "kind": "readiness",
   "schema": 1,
   "project": "TodoApp",
-  "generated": "2026-12-08 09:46",
+  "generated": "2026-12-08 10:04",
   "mxcli": "nightly-20261207-faa12782f",
   "method": [
     "Rolled up from the other reports' JSON, as `mxcli report all` writes them (or run for this page): quality (with Mendix's consistency check), release, dependencies, configuration, security, tests, traceability, performance, UI and architecture. Each item names the report it came from; open that report for the evidence.",
@@ -164,8 +164,7 @@
       },
       {
         "kind": "performance",
-        "assessed": false,
-        "note": "not given: no journeys were measured",
+        "assessed": true,
         "decides": false
       },
       {

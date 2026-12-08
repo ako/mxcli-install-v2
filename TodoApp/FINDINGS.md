@@ -94,3 +94,16 @@ Surprises met while building this app, and how each was verified.
 - **Measuring more pages raised the readiness risk count (3 → 18)**: nearly all of the new
   findings are in the Administration module's own pages (Data Grid filters, contrast,
   reflow). The one left on the Todo page is focus visibility on the navbar's language selector.
+
+## Performance at production volume
+
+- **Measured on 1,002,024 tasks** (tests/perf/): every step's median is under 100 ms of server
+  time and 15 ms of database time. Opening the list is the slowest step, at 91 ms server
+  time and 10 queries. The list query uses the owner index Mendix creates for `System.owner`
+  (`idx_todo$task_system$owner`), then sorts the user's rows in memory: 1 ms for 2,015 rows.
+  Report: docs/reports/performance.html.
+- **`auto_explain` settings cannot be set before the module is loaded**: `ALTER SYSTEM SET
+  auto_explain.*` fails until `shared_preload_libraries` includes it and Postgres has restarted.
+- **Give `--plans` only the measurement's log lines.** Otherwise the seed's own 6-second INSERT
+  is listed as the slowest plan. When no journey statement reaches the threshold, the page
+  says "no Postgres log given" although one was given.

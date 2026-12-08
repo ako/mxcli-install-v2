@@ -77,7 +77,7 @@ svg text{fill:var(--fg);font:11px var(--mono)}svg .muted{fill:var(--muted)}
 </head>
 <body>
 <main>
-<header class="top"><nav class="reports"><a href="index.html">Overview</a><a href="readiness.html">Readiness</a><a href="quality.html">Quality score</a><a href="architecture.html">Architecture</a><a href="security.html">Security</a><a href="configuration.html">Configuration</a><a href="dependencies.html">Dependencies</a><a href="tests.html" aria-current="page">Tests</a><a href="release.html">Release</a><a href="ui.html">UI</a><a href="map.html">Software map</a></nav><span class="eyebrow">TodoApp · Tests · 2026-12-08</span><h1>Tests</h1><p class="lede">What the tests check, whether they passed, and which microflows they reach</p></header>
+<header class="top"><nav class="reports"><a href="index.html">Overview</a><a href="readiness.html">Readiness</a><a href="quality.html">Quality score</a><a href="architecture.html">Architecture</a><a href="security.html">Security</a><a href="configuration.html">Configuration</a><a href="dependencies.html">Dependencies</a><a href="tests.html" aria-current="page">Tests</a><a href="performance.html">Performance</a><a href="release.html">Release</a><a href="ui.html">UI</a><a href="map.html">Software map</a></nav><span class="eyebrow">TodoApp · Tests · 2026-12-08</span><h1>Tests</h1><p class="lede">What the tests check, whether they passed, and which microflows they reach</p></header>
 <section class="kpis"><div class="kpi good"><span class="v">10/10</span><span class="l">microflow tests passed</span><span class="n">10 checks</span></div><div class="kpi"><span class="v">0/0</span><span class="l">journeys passed</span><span class="n">0 checks</span></div><div class="kpi"><span class="v">56%</span><span class="l">microflows reached</span><span class="n">5 of 9</span></div><div class="kpi"><span class="v">0</span><span class="l">startup or scheduled only</span></div><div class="kpi warn"><span class="v">4</span><span class="l">reached by neither</span></div></section>
 <nav class="toc"><ol><li><a href="#coverage">Microflow coverage per module</a></li><li><a href="#tests">Microflow tests</a></li><li><a href="#journeys">Browser journeys</a></li><li><a href="#gaps">Gaps</a></li><li><a href="#method">How this was measured</a></li><li><a href="#limits">What this does not cover</a></li></ol></nav>
 <section id="coverage"><h2>Microflow coverage per module</h2>
@@ -106,7 +106,7 @@ svg text{fill:var(--fg);font:11px var(--mono)}svg .muted{fill:var(--muted)}
 <section id="limits"><h2>What this does not cover</h2>
 <ul><li>Static reach overstates: a microflow that a test enters may have branches no test takes. &#34;Reached&#34; means entered, not exercised.</li><li>Nanoflows and page logic are not counted. A page whose data source is a database query runs no microflow, so journeys cannot be seen to reach it through spans.</li><li>Microflows called from Java actions are invisible to the call graph (ako/mxcli#1819), so static reach misses them; runtime reach does not.</li><li>Entity event handlers a test triggers by committing are not followed statically.</li><li>Journeys consume seed data. A run on a database earlier runs used can stop on its own precondition; the database state is stated above when the journey log records it.</li></ul>
 </section>
-<footer>Generated 2026-12-08 09:46 by mxcli nightly-20261207-faa12782f</footer>
+<footer>Generated 2026-12-08 10:04 by mxcli nightly-20261207-faa12782f</footer>
 </main>
 </body>
 </html>

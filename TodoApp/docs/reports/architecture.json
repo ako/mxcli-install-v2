@@ -2,7 +2,7 @@
   "kind": "architecture",
   "schema": 1,
   "project": "TodoApp",
-  "generated": "2026-12-08 09:46",
+  "generated": "2026-12-08 10:04",
   "mxcli": "nightly-20261207-faa12782f",
   "method": [
     "Every number is read from the mxcli catalog (`refresh catalog full`, plus the `communities` pass for clusters, layers and centrality). Each section is a query over `CATALOG.REFS` or a `CATALOG.GRAPH_*` view and can be re-run by hand.",

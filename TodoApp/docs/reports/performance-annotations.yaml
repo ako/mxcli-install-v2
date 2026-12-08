@@ -1,0 +1,23 @@
+title: Performance at production volume
+summary: >-
+  Measured on 1,002,024 tasks (2,015 of the measured user's, 2,000 other owners with 500
+  each), seeded relative to today by tests/perf/seed.sql. Every step's median is under
+  100 ms of server time and 15 ms of database time. The list query finds the user's rows
+  through the owner index Mendix creates for System.owner and sorts them in memory: EXPLAIN
+  ANALYZE gave 1 ms for 2,015 rows and 5 ms for a 500-row owner whose blocks were not cached.
+  No statement reached auto_explain's 20 ms threshold during the journeys.
+items:
+  "finding:F1":
+    name: "No step needs a fix at this volume"
+    status: accepted
+    note: >-
+      Opening the list is the slowest step (91 ms server, 10 queries). The largest single
+      part is Atlas_Core.DS_Account_CurrentUser (17 ms), which the layout's account widget calls.
+  "step:Todo list / 1 open the list": {finding: F1}
+  "step:Todo list / 2 open the new-task popup": {finding: F1}
+  "step:Todo list / 3 save the new task": {finding: F1}
+  "step:Todo list / 4 mark the first task done": {finding: F1}
+  "step:Todo list / 5 edit the first task": {finding: F1}
+  "step:Todo list / 6 delete the first task": {finding: F1}
+recommendations:
+  - "Re-measure if a user can hold tens of thousands of tasks: the per-user sort then grows with the user's task count, and an index on (owner, IsDone, DueDate) is not possible because a Mendix index cannot include System.owner."

@@ -77,7 +77,7 @@ svg text{fill:var(--fg);font:11px var(--mono)}svg .muted{fill:var(--muted)}
 </head>
 <body>
 <main>
-<header class="top"><nav class="reports"><a href="index.html">Overview</a><a href="readiness.html">Readiness</a><a href="quality.html">Quality score</a><a href="architecture.html">Architecture</a><a href="security.html">Security</a><a href="configuration.html">Configuration</a><a href="dependencies.html">Dependencies</a><a href="tests.html">Tests</a><a href="release.html" aria-current="page">Release</a><a href="ui.html">UI</a><a href="map.html">Software map</a></nav><span class="eyebrow">TodoApp · Release · 2026-12-08</span><h1>Release data impact</h1><p class="lede">What deploying this model does to the data in production</p></header>
+<header class="top"><nav class="reports"><a href="index.html">Overview</a><a href="readiness.html">Readiness</a><a href="quality.html">Quality score</a><a href="architecture.html">Architecture</a><a href="security.html">Security</a><a href="configuration.html">Configuration</a><a href="dependencies.html">Dependencies</a><a href="tests.html">Tests</a><a href="performance.html">Performance</a><a href="release.html" aria-current="page">Release</a><a href="ui.html">UI</a><a href="map.html">Software map</a></nav><span class="eyebrow">TodoApp · Release · 2026-12-08</span><h1>Release data impact</h1><p class="lede">What deploying this model does to the data in production</p></header>
 <section class="kpis"><div class="kpi good"><span class="v">0</span><span class="l">destroys</span></div><div class="kpi good"><span class="v">0</span><span class="l">verify</span></div><div class="kpi"><span class="v">0</span><span class="l">migrates</span></div><div class="kpi"><span class="v">0</span><span class="l">adds</span></div><div class="kpi"><span class="v">2</span><span class="l">tables deployed</span></div></section>
 <nav class="toc"><ol><li><a href="#verdict">Verdict</a></li><li><a href="#destroys">Destroys data</a></li><li><a href="#verify">Verify on a copy of production</a></li><li><a href="#migrates">Migrates, rows kept</a></li><li><a href="#adds">Adds</a></li><li><a href="#method">How this was measured</a></li><li><a href="#limits">What this does not cover</a></li></ol></nav>
 <section id="verdict"><h2>Verdict</h2>
@@ -105,7 +105,7 @@ svg text{fill:var(--fg);font:11px var(--mono)}svg .muted{fill:var(--muted)}
 <section id="limits"><h2>What this does not cover</h2>
 <ul><li>It compares two models, not a model with a database: --against must be what is deployed. A database that has drifted from its model is not seen.</li><li>Enumeration values removed or renamed, and changed default values, are not compared: rows keep values the new model may not know.</li><li>Indexes, validation rules and access rules have no stored data behind them and are not compared.</li><li>Type conversions are listed as verify because what the runtime does with them has not been measured; try the deploy on a copy of production before trusting one.</li></ul>
 </section>
-<footer>Generated 2026-12-08 09:46 by mxcli nightly-20261207-faa12782f</footer>
+<footer>Generated 2026-12-08 10:04 by mxcli nightly-20261207-faa12782f</footer>
 </main>
 </body>
 </html>

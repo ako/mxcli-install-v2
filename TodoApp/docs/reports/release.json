@@ -2,7 +2,7 @@
   "kind": "release",
   "schema": 1,
   "project": "TodoApp",
-  "generated": "2026-12-08 09:46",
+  "generated": "2026-12-08 10:04",
   "mxcli": "nightly-20261207-faa12782f",
   "method": [
     "Both models are read from their stored form: each persistent entity, attribute and association with its GUID. External entities and calculated attributes have no table or column and are left out.",

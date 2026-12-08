@@ -1,0 +1,931 @@
+{
+  "kind": "performance",
+  "schema": 1,
+  "project": "TodoApp",
+  "generated": "2026-12-08 10:03",
+  "mxcli": "nightly-20261207-faa12782f",
+  "method": [
+    "Each journey step is the time window its journey log record gives: from the action until its last `/xas/` request answered and nothing new started for a short quiet period (the journey script decides). A step's work is the traces rooted in an HTTP request to the app (the port most requests go to) that starts inside the window — the whole trace, also where it outlasts the window. Other work that starts inside it — queued tasks, scheduled events, the task queue's polling — is background and is shown apart, not counted.",
+    "Browser time is the record's `browserMs` (or the window length). Server time is the union of the step's request roots — concurrent requests are not counted twice. Database time and query count are the database spans (`db.system` / `db.statement`) in those traces.",
+    "Each step ran several times; the first run warms caches and the JIT and is not counted. Figures are the median of the warm runs; the flame chart and statements are from the run closest to the median.",
+    "Plans come from Postgres `auto_explain` in JSON format (`--plans \u003cpostgres log\u003e`), with the JIT block reported next to the plan.",
+    "Before/after compares against `--baseline`, an earlier performance report of the same journeys on the same seed."
+  ],
+  "limits": [
+    "Results are only as representative as the seed: volume, distribution and dates. Seed dates relative to today — a seed dated from a fixed day made a \"revertible\" list about 120× too long and led to a wrong conclusion until checked.",
+    "A fair before/after needs the committed model as the \"before\", on the same seed: revert the change, restart and measure, rather than reuse an older run.",
+    "Access rules steer plans: an index on a status column can go unused because the access-rule subquery drives from an association, and a Mendix index cannot include an association. Such a finding needs a model change, not another index.",
+    "Spans show the runtime's work, not the browser's rendering; the difference between browser and server time is network and client.",
+    "Static N+1 candidates are shapes, not measurements: confirm each in a step's query count before changing it."
+  ],
+  "data": {
+    "database": "1,002,024 tasks (2,015 of the measured user's), seeded 2026-12-08 by tests/perf/seed.sql",
+    "notes": [
+      "pg_stat_statements and auto_explain (json, analyze, buffers, 20 ms) on; restored afterwards"
+    ],
+    "steps": [
+      {
+        "journey": "Todo list",
+        "step": "1 open the list",
+        "runs": 6,
+        "warmRuns": 5,
+        "browserMs": 163,
+        "serverMs": 91.1,
+        "browserMin": 144,
+        "browserMax": 194,
+        "serverMin": 77.4,
+        "serverMax": 96.6,
+        "dbMs": 12,
+        "queries": 10,
+        "topMicroflows": [
+          {
+            "name": "Atlas_Core.DS_Account_CurrentUser",
+            "ms": 17.3,
+            "count": 1
+          }
+        ],
+        "statements": [
+          {
+            "sql": "SELECT \"system$autocommitentry\".\"id\", \"system$autocommitentry\".\"sessionid\", \"system$autocommitentry\".\"objectid\", \"system$autocommitentry\".\"createddate\" FROM \"system$autocommitentry\" WHERE \"system$autocommitentry\".\"sessionid\" = ?",
+            "count": 3,
+            "ms": 2.7
+          },
+          {
+            "sql": "SELECT \"todo$task\".\"id\", \"todo$task\".\"tasknumber\", \"todo$task\".\"title\", \"todo$task\".\"notes\", \"todo$task\".\"duedate\", \"todo$task\".\"priority\", \"todo$task\".\"isdone\", \"todo$task\".\"system$owner\" FROM \"todo$task\" WHERE \"todo$task\".\"system$owner\" = ? ORDER BY \"todo$task\".\"isdone\" ASC, \"todo$task\".\"duedate\" ASC, \"todo$task\".\"id\" ASC LIMIT ?",
+            "count": 1,
+            "ms": 2.8
+          },
+          {
+            "sql": "SELECT \"system$session\".\"lastactive\" AS \"LastActive\", \"system$session\".\"lastactionexecution\" AS \"LastActionExecution\", \"system$user\".\"name\" AS \"UserName\", \"system$user\".\"active\" AS \"UserActive\", \"atj2System$User_Language\".\"system$languageid\" AS \"LanguageId\", \"atj3System$User_TimeZone\".\"system$timezoneid\" AS \"TimezoneId\", \"atj4System$UserRoles\".\"system$userroleid\" AS \"RoleId\" FROM \"system$session\" INNER JOIN \"system$session_user\" \"atj1System$Session_User\" ON \"atj1System$Session_User\".\"system$sessionid\" = \"system$session\".\"id\" INNER JOIN \"system$user\" ON \"system$user\".\"id\" = \"atj1System$Session_User\".\"system$userid\" LEFT OUTER JOIN \"system$user_language\" \"atj2System$User_Language\" ON \"atj2System$User_Language\".\"system$userid\" = \"system$user\".\"id\" LEFT OUTER JOIN \"system$user_timezone\" \"atj3System$User_TimeZone\" ON \"atj3System$User_TimeZone\".\"system$userid\" = \"system$user\".\"id\" LEFT OUTER JOIN \"system$userroles\" \"atj4System$UserRoles\" ON \"atj4System$UserRoles\".\"system$userid\" = \"system$user\".\"id\" WHERE \"system$session\".\"id\" = ?",
+            "count": 1,
+            "ms": 2
+          },
+          {
+            "sql": "SELECT \"system$language\".\"id\", \"system$language\".\"code\", \"system$language\".\"description\" FROM \"system$language\" WHERE \"system$language\".\"id\" = ?",
+            "count": 1,
+            "ms": 1.6
+          },
+          {
+            "sql": "SELECT \"system$user\".\"id\", \"system$user\".\"submetaobjectname\", \"system$user\".\"name\", \"system$user\".\"password\", \"system$user\".\"lastlogin\", \"system$user\".\"blocked\", \"system$user\".\"blockedsince\", \"system$user\".\"active\", \"system$user\".\"failedlogins\", \"system$user\".\"webserviceuser\", \"system$user\".\"isanonymous\", \"system$user\".\"createddate\", \"system$user\".\"changeddate\", \"system$user\".\"system$owner\", \"system$user\".\"system$changedby\" FROM \"system$user\" WHERE \"system$user\".\"id\" = ? ORDER BY \"system$user\".\"id\" ASC LIMIT ?",
+            "count": 1,
+            "ms": 1.4
+          },
+          {
+            "sql": "SELECT \"atj2System$User_Language\".\"system$userid\" AS \"parent\", \"atj2System$User_Language\".\"system$languageid\" AS \"child\" FROM \"system$user_language\" \"atj2System$User_Language\" WHERE \"atj2System$User_Language\".\"system$userid\" = ?",
+            "count": 1,
+            "ms": 0.6
+          },
+          {
+            "sql": "SELECT \"atj1System$UserRoles\".\"system$userid\" AS \"parent\", \"atj1System$UserRoles\".\"system$userroleid\" AS \"child\" FROM \"system$userroles\" \"atj1System$UserRoles\" WHERE \"atj1System$UserRoles\".\"system$userid\" = ?",
+            "count": 1,
+            "ms": 0.5
+          },
+          {
+            "sql": "SELECT \"atj3System$User_TimeZone\".\"system$userid\" AS \"parent\", \"atj3System$User_TimeZone\".\"system$timezoneid\" AS \"child\" FROM \"system$user_timezone\" \"atj3System$User_TimeZone\" WHERE \"atj3System$User_TimeZone\".\"system$userid\" = ?",
+            "count": 1,
+            "ms": 0.3
+          }
+        ],
+        "windowMs": 159,
+        "flame": [
+          {
+            "name": "GET /",
+            "start": 6.3,
+            "dur": 2.1,
+            "depth": 0,
+            "kind": "request"
+          },
+          {
+            "name": "GET /*",
+            "start": 20.3,
+            "dur": 1.8,
+            "depth": 0,
+            "kind": "request"
+          },
+          {
+            "name": "POST /*",
+            "start": 39.9,
+            "dur": 38.6,
+            "depth": 0,
+            "kind": "request"
+          },
+          {
+            "name": "SELECT todoapp",
+            "start": 44.7,
+            "dur": 2,
+            "depth": 1,
+            "kind": "db"
+          },
+          {
+            "name": "SELECT todoapp.system$autocommitentry",
+            "start": 53.3,
+            "dur": 0.6,
+            "depth": 1,
+            "kind": "db"
+          },
+          {
+            "name": "GET /*",
+            "start": 87.8,
+            "dur": 1.9,
+            "depth": 0,
+            "kind": "request"
+          },
+          {
+            "name": "POST /*",
+            "start": 109,
+            "dur": 35.9,
+            "depth": 0,
+            "kind": "request"
+          },
+          {
+            "name": "Retrieve by microflow Atlas_Core.DS_Account_CurrentUser",
+            "start": 110.9,
+            "dur": 31.5,
+            "depth": 1,
+            "kind": "request"
+          },
+          {
+            "name": "Microflow Atlas_Core.DS_Account_CurrentUser",
+            "start": 112.3,
+            "dur": 17.3,
+            "depth": 2,
+            "kind": "microflow"
+          },
+          {
+            "name": "Retrieve activity //System.User[id = $currentUser]",
+            "start": 112.5,
+            "dur": 15.9,
+            "depth": 3,
+            "kind": "request"
+          },
+          {
+            "name": "SELECT todoapp.system$user",
+            "start": 116.3,
+            "dur": 1.4,
+            "depth": 4,
+            "kind": "db"
+          },
+          {
+            "name": "SELECT todoapp.system$userroles",
+            "start": 121.1,
+            "dur": 0.5,
+            "depth": 4,
+            "kind": "db"
+          },
+          {
+            "name": "SELECT todoapp.system$user_language",
+            "start": 124.5,
+            "dur": 0.6,
+            "depth": 4,
+            "kind": "db"
+          },
+          {
+            "name": "SELECT todoapp.system$user_timezone",
+            "start": 126.5,
+            "dur": 0.3,
+            "depth": 4,
+            "kind": "db"
+          },
+          {
+            "name": "SELECT todoapp.system$language",
+            "start": 132.6,
+            "dur": 1.6,
+            "depth": 2,
+            "kind": "db"
+          },
+          {
+            "name": "SELECT todoapp.system$autocommitentry",
+            "start": 140.8,
+            "dur": 0.5,
+            "depth": 2,
+            "kind": "db"
+          },
+          {
+            "name": "POST /*",
+            "start": 138.7,
+            "dur": 17.1,
+            "depth": 5,
+            "kind": "request"
+          },
+          {
+            "name": "Retrieve //Todo.Task",
+            "start": 141.8,
+            "dur": 12.2,
+            "depth": 6,
+            "kind": "request"
+          },
+          {
+            "name": "SELECT todoapp.todo$task",
+            "start": 144.4,
+            "dur": 2.8,
+            "depth": 7,
+            "kind": "db"
+          },
+          {
+            "name": "SELECT todoapp.system$autocommitentry",
+            "start": 151.5,
+            "dur": 1.6,
+            "depth": 7,
+            "kind": "db"
+          }
+        ]
+      },
+      {
+        "journey": "Todo list",
+        "step": "2 open the new-task popup",
+        "runs": 6,
+        "warmRuns": 5,
+        "browserMs": 63,
+        "serverMs": 9.2,
+        "browserMin": 57,
+        "browserMax": 79,
+        "serverMin": 8.8,
+        "serverMax": 11,
+        "dbMs": 0.7,
+        "queries": 1,
+        "topMicroflows": [
+          {
+            "name": "Todo.ACT_Task_New",
+            "ms": 4.2,
+            "count": 1
+          },
+          {
+            "name": "Todo.SUB_Task_Create",
+            "ms": 3.2,
+            "count": 1
+          }
+        ],
+        "statements": [
+          {
+            "sql": "SELECT nextval(?)",
+            "count": 1,
+            "ms": 0.7
+          }
+        ],
+        "windowMs": 79,
+        "flame": [
+          {
+            "name": "POST /*",
+            "start": 69.3,
+            "dur": 9.2,
+            "depth": 0,
+            "kind": "request"
+          },
+          {
+            "name": "Call microflow Todo.ACT_Task_New",
+            "start": 71.2,
+            "dur": 6.2,
+            "depth": 1,
+            "kind": "request"
+          },
+          {
+            "name": "Microflow Todo.ACT_Task_New",
+            "start": 72.3,
+            "dur": 4.2,
+            "depth": 2,
+            "kind": "microflow"
+          },
+          {
+            "name": "Microflow Todo.SUB_Task_Create",
+            "start": 72.7,
+            "dur": 3.2,
+            "depth": 3,
+            "kind": "microflow"
+          },
+          {
+            "name": "CreateAndChange activity",
+            "start": 72.8,
+            "dur": 2.9,
+            "depth": 4,
+            "kind": "request"
+          },
+          {
+            "name": "SELECT todoapp",
+            "start": 74.2,
+            "dur": 0.7,
+            "depth": 5,
+            "kind": "db"
+          },
+          {
+            "name": "ShowPage activity Todo.Task_NewEdit",
+            "start": 76.1,
+            "dur": 0.3,
+            "depth": 3,
+            "kind": "request"
+          }
+        ]
+      },
+      {
+        "journey": "Todo list",
+        "step": "3 save the new task",
+        "runs": 6,
+        "warmRuns": 5,
+        "browserMs": 133,
+        "serverMs": 36.1,
+        "browserMin": 128,
+        "browserMax": 143,
+        "serverMin": 31.3,
+        "serverMax": 44.5,
+        "dbMs": 4.3,
+        "queries": 5,
+        "topMicroflows": [
+          {
+            "name": "Todo.ACT_Task_Save",
+            "ms": 10.9,
+            "count": 1
+          },
+          {
+            "name": "Todo.SUB_Task_Save",
+            "ms": 7.3,
+            "count": 1
+          },
+          {
+            "name": "Todo.VAL_Task",
+            "ms": 0.4,
+            "count": 1
+          }
+        ],
+        "statements": [
+          {
+            "sql": "SELECT \"system$autocommitentry\".\"id\", \"system$autocommitentry\".\"sessionid\", \"system$autocommitentry\".\"objectid\", \"system$autocommitentry\".\"createddate\" FROM \"system$autocommitentry\" WHERE \"system$autocommitentry\".\"sessionid\" = ?",
+            "count": 2,
+            "ms": 1.4
+          },
+          {
+            "sql": "SELECT \"todo$task\".\"id\", \"todo$task\".\"tasknumber\", \"todo$task\".\"title\", \"todo$task\".\"notes\", \"todo$task\".\"duedate\", \"todo$task\".\"priority\", \"todo$task\".\"isdone\", \"todo$task\".\"system$owner\" FROM \"todo$task\" WHERE \"todo$task\".\"system$owner\" = ? ORDER BY \"todo$task\".\"isdone\" ASC, \"todo$task\".\"duedate\" ASC, \"todo$task\".\"id\" ASC LIMIT ?",
+            "count": 1,
+            "ms": 1.5
+          },
+          {
+            "sql": "SELECT \"todo$task\".\"id\", \"todo$task\".\"tasknumber\", \"todo$task\".\"title\", \"todo$task\".\"notes\", \"todo$task\".\"duedate\", \"todo$task\".\"priority\", \"todo$task\".\"isdone\", \"todo$task\".\"system$owner\" FROM \"todo$task\" WHERE (\"todo$task\".\"system$owner\" = ?) AND \"todo$task\".\"id\" = ?",
+            "count": 1,
+            "ms": 0.7
+          },
+          {
+            "sql": "INSERT INTO \"todo$task\" (\"id\",\"system$owner\",\"tasknumber\",\"title\",\"notes\",\"duedate\",\"priority\",\"isdone\") VALUES (?…)",
+            "count": 1,
+            "ms": 0.7
+          }
+        ],
+        "windowMs": 128,
+        "flame": [
+          {
+            "name": "POST /*",
+            "start": 85.7,
+            "dur": 22.2,
+            "depth": 0,
+            "kind": "request"
+          },
+          {
+            "name": "Call microflow Todo.ACT_Task_Save",
+            "start": 88.1,
+            "dur": 18.6,
+            "depth": 1,
+            "kind": "request"
+          },
+          {
+            "name": "Microflow Todo.ACT_Task_Save",
+            "start": 91.1,
+            "dur": 10.9,
+            "depth": 2,
+            "kind": "microflow"
+          },
+          {
+            "name": "Microflow Todo.VAL_Task",
+            "start": 91.8,
+            "dur": 0.4,
+            "depth": 3,
+            "kind": "microflow"
+          },
+          {
+            "name": "Microflow Todo.SUB_Task_Save",
+            "start": 92.8,
+            "dur": 7.3,
+            "depth": 3,
+            "kind": "microflow"
+          },
+          {
+            "name": "Commit activity",
+            "start": 92.9,
+            "dur": 7.1,
+            "depth": 4,
+            "kind": "request"
+          },
+          {
+            "name": "SELECT todoapp.system$autocommitentry",
+            "start": 96.3,
+            "dur": 0.8,
+            "depth": 5,
+            "kind": "db"
+          },
+          {
+            "name": "INSERT todoapp.todo$task",
+            "start": 98.6,
+            "dur": 0.7,
+            "depth": 5,
+            "kind": "db"
+          },
+          {
+            "name": "ClosePage activity",
+            "start": 100.4,
+            "dur": 0.1,
+            "depth": 3,
+            "kind": "request"
+          },
+          {
+            "name": "SELECT todoapp.todo$task",
+            "start": 104.1,
+            "dur": 0.7,
+            "depth": 2,
+            "kind": "db"
+          },
+          {
+            "name": "POST /*",
+            "start": 112.7,
+            "dur": 14,
+            "depth": 0,
+            "kind": "request"
+          },
+          {
+            "name": "Retrieve //Todo.Task",
+            "start": 114.9,
+            "dur": 10.6,
+            "depth": 1,
+            "kind": "request"
+          },
+          {
+            "name": "SELECT todoapp.todo$task",
+            "start": 117.4,
+            "dur": 1.5,
+            "depth": 2,
+            "kind": "db"
+          },
+          {
+            "name": "SELECT todoapp.system$autocommitentry",
+            "start": 123.5,
+            "dur": 0.6,
+            "depth": 2,
+            "kind": "db"
+          }
+        ]
+      },
+      {
+        "journey": "Todo list",
+        "step": "4 mark the first task done",
+        "runs": 6,
+        "warmRuns": 5,
+        "browserMs": 111,
+        "serverMs": 40.4,
+        "browserMin": 99,
+        "browserMax": 161,
+        "serverMin": 30.8,
+        "serverMax": 80.5,
+        "dbMs": 6,
+        "queries": 7,
+        "topMicroflows": [
+          {
+            "name": "Todo.ACT_Task_ToggleDone",
+            "ms": 5.8,
+            "count": 1
+          },
+          {
+            "name": "Todo.SUB_Task_ToggleDone",
+            "ms": 3.7,
+            "count": 1
+          }
+        ],
+        "statements": [
+          {
+            "sql": "SELECT \"todo$task\".\"id\", (\"todo$task\".\"system$owner\" = ?) AS \"__sec_1\" FROM \"todo$task\" WHERE \"todo$task\".\"id\" = ?",
+            "count": 2,
+            "ms": 1.3
+          },
+          {
+            "sql": "SELECT \"system$autocommitentry\".\"id\", \"system$autocommitentry\".\"sessionid\", \"system$autocommitentry\".\"objectid\", \"system$autocommitentry\".\"createddate\" FROM \"system$autocommitentry\" WHERE \"system$autocommitentry\".\"sessionid\" = ?",
+            "count": 2,
+            "ms": 1.1
+          },
+          {
+            "sql": "SELECT \"todo$task\".\"id\", \"todo$task\".\"tasknumber\", \"todo$task\".\"title\", \"todo$task\".\"notes\", \"todo$task\".\"duedate\", \"todo$task\".\"priority\", \"todo$task\".\"isdone\", \"todo$task\".\"system$owner\" FROM \"todo$task\" WHERE \"todo$task\".\"system$owner\" = ? ORDER BY \"todo$task\".\"isdone\" ASC, \"todo$task\".\"duedate\" ASC, \"todo$task\".\"id\" ASC LIMIT ?",
+            "count": 1,
+            "ms": 1.6
+          },
+          {
+            "sql": "UPDATE \"todo$task\" SET \"isdone\" = ? WHERE \"id\" = ?",
+            "count": 1,
+            "ms": 0.8
+          },
+          {
+            "sql": "SELECT \"todo$task\".\"id\", \"todo$task\".\"tasknumber\", \"todo$task\".\"title\", \"todo$task\".\"notes\", \"todo$task\".\"duedate\", \"todo$task\".\"priority\", \"todo$task\".\"isdone\", \"todo$task\".\"system$owner\" FROM \"todo$task\" WHERE (\"todo$task\".\"system$owner\" = ?) AND \"todo$task\".\"id\" = ?",
+            "count": 1,
+            "ms": 0.8
+          }
+        ],
+        "windowMs": 111,
+        "flame": [
+          {
+            "name": "POST /*",
+            "start": 60,
+            "dur": 26.3,
+            "depth": 0,
+            "kind": "request"
+          },
+          {
+            "name": "Call microflow Todo.ACT_Task_ToggleDone",
+            "start": 62.2,
+            "dur": 20.6,
+            "depth": 1,
+            "kind": "request"
+          },
+          {
+            "name": "SELECT todoapp.todo$task",
+            "start": 65.2,
+            "dur": 0.8,
+            "depth": 2,
+            "kind": "db"
+          },
+          {
+            "name": "Microflow Todo.ACT_Task_ToggleDone",
+            "start": 67.8,
+            "dur": 5.8,
+            "depth": 2,
+            "kind": "microflow"
+          },
+          {
+            "name": "Microflow Todo.SUB_Task_ToggleDone",
+            "start": 68.4,
+            "dur": 3.7,
+            "depth": 3,
+            "kind": "microflow"
+          },
+          {
+            "name": "Change activity",
+            "start": 68.4,
+            "dur": 3.5,
+            "depth": 4,
+            "kind": "request"
+          },
+          {
+            "name": "UPDATE todoapp.todo$task",
+            "start": 70.6,
+            "dur": 0.8,
+            "depth": 5,
+            "kind": "db"
+          },
+          {
+            "name": "SELECT todoapp.todo$task",
+            "start": 75.1,
+            "dur": 0.6,
+            "depth": 2,
+            "kind": "db"
+          },
+          {
+            "name": "SELECT todoapp.todo$task",
+            "start": 77.6,
+            "dur": 0.7,
+            "depth": 2,
+            "kind": "db"
+          },
+          {
+            "name": "SELECT todoapp.system$autocommitentry",
+            "start": 81.6,
+            "dur": 0.5,
+            "depth": 2,
+            "kind": "db"
+          },
+          {
+            "name": "POST /*",
+            "start": 92.8,
+            "dur": 14.2,
+            "depth": 0,
+            "kind": "request"
+          },
+          {
+            "name": "Retrieve //Todo.Task",
+            "start": 95.1,
+            "dur": 10.6,
+            "depth": 1,
+            "kind": "request"
+          },
+          {
+            "name": "SELECT todoapp.todo$task",
+            "start": 98.1,
+            "dur": 1.6,
+            "depth": 2,
+            "kind": "db"
+          },
+          {
+            "name": "SELECT todoapp.system$autocommitentry",
+            "start": 104.2,
+            "dur": 0.6,
+            "depth": 2,
+            "kind": "db"
+          }
+        ]
+      },
+      {
+        "journey": "Todo list",
+        "step": "5 edit the first task",
+        "runs": 6,
+        "warmRuns": 5,
+        "browserMs": 245,
+        "serverMs": 46,
+        "browserMin": 236,
+        "browserMax": 325,
+        "serverMin": 39.2,
+        "serverMax": 60.2,
+        "dbMs": 5.4,
+        "queries": 6,
+        "topMicroflows": [
+          {
+            "name": "Todo.ACT_Task_Save",
+            "ms": 7.2,
+            "count": 1
+          },
+          {
+            "name": "Todo.SUB_Task_Save",
+            "ms": 3.4,
+            "count": 1
+          },
+          {
+            "name": "Todo.VAL_Task",
+            "ms": 0.5,
+            "count": 1
+          }
+        ],
+        "statements": [
+          {
+            "sql": "SELECT \"system$autocommitentry\".\"id\", \"system$autocommitentry\".\"sessionid\", \"system$autocommitentry\".\"objectid\", \"system$autocommitentry\".\"createddate\" FROM \"system$autocommitentry\" WHERE \"system$autocommitentry\".\"sessionid\" = ?",
+            "count": 2,
+            "ms": 3.2
+          },
+          {
+            "sql": "SELECT \"todo$task\".\"id\", \"todo$task\".\"tasknumber\", \"todo$task\".\"title\", \"todo$task\".\"notes\", \"todo$task\".\"duedate\", \"todo$task\".\"priority\", \"todo$task\".\"isdone\", \"todo$task\".\"system$owner\" FROM \"todo$task\" WHERE (\"todo$task\".\"system$owner\" = ?) AND \"todo$task\".\"id\" = ?",
+            "count": 2,
+            "ms": 1.1
+          },
+          {
+            "sql": "SELECT \"todo$task\".\"id\", \"todo$task\".\"tasknumber\", \"todo$task\".\"title\", \"todo$task\".\"notes\", \"todo$task\".\"duedate\", \"todo$task\".\"priority\", \"todo$task\".\"isdone\", \"todo$task\".\"system$owner\" FROM \"todo$task\" WHERE \"todo$task\".\"system$owner\" = ? ORDER BY \"todo$task\".\"isdone\" ASC, \"todo$task\".\"duedate\" ASC, \"todo$task\".\"id\" ASC LIMIT ?",
+            "count": 1,
+            "ms": 1.6
+          },
+          {
+            "sql": "UPDATE \"todo$task\" SET \"title\" = ? WHERE \"id\" = ?",
+            "count": 1,
+            "ms": 0.9
+          }
+        ],
+        "windowMs": 245,
+        "flame": [
+          {
+            "name": "POST /*",
+            "start": 59.8,
+            "dur": 3.9,
+            "depth": 0,
+            "kind": "request"
+          },
+          {
+            "name": "POST /*",
+            "start": 192.7,
+            "dur": 24.1,
+            "depth": 0,
+            "kind": "request"
+          },
+          {
+            "name": "Call microflow Todo.ACT_Task_Save",
+            "start": 194.4,
+            "dur": 21,
+            "depth": 1,
+            "kind": "request"
+          },
+          {
+            "name": "SELECT todoapp.todo$task",
+            "start": 197,
+            "dur": 0.6,
+            "depth": 2,
+            "kind": "db"
+          },
+          {
+            "name": "Microflow Todo.ACT_Task_Save",
+            "start": 200.4,
+            "dur": 7.2,
+            "depth": 2,
+            "kind": "microflow"
+          },
+          {
+            "name": "Microflow Todo.VAL_Task",
+            "start": 200.8,
+            "dur": 0.5,
+            "depth": 3,
+            "kind": "microflow"
+          },
+          {
+            "name": "Microflow Todo.SUB_Task_Save",
+            "start": 201.9,
+            "dur": 3.4,
+            "depth": 3,
+            "kind": "microflow"
+          },
+          {
+            "name": "Commit activity",
+            "start": 201.9,
+            "dur": 3.2,
+            "depth": 4,
+            "kind": "request"
+          },
+          {
+            "name": "UPDATE todoapp.todo$task",
+            "start": 203.6,
+            "dur": 0.9,
+            "depth": 5,
+            "kind": "db"
+          },
+          {
+            "name": "ClosePage activity",
+            "start": 205.8,
+            "dur": 0.1,
+            "depth": 3,
+            "kind": "request"
+          },
+          {
+            "name": "SELECT todoapp.todo$task",
+            "start": 210,
+            "dur": 0.5,
+            "depth": 2,
+            "kind": "db"
+          },
+          {
+            "name": "SELECT todoapp.system$autocommitentry",
+            "start": 214.3,
+            "dur": 0.5,
+            "depth": 2,
+            "kind": "db"
+          },
+          {
+            "name": "POST /*",
+            "start": 225.1,
+            "dur": 17.9,
+            "depth": 0,
+            "kind": "request"
+          },
+          {
+            "name": "Retrieve //Todo.Task",
+            "start": 226.9,
+            "dur": 12.5,
+            "depth": 1,
+            "kind": "request"
+          },
+          {
+            "name": "SELECT todoapp.todo$task",
+            "start": 229.5,
+            "dur": 1.6,
+            "depth": 2,
+            "kind": "db"
+          },
+          {
+            "name": "SELECT todoapp.system$autocommitentry",
+            "start": 235.3,
+            "dur": 2.7,
+            "depth": 2,
+            "kind": "db"
+          }
+        ]
+      },
+      {
+        "journey": "Todo list",
+        "step": "6 delete the first task",
+        "runs": 6,
+        "warmRuns": 5,
+        "browserMs": 89,
+        "serverMs": 31.3,
+        "browserMin": 78,
+        "browserMax": 101,
+        "serverMin": 25.8,
+        "serverMax": 33.5,
+        "dbMs": 7.2,
+        "queries": 5,
+        "topMicroflows": [
+          {
+            "name": "Todo.ACT_Task_Delete",
+            "ms": 5.3,
+            "count": 1
+          },
+          {
+            "name": "Todo.SUB_Task_Delete",
+            "ms": 3,
+            "count": 1
+          }
+        ],
+        "statements": [
+          {
+            "sql": "Delete activity",
+            "count": 1,
+            "ms": 2.9
+          },
+          {
+            "sql": "SELECT \"todo$task\".\"id\", \"todo$task\".\"tasknumber\", \"todo$task\".\"title\", \"todo$task\".\"notes\", \"todo$task\".\"duedate\", \"todo$task\".\"priority\", \"todo$task\".\"isdone\", \"todo$task\".\"system$owner\" FROM \"todo$task\" WHERE \"todo$task\".\"system$owner\" = ? ORDER BY \"todo$task\".\"isdone\" ASC, \"todo$task\".\"duedate\" ASC, \"todo$task\".\"id\" ASC LIMIT ?",
+            "count": 1,
+            "ms": 1.8
+          },
+          {
+            "sql": "SELECT \"todo$task\".\"id\", \"todo$task\".\"tasknumber\", \"todo$task\".\"title\", \"todo$task\".\"notes\", \"todo$task\".\"duedate\", \"todo$task\".\"priority\", \"todo$task\".\"isdone\", \"todo$task\".\"system$owner\" FROM \"todo$task\" WHERE (\"todo$task\".\"system$owner\" = ?) AND \"todo$task\".\"id\" = ?",
+            "count": 1,
+            "ms": 1
+          },
+          {
+            "sql": "DELETE FROM \"todo$task\" WHERE \"id\" = ?",
+            "count": 1,
+            "ms": 1
+          },
+          {
+            "sql": "SELECT \"system$autocommitentry\".\"id\", \"system$autocommitentry\".\"sessionid\", \"system$autocommitentry\".\"objectid\", \"system$autocommitentry\".\"createddate\" FROM \"system$autocommitentry\" WHERE \"system$autocommitentry\".\"sessionid\" = ?",
+            "count": 1,
+            "ms": 0.6
+          }
+        ],
+        "windowMs": 97,
+        "flame": [
+          {
+            "name": "POST /*",
+            "start": 61.1,
+            "dur": 14.1,
+            "depth": 0,
+            "kind": "request"
+          },
+          {
+            "name": "Call microflow Todo.ACT_Task_Delete",
+            "start": 62.7,
+            "dur": 11.3,
+            "depth": 1,
+            "kind": "request"
+          },
+          {
+            "name": "SELECT todoapp.todo$task",
+            "start": 65.2,
+            "dur": 1,
+            "depth": 2,
+            "kind": "db"
+          },
+          {
+            "name": "Microflow Todo.ACT_Task_Delete",
+            "start": 68.1,
+            "dur": 5.3,
+            "depth": 2,
+            "kind": "microflow"
+          },
+          {
+            "name": "Microflow Todo.SUB_Task_Delete",
+            "start": 68.6,
+            "dur": 3,
+            "depth": 3,
+            "kind": "microflow"
+          },
+          {
+            "name": "Delete activity",
+            "start": 68.6,
+            "dur": 2.9,
+            "depth": 4,
+            "kind": "db"
+          },
+          {
+            "name": "DELETE todoapp.todo$task",
+            "start": 70,
+            "dur": 1,
+            "depth": 5,
+            "kind": "db"
+          },
+          {
+            "name": "POST /*",
+            "start": 78.9,
+            "dur": 17.2,
+            "depth": 0,
+            "kind": "request"
+          },
+          {
+            "name": "Retrieve //Todo.Task",
+            "start": 81.9,
+            "dur": 13,
+            "depth": 1,
+            "kind": "request"
+          },
+          {
+            "name": "SELECT todoapp.todo$task",
+            "start": 85.1,
+            "dur": 1.8,
+            "depth": 2,
+            "kind": "db"
+          },
+          {
+            "name": "SELECT todoapp.system$autocommitentry",
+            "start": 93.2,
+            "dur": 0.6,
+            "depth": 2,
+            "kind": "db"
+          }
+        ]
+      }
+    ],
+    "candidatesChecked": true,
+    "attribution": "requests"
+  }
+}
