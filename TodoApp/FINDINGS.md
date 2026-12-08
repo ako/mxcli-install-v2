@@ -64,7 +64,10 @@ Surprises met while building this app, and how each was verified.
   available, Strict mode is on (lint SEC005).
 - **The old string behaviour is still on** (deprecation CW0700). The flag is
   `EnableNewStringBehavior` in `Forms$WebUIProjectSettingsPart`, and mxcli's
-  `alter settings` cannot set it yet. ako/mxcli#2942.
+  `alter settings` cannot set it yet. ako/mxcli#2942, since fixed by ako/mxcli#2949
+  (`alter settings webui ( EnableNewStringBehavior: true )`, after the nightly used here).
+- **What the upgrade skill lacked** (Marketplace order, script drift, forced settings, MPR v1,
+  tests as the gate) is proposed as an addition in ako/mxcli#2970.
 - **The first `run --local` after the conversion failed** with "The database has to be
   updated": the runtime ran 7 sync commands, saw that a sync was still needed, and shut down.
   Starting it a second time worked. Already fixed upstream (ako/mxcli#2706), after the
