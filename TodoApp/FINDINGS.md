@@ -36,7 +36,7 @@ Surprises met while building this app, and how each was verified.
 - **`marketplace diff` cannot build a baseline for the 9.x-era packages on 10.24**:
   Administration 3.0.0, Atlas 3.x and WebActions 2.7.0 were built with Studio Pro
   8.6/9.0, and `mx module-import` 10.24 refuses them. This project never changed those
-  modules, so they were updated with `--no-baseline`.
+  modules, so they were updated with `--no-baseline`. ako/mxcli#2937.
 - **Atlas_Core 3.22 brought its own module roles.** Without them, the layouts' account
   widget fails mx check with CE2729 on `Atlas_Core.DS_Account_CurrentUser`. They are granted in
   `mdlsource/user-roles.mdl`.
