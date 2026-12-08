@@ -1,0 +1,4 @@
+mdl 1;
+
+-- Project runtime settings. Mendix 10.24 does not support Java 11 (CE2513).
+alter settings runtime ( JavaVersion: 'Java21' );

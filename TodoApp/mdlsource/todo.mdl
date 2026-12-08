@@ -1,11 +1,5 @@
 mdl 1;
 
--- Apply with: ./mxcli exec --no-check mdlsource/todo.mdl -p TodoApp.mpr
--- Mendix 9.x requires a page URL to start with '/' (CE0560 otherwise), but
--- mxcli's MDL122 refuses the slash for every version (it is only wrong from
--- Mendix 10 on). Until mxcli gates MDL122 by version, the plain `exec`/`check`
--- refuse this script on Task_Overview's URL alone; everything else checks clean.
-
 /** Personal todo lists: each user keeps their own tasks, marks them done and removes them. */
 create or modify module "Todo";
 
@@ -145,7 +139,7 @@ create or modify page Todo."Task_NewEdit" folder 'Pages'
 create or modify page Todo."Task_Overview" folder 'Pages'
 (
   title: 'My todo list',
-  url: '/tasks',
+  url: 'tasks',
   layout: MyFirstModule.App_Default
 )
 {
