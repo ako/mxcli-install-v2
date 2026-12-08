@@ -75,6 +75,17 @@ $IsValid = call microflow Todo.VAL_Task(Task = $Task);
 /
 
 /**
+ * @test VAL_Task refuses a title that was never set
+ * An unset title is empty, not ''; the new string behaviour treats the two differently
+ * on the client, so this case is checked on its own. Unlike '' above, the runtime does
+ * not raise the validation message as an error here, so the result is what is asserted.
+ * @expect $IsValid = false
+ */
+$Task = create Todo.Task;
+$IsValid = call microflow Todo.VAL_Task(Task = $Task);
+/
+
+/**
  * @test VAL_Task accepts a title
  * @expect $IsValid = true
  */
@@ -87,5 +98,15 @@ $IsValid = call microflow Todo.VAL_Task(Task = $Task);
  * @throws 'Please enter a title.'
  */
 $Task = create Todo.Task;
+commit $Task;
+/
+
+/**
+ * @test The entity rule refuses to commit a task with an empty title
+ * With the new string behaviour '' is a value, not empty, so this checks that the
+ * required rule still refuses it.
+ * @throws 'Please enter a title.'
+ */
+$Task = create Todo.Task (Title = '');
 commit $Task;
 /

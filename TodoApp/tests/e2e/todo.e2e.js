@@ -135,6 +135,19 @@ async function newTask(page, title) {
       await dlg.waitFor({ state: 'detached' });
     });
 
+    await step('Save after typing a title and clearing it again is refused', async () => {
+      await user.click('.mx-name-btnNew');
+      const dlg = user.locator('.modal-dialog');
+      const input = dlg.locator('.mx-name-txtTitle input');
+      await input.fill('x'); await input.press('Tab');
+      await input.fill(''); await input.press('Tab');
+      await dlg.locator('.mx-name-btnSave').click();
+      await dlg.locator('text=Please enter a title.').waitFor({ timeout: 10000 });
+      assert.strictEqual(await dlg.count(), 1);
+      await dlg.locator('.mx-name-btnCancel').click();
+      await dlg.waitFor({ state: 'detached' });
+    });
+
     await step('a new task is saved and shown as open with Medium priority', async () => {
       await newTask(user, TASK_A);
       await newTask(user, TASK_B);

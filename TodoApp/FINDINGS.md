@@ -140,3 +140,30 @@ was not changed.
   mx check gives 0 errors, the microflow tests pass 10/10 and the browser test 11/11.
 - **No v2 equivalent** of mxcli's test runner, browser-test setup, lint, reports, or MDL scripts
   for the model. v2 edits through Scheme instead.
+
+## Is the new string behaviour safe to enable? (CW0700)
+
+Compared on two copies of the project, identical except for `EnableNewStringBehavior`
+(set with Mendix CLI v2, since mxcli cannot, ako/mxcli#2942). The real project is unchanged.
+
+- **What changes**: `empty` and `''` stop being equal on the client (nanoflows, page
+  expressions). Microflows already treat them separately.
+- **Tests added first**: a microflow test for a title that was never set and one that commits
+  `''`, and a browser step that types a title and clears it again. Before, every title test
+  used `''` or spaces.
+- **Result**: identical both ways. 12/12 microflow tests and 12/12 browser checks with the
+  setting off and on. The "on" copy's built model carries the flag, and official `mx check -d`
+  reports no deprecations for it (CW0700 for "off").
+- **Client logic**: Todo has no nanoflows. Of the 16 in Marketplace modules, only two compare a
+  string with `empty` (FeedbackModule, on what a JavaScript action returns). Both actions return
+  a value or a sentinel such as `'uploadCancelled'`, never `''`.
+- **Data**: no stored title is `''` or blank (0 of 24 locally).
+- **Verdict**: safe for this app. It can be switched on once mxcli can write the setting, or in
+  Studio Pro.
+- **Surprises along the way**:
+  - `mendix run-scheme` writes nothing without `(save!)`, although it prints the change and
+    "resolved CW0700".
+  - Pending validation feedback on a title that was never set is not raised as an error in a
+    microflow test, but on `''` it is. The test asserts the return value instead.
+  - mxcli's E016 hint (`trim(empty)` is `''`) is right; a probe test confirmed it.
+
