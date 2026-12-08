@@ -15,39 +15,43 @@
     // When used in topbar
     .region-topbar {
         .mx-navigationtree {
-            background-color: $navtopbar-bg;
+            background: var(--navtopbar-bg, var(--topbar-bg, var(--bar-bg)));
             .navbar-inner > ul {
                 & > li {
                     & > a {
-                        color: $navtopbar-color;
-                        border-color: $navtopbar-border-color;
-                        background-color: $navtopbar-bg;
-                        font-size: $navtopbar-font-size;
+                        color: var(--navtopbar-color, var(--navigation-color, var(--bar-color)));
+                        border-color: var(--navtopbar-border-color, var(--topbar-border-color, var(--bar-border-color)));
+                        background: var(--navtopbar-bg, var(--topbar-bg, var(--bar-bg)));
+                        font-size: var(--navtopbar-font-size);
                         .caret {
-                            border-top-color: $navtopbar-color;
-                            border-bottom-color: $navtopbar-color;
+                            border-top-color: var(--navtopbar-color, var(--navigation-color, var(--bar-color)));
+                            border-bottom-color: var(--navtopbar-color, var(--navigation-color, var(--bar-color)));
                         }
 
                         .glyphicon,
                         .mx-icon-lined,
                         .mx-icon-filled {
-                            font-size: $navtopbar-glyph-size;
+                            font-size: var(--navtopbar-glyph-size);
                         }
-                    }
-                    a:hover,
-                    a:focus,
-                    a.active {
-                        color: $navtopbar-color-hover;
-                        background-color: $navtopbar-bg-hover;
-                        .caret {
-                            border-top-color: $navtopbar-color-active;
-                            border-bottom-color: $navtopbar-color-active;
+                        
+                        li:focus-within > &,
+                        li:hover > &,
+                        &:hover {
+                            color: var(--navtopbar-color-hover, var(--navigation-color-hover, var(--bar-color-hover)));
+                            background: var(--navtopbar-bg-hover, var(--navigation-bg-hover, var(--bar-bg-hover)));
+                            .caret {
+                                border-top-color: var(--navtopbar-color-hover, var(--navigation-color-hover, var(--bar-color-hover)));
+                                border-bottom-color: var(--navtopbar-color-hover, var(--navigation-color-hover, var(--bar-color-hover)));
+                            }
                         }
-                    }
-                    a.active {
-                        color: $navtopbar-color-active;
-                        border-left-color: $navtopbar-color-active;
-                        background-color: $navtopbar-bg-active;
+                        // was `a:active, a.active`: nested inside the link selector these matched a link inside
+                        // a link, which never exists, so the active top bar item was never highlighted
+                        &:active,
+                        &.active {
+                            color: var(--navtopbar-color-active, var(--navigation-color-active, var(--bar-color-active)));
+                            border-left-color: var(--navtopbar-color-active, var(--navigation-color-active, var(--bar-color-active)));
+                            background: var(--navtopbar-bg-active, var(--navigation-bg-active, var(--bar-bg-active)));
+                        }
                     }
                 }
             }
@@ -55,21 +59,22 @@
             /* Sub navigation item specific */
             li.mx-navigationtree-has-items {
                 & > ul {
-                    background-color: $navtopbar-sub-bg;
+                    background: var(--navtopbar-sub-bg, var(--navtopbar-bg, var(--topbar-bg, var(--bar-bg))));
                     li {
                         a {
-                            color: $navtopbar-sub-color;
-                            background-color: $navtopbar-sub-bg;
-                            font-size: $navtopbar-sub-font-size;
+                            color: var(--navtopbar-sub-color, var(--navigation-color, var(--bar-color)));
+                            background: var(--navtopbar-sub-bg, var(--navtopbar-bg, var(--topbar-bg, var(--bar-bg))));
+                            font-size: var(--navtopbar-sub-font-size);
                             &:hover,
-                            &:focus,
-                            &.active {
-                                color: $navtopbar-sub-color-hover;
-                                background-color: $navtopbar-sub-bg-hover;
+                            li:hover > &,
+                            li:focus-within > & {
+                                color: var(--navtopbar-sub-color-hover, var(--navigation-color-hover, var(--bar-color-hover)));
+                                background: var(--navtopbar-sub-bg-hover, var(--navigation-bg-hover, var(--bar-bg-hover)));
                             }
+                            &:active,
                             &.active {
-                                color: $navtopbar-sub-color-active;
-                                background-color: $navtopbar-sub-bg-active;
+                                color: var(--navtopbar-sub-color-active, var(--navigation-color-active, var(--bar-color-active)));
+                                background: var(--navtopbar-sub-bg-active, var(--navigation-bg-active, var(--bar-bg-active)));
                             }
                         }
                     }
@@ -81,39 +86,43 @@
     // When used in sidebar
     .region-sidebar {
         .mx-navigationtree {
-            background-color: $navsidebar-bg;
             .navbar-inner > ul {
-                & > li {
-                    & > a {
-                        color: $navsidebar-color;
-                        border-color: $navsidebar-border-color;
-                        background-color: $navsidebar-bg;
-                        font-size: $navsidebar-font-size;
-                        .caret {
-                            border-top-color: $navsidebar-color;
-                            border-bottom-color: $navsidebar-color;
-                        }
+                background: transparent;
+                & > li > a {
+                    color: var(--navsidebar-color, var(--navigation-color, var(--bar-color)));
+                    border-color: var(--navsidebar-border-color, var(--bar-border-color));
+                    font-size: var(--navsidebar-font-size);
+                    .caret {
+                        border-top-color: var(--navsidebar-color, var(--navigation-color, var(--bar-color)));
+                        border-bottom-color: var(--navsidebar-color, var(--navigation-color, var(--bar-color)));
+                        margin-left: var(--spacing-small);
+                        transition: transform 0.2s ease-in-out;
+                    }
 
-                        .glyphicon,
-                        .mx-icon-lined,
-                        .mx-icon-filled {
-                            font-size: $navsidebar-glyph-size;
-                        }
+                    .glyphicon,
+                    .mx-icon-lined,
+                    .mx-icon-filled {
+                        font-size: var(--navsidebar-glyph-size);
                     }
-                    a:hover,
-                    a:focus,
-                    a.active {
-                        color: $navsidebar-color-hover;
-                        background-color: $navsidebar-bg-hover;
+                    // was `a:hover, li:hover > &, li:focus-within > &`: nested inside the link selector these
+                    // compile to selectors that never match, so the generic --navigation-bg-hover won
+                    &:hover,
+                    &:focus-visible {
+                        color: var(--navsidebar-color-hover, var(--navigation-color-hover, var(--bar-color-hover)));
+                        background: var(--navsidebar-bg-hover, var(--navigation-bg-hover, var(--bar-bg-hover)));
                         .caret {
-                            border-top-color: $navsidebar-color-active;
-                            border-bottom-color: $navsidebar-color-active;
+                            border-top-color: var(--navsidebar-color-hover, var(--navigation-color-hover, var(--bar-color-hover)));
+                            border-bottom-color: var(--navsidebar-color-hover, var(--navigation-color-hover, var(--bar-color-hover)));
                         }
                     }
-                    a.active {
-                        color: $navsidebar-color-active;
-                        border-left-color: $navsidebar-color-active;
-                        background-color: $navsidebar-bg-active;
+                    &:active,
+                    &.active {
+                        color: var(--navsidebar-color-active, var(--navigation-color-active, var(--bar-color-active)));
+                        background: var(--navsidebar-bg-active, var(--navigation-bg-active, var(--bar-bg-active)));
+                    }
+                    // the bar marks the current page only, not a press (a group that only expands never gets it)
+                    &.active {
+                        box-shadow: var(--navsidebar-box-shadow-active, inset 2px 0 0 var(--bar-color-active));
                     }
                 }
             }
@@ -121,24 +130,70 @@
             /* Sub navigation item specific */
             li.mx-navigationtree-has-items {
                 & > ul {
-                    background-color: $navsidebar-sub-bg;
-                    li {
-                        a {
-                            color: $navsidebar-sub-color;
-                            background-color: $navsidebar-sub-bg;
-                            font-size: $navsidebar-sub-font-size;
-                            &:hover,
-                            &:focus,
-                            &.active {
-                                color: $navsidebar-sub-color-hover;
-                                background-color: $navsidebar-sub-bg-hover;
-                            }
-                            &.active {
-                                color: $navsidebar-sub-color-active;
-                                background-color: $navsidebar-sub-bg-active;
-                            }
+                    position: relative;
+                    border-radius: var(--navsidebar-border-radius);
+                    li > a {
+                        display: flex;
+                        align-items: center;
+                        border-radius: var(--navsidebar-border-radius);
+                        color: var(--navsidebar-sub-color, var(--navigation-color, var(--bar-sub-color)));
+                        font-size: var(--navsidebar-sub-font-size);
+                        // Label in the same column as the parent label
+                        padding-left: var(--navsidebar-label-indent, var(--navigation-item-padding));
+                        &:has(.glyphicon, .mx-icon-lined, .mx-icon-filled, img) {
+                            padding-left: 0;
+                        }
+                        // Sub item icon centred in the same column as the parent icon
+                        .glyphicon,
+                        .mx-icon-lined,
+                        .mx-icon-filled {
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            flex: 0 0 var(--navsidebar-width-closed);
+                            margin-right: var(--spacing-small);
+                            font-size: var(--navsidebar-sub-glyph-size);
+                        }
+                        img {
+                            box-sizing: border-box;
+                            width: var(--navsidebar-width-closed);
+                            padding: 0 var(--spacing-medium);
+                            margin-right: var(--spacing-small);
+                        }
+                        &:hover,
+                        li:hover > &,
+                        li:focus-within > & {
+                            color: var(--navsidebar-sub-color-hover, var(--navigation-color-hover, var(--bar-color-hover)));
+                            background: var(--navsidebar-sub-bg-hover, var(--navigation-bg-hover, var(--bar-bg-hover)));
+                        }
+                        &:active,
+                        &.active {
+                            color: var(--navsidebar-sub-color-active, var(--navigation-color-active, var(--bar-color-active)));
+                            background: var(--navsidebar-sub-bg-active, var(--navigation-bg-active, var(--bar-bg-active)));
+                        }
+                        &.active {
+                            box-shadow: var(--navsidebar-box-shadow-active, inset 2px 0 0 var(--bar-color-active));
                         }
                     }
+                }
+                &:not(.mx-navigationtree-collapsed) {
+                    .caret {
+                        transform: rotate(180deg);
+                        transition: transform 0.2s ease-in-out;
+                    }
+                }
+            }
+        }
+    }
+    .mx-scrollcontainer:not(.mx-scrollcontainer-open) {
+        .region-sidebar {
+            .mx-navigationtree {
+                .navbar-inner > ul > li > a {
+                    border-radius: 0;
+                }
+                li.mx-navigationtree-has-items > ul {
+                    // sub-menu when sidebar is collapsed needs a non-transparent bg
+                    background: var(--navsidebar-sub-bg-collapsed, var(--sidebar-bg, var(--bar-bg)));
                 }
             }
         }
@@ -167,6 +222,26 @@
         .navbar-inner ul {
             a {
                 justify-content: center;
+            }
+        }
+    }
+
+    // Fly-out of a collapsed sidebar: no parent label to line up with. Direct child of the
+    // scroll container, because the outer (topbar) scroll container is never "open".
+    .mx-scrollcontainer:not(.mx-scrollcontainer-open) > .region-sidebar {
+        .mx-navigationtree li.mx-navigationtree-has-items > ul li > a {
+            padding-left: var(--navigation-item-padding);
+            &:has(.glyphicon, .mx-icon-lined, .mx-icon-filled, img) {
+                padding-left: var(--navigation-item-padding);
+            }
+            .glyphicon,
+            .mx-icon-lined,
+            .mx-icon-filled {
+                flex-basis: auto;
+            }
+            img {
+                width: auto;
+                padding: 0;
             }
         }
     }

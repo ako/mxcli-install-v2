@@ -91,7 +91,7 @@ async function newTask(page, title) {
       await dlg.waitFor();
       // Administration 4.x picks roles with a multi-select Combo box.
       const roles = dlg.locator('.mx-name-comboBox1');
-      await roles.locator('input').click();
+      await roles.locator('.widget-combobox-input-container').click(); // the empty input is 0px wide in the React client
       const option = roles.locator('.widget-combobox-item').filter({ hasText: /^User$/ });
       await option.click();
       await roles.locator('.widget-combobox-item[aria-selected="true"]').filter({ hasText: /^User$/ }).waitFor({ timeout: 5000 });

@@ -190,4 +190,4 @@ grant view on page Todo."Task_NewEdit" to Todo."User", Todo."Administrator";
 alter user role "Administrator" add module roles (Todo."Administrator");
 alter user role "User" add module roles (Todo."User");
 
-alter app security ( SecurityLevel: production, EnableDemoUsers: false );
+alter app security ( SecurityLevel: production, EnableDemoUsers: false, StrictMode: true );

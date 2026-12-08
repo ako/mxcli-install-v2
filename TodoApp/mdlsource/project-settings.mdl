@@ -1,4 +1,8 @@
 mdl 1;
 
--- Project runtime settings. Mendix 10.24 does not support Java 11 (CE2513).
-alter settings runtime ( JavaVersion: 'Java21' );
+-- Project runtime settings.
+-- Mendix 11.17 deprecates Java versions below 25 for deployment (CW2512).
+alter settings runtime ( JavaVersion: 'Java25' );
+
+-- The React client: Mendix 11 deprecates the Dojo client and drops it in 12 (CW9513).
+alter settings webui ( OptimizedClient: 'Yes' );

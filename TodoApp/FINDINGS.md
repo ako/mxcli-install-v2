@@ -45,3 +45,31 @@ Surprises met while building this app, and how each was verified.
 - Remaining mx check warnings all come from Marketplace modules: page templates
   (CE0635), Administration 4.x's optional granular roles (CW0029), and Atlas menu items
   without an action (CW0055).
+
+## Upgrade to Mendix 11.17.0
+
+- **Ran `marketplace diff` on every module before converting**, while the project was still
+  on 10.24, so the baselines could be built. The only finding was Atlas_Core's
+  `FeedbackWidget` snippet. Its "edit" is the Sprintr feedback widget that FeedbackModule 5.0
+  replaced and `fix widgets` refreshed, not a hand edit. It was saved with `--save-edits`
+  and replaced with `--force`. Atlas_Web_Content's page templates cannot be compared, so
+  that update also needs `--force`.
+- **Conversion verified by schema hash**: `{SHA256}nocVe9UKnzKzM1HE85kXlvJT1XjAm26MNDShJ9aXLN8=`,
+  the same as a blank project from `mx create-project` 11.17.0. A converted copy was checked
+  first.
+- **Modules**: Atlas_Core 4.7.1, Atlas_Web_Content 4.4.0, NanoflowCommons 8.0.1
+  (5.2.1 is incompatible with 11.17, CE4271); the rest were already current.
+- **11.17 deprecates Java below 25 and the Dojo client**: the app now runs on Java 25
+  and the React client (`mdlsource/project-settings.mdl`). With the React client
+  available, Strict mode is on (lint SEC005).
+- **The old string behaviour is still on** (deprecation CW0700). The flag is
+  `EnableNewStringBehavior` in `Forms$WebUIProjectSettingsPart`, and mxcli's
+  `alter settings` cannot set it yet.
+- **The first `run --local` after the conversion failed** with "The database has to be
+  updated": the runtime ran 7 sync commands, saw that a sync was still needed, and shut down.
+  Starting it a second time worked.
+- **React client and the browser test**: the empty Combo box's input is 0px wide in the
+  React client, so the test clicks its container. CE0582 (static image not supported) is in
+  an Atlas_Web_Content page template, which is never rendered.
+- Gates: mx check 0 errors (the remaining warnings come from Marketplace modules, plus
+  CW0700), lint clean, report 100/100, microflow tests 10/10, browser test 11/11.
