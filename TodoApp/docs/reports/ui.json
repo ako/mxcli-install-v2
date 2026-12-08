@@ -1,0 +1,3089 @@
+{
+  "kind": "ui",
+  "schema": 1,
+  "project": "TodoApp",
+  "generated": "2026-12-08 09:36",
+  "mxcli": "nightly-20261207-faa12782f",
+  "method": [
+    "Each page that can be opened by URL is loaded in the running app, in one browser session, and measured once it has settled: no request to the app open for half a second, no progress indicator, and its text unchanged (the same wait as `mxcli playwright check`).",
+    "Each page is measured in light mode, then switched to dark mode where it stands — `prefers-color-scheme: dark` and `theme-dark` on `\u003chtml\u003e`, with transitions stopped — and measured again: the same data in both modes, and no second sign-in. Each text run is compared with itself across the two modes. When no colour changes on any page, the theme has no dark mode, and the report says so instead of counting dark mode as passed.",
+    "Every visible text run is measured against WCAG 2.x AA: 4.5:1, or 3:1 for large text (at least 24 px, or 18.66 px bold). A glyph of an icon font (Material Icons or Symbols, Glyphicons, Font Awesome, Atlas) is non-text and needs 3:1 (WCAG 1.4.11).",
+    "The whole page is measured, not only what fits the window: text below the fold of a scrolling area counts.",
+    "The text colour and the background are taken as the browser paints them: the element's ancestors are composited in order, including partly transparent backgrounds and `opacity`, which is applied to the whole group as the browser does. Backgrounds hidden under an opaque one do not count.",
+    "A gradient behind text is decided from its colour stops: every combination of stops and the midpoints between them is tried, and the worst ratio is reported.",
+    "Layout: each page is resized in place to each width (a reflow, not a reload: the same data at every width) and its element boxes read. Text is cut off when part of it lies outside an ancestor that clips without scrolling and without an ellipsis; text entirely outside is hidden on purpose (a collapsed menu) and skipped. Vertically, text is measured by its font size, not its taller line box. Text spills when it runs past the nearest ancestor that draws a background or border; the page itself is not such a box. A bar fixed to the bottom overlaps a control only if it still covers it with the page scrolled to its end; one at the top, at the start. A target under 24×24 px is reported only when a 24 px circle on its centre meets another target (WCAG 2.5.8's spacing exception); links inside a sentence and controls the browser draws unstyled are exempt.",
+    "Visual consistency: each page is scored in light mode, at the probe's window, from eight parts, each 0–100 and shown with what it measured: palette (the share of the painted area, on an 8 px grid, in a theme colour token), type scale (the share of text, by characters, on the theme's `--font-size-*` scale; without one, 6 sizes or fewer), typefaces (2 families, 3 weights or fewer), spacing (the share of margins, paddings and gaps on the `--spacing-*` scale; equal side margins are centring and not counted), alignment (per container of two or more blocks, the columns its children form over the lines their content starts, centres or ends on, edges within 1 px merged and a line 1–3 px from another counted again; a child spanning the container aligns with any line), line length (paragraphs — text that wraps, of 90 characters or more — at 45–75 characters a line), line height (paragraphs at 1.4 × their size or more) and density (text, images, controls and boxes that draw covering 30–60% of the first screen). A banded part scores 100 inside its band and falls linearly to 0 at twice its upper bound, or at zero. A part with nothing to measure is left out, not given full marks; the page score is the mean of the rest. Icon-font glyphs count as content, not text.",
+    "WCAG beyond contrast: each page, in light mode, is read without being interacted with. Every visible button, link, form control and image must have an accessible name (1.1.1, 4.1.2, 3.3.2), computed from the common subset of the accessible-name algorithm: `aria-labelledby`, `aria-label`, a label (`for=` or wrapping), `alt`, the text inside (with `aria-hidden` parts left out), `title`, `placeholder`. An `\u003cimg alt=\"\"\u003e` without a role is decorative and skipped; the Image widget's `\u003cimg alt=\"\" role=\"img\"\u003e` is not, since the role cancels the decorative reading. `\u003chtml lang\u003e` must be set (3.1.1). A link in running text with no underline, no border and the weight of the text around it must differ from that text by 3:1 (1.4.1). Headings are checked for one level 1 and no level skipped, as warnings: WCAG does not require headings (1.3.1). A text field, select or text area must show its boundary: the best of its border sides and its fill must reach 3:1 against the ancestors' background colours behind it, a warning when not (1.4.11). A bare field inside a box that draws the boundary (an icon beside it, a themed search bar) is measured by the box; a field over a background image is not decided; disabled and read-only fields are exempt. Reflow (1.4.10): the page is narrowed to 320 CSS px and must not scroll sideways; a table that scrolls in its own box is allowed. Text spacing (1.4.12): at each layout width the layout walk runs twice, without and with WCAG's overrides (line height 1.5, letter spacing 0.12 em, word spacing 0.16 em, 2 em after a paragraph); text cut off or painted over only with them is a failure. Then focus: the page is tabbed through from the top, until focus comes back to the first control or leaves the page. Each control that takes focus is captured focused and blurred, over its box and 16 px around it (a field's ring is often its wrapper's); no changed pixel is a failure (2.4.7), and a change that reaches 3:1 against what was there on fewer pixels than half a 1 px line around the control is a warning (1.4.11; half, because a ring at a fractional position is smoothed over several rows of pixels). A focused control none of five points across which is itself is covered (2.4.11).",
+    "Column balance: at each layout width, every HTML table and ARIA grid (Data Grid 2) with two rows or more is read column by column, over its first 50 rows. A cell's width is its content box; its natural width that of a hidden clone beside it with nothing allowed to wrap or clip, so it has the same fonts; it is cut when it or anything in it ends in an ellipsis or a line clamp that hides text; its lines are the distinct line boxes of its text. A column is needy when half its rows or more are cut, or wrap to 3 lines or more; a sibling is idle when its widest value and its header (filters left out) need under half its width, and cutting it to that frees 24 px or more. A column with nothing in it (Data Grid 2's settings column) is neither. A needy column next to idle ones is listed with what giving it the freed width buys: the rows still cut, or the lines its values would take, each value's one-line width divided by the new width. The clones are removed before anything else runs.",
+    "Longer text (`--stretch-text`): after the layout walk, at each width, every visible text node is made 40% longer, each word repeating its own letters (\"Name\" becomes \"NameNa\"), so it gains no place to break; text in an icon font, in SVG, scripts and styles, and input values are left alone. The layout walk runs before and after; a finding after whose check and widget were not found before is listed, with the text as it was. The text is put back before any other walk runs.",
+    "Screenshots (`--evidence`, 8 per page by default, 0 for none): after every walk, each finding's widget is found on the page by its name (and within it, the text the finding quotes), scrolled into view, boxed in magenta and captured with 24 px around it, at most 720×400, in the mode and at the width the finding was made in. Failures come before warnings; the rest are counted. Text that fails in both modes and looks the same in both gets one crop. A screenshot is evidence for its finding and decides nothing.",
+    "Advisory measures, beside the score and not part of it: each page's first screen (1280×720, light mode, unmasked) is screenshotted last. Colourfulness is Hasler \u0026 Süsstrunk's M = √(σrg² + σyb²) + 0.3·√(μrg² + μyb²) over every pixel (rg = R − G, yb = (R + G)/2 − B), named by their nearest band. Visual complexity is the leaf count of a quadtree: a block splits in four while its luminance's standard deviation is over 4 (of 255) and it is larger than 8 px. Content is every pixel that differs visibly (pixelmatch's threshold) from the commonest colour; balance is Ngo, Teo \u0026 Byrne's 1 − (|BMv| + |BMh|)/2, each axis's weights (pixels × distance from the centre line) differing over the larger, and symmetry the share of content whose mirror across the vertical centre line is content too.",
+    "Baseline (`--snapshot`, `--baseline`): each page is screenshotted last, in light mode, 1280 px wide, every scrolling box at its start and the window made as tall as the tallest one's content (at most 6000 px), with `--mask` selectors painted grey. Pages are matched by URL. Two screenshots are compared as pixelmatch does: a pixel is changed when its colour moves more than 0.1 of the YIQ range, which antialiasing by the same browser does not reach; area one page has and the other not is changed. Changed pixels in touching 16 px cells are one region; the three largest per page are cropped before and after. The scores are recomputed from both runs' measures, so an annotation counts on both sides.",
+    "The calculation matches axe-core's colour-contrast rule to two decimals on every text run axe decides (measured on two Mendix 11.16 apps before this report was built); unlike axe, it also decides text over gradients."
+  ],
+  "limits": [
+    "Dark mode is the theme's: `prefers-color-scheme: dark` and the `theme-dark` class, set on the loaded page. A dark mode switched by the app itself (a toggle that loads another stylesheet) is not reached.",
+    "The visual consistency score is not a measure of beauty, and a number from one app says little about another. Parts have equal weights unless `--score-weights` sets them; the defaults and the bands are from typography practice and published studies, not calibrated against designers' ratings of Mendix apps. Dark mode and other widths are not scored; its trend is against a baseline (`--baseline`) only. The advisory measures read the first screen only, at one size, and their complexity is this report's quadtree rule: compare its counts between pages of one app, not with published figures.",
+    "Layout is checked in light mode, at the widths given, with the data the database has now. Text that fits today breaks with longer data; a page measured with short test data has not been shown to fit production data. `--stretch-text` lengthens the text uniformly, which a translation does not: a word that grows more than 40% can still break where nothing was found, and a finding is keyed by check and widget, so a second text breaking in a widget that already broke is not listed again. Column balance reads HTML tables and ARIA grids (Data Grid 2), the first 50 rows of each; rows of cards in a list view or gallery are not tables to it. Its estimate of the lines saved divides each value's one-line width by the new width, which ignores where words break.",
+    "Pages that need a parameter, or have no URL, are listed as not checked: they are opened from other pages, and this report does not click through the app.",
+    "WCAG beyond contrast covers eleven criteria in part, by what the page shows unprompted and as it is tabbed through. A name the algorithm subset cannot compute (CSS-generated content, a shadow root) reads as missing. Whether a name is meaningful, the focus order, keyboard use beyond Tab and anything in a dialog an action opens are not checked: a page with no finding has passed these checks, not WCAG. Text resized to 200 % (1.4.4) is not checked: the browser zooms the page, which is reflow at 640 px, and has no text-only zoom.",
+    "A finding whose widget is not on the page by name, or has no size, has no screenshot; a page has the first `--evidence` of its findings, failures first. Screenshots are only in the HTML report (and the JSON, base64); Markdown says how many there are.",
+    "A baseline comparison says what changed, never whether it is right. Data that differs between the runs (a counter, today's date, a generated id) reads as changed unless it is masked; the comparison is as stable as the database it ran on. The screenshot is one width in light mode, and content past 6000 px is cut off.",
+    "Text over an image (`url()`), a conic gradient, a CSS filter or a blend mode is listed as not decided, never as passed.",
+    "Not measured: hidden text, text clipped entirely out of view by a box that does not scroll (a collapsed menu, a carousel's other slides), and inactive controls, which WCAG exempts. Mendix marks an inactive link with the `disabled` class, which counts.",
+    "Placeholder text and the text inside input fields are not text runs and are not measured yet. Borders are measured for text fields (their boundary) and focus rings (by the focus walk); the boundary of any other control, a button, a checkbox, a chart, is not.",
+    "A translucent sticky header is measured with the page scrolled to the top; what scrolls under it later can change its ground.",
+    "Each page is measured as one role sees it with the data it has now: a list that is empty in this database is not measured with rows."
+  ],
+  "data": {
+    "baseUrl": "http://localhost:8080",
+    "signedInAs": "MxAdmin",
+    "modes": [
+      "light",
+      "dark"
+    ],
+    "pages": [
+      {
+        "name": "Todo.Task_Overview",
+        "home": true,
+        "url": "/",
+        "status": "checked",
+        "checked": 70,
+        "passed": 44,
+        "failures": [
+          {
+            "widget": "btnToggle",
+            "tag": "button",
+            "text": "Done / Undo",
+            "ratio": 2.72,
+            "need": 4.5,
+            "large": false,
+            "fg": "#ffffff",
+            "ground": "#3cb33d",
+            "gradient": false,
+            "px": 14,
+            "weight": 400
+          },
+          {
+            "widget": "btnDelete",
+            "tag": "button",
+            "text": "Delete",
+            "ratio": 4.13,
+            "need": 4.5,
+            "large": false,
+            "fg": "#ffffff",
+            "ground": "#e33f4e",
+            "gradient": false,
+            "px": 14,
+            "weight": 400
+          },
+          {
+            "widget": "btnToggle",
+            "tag": "button",
+            "text": "Done / Undo",
+            "ratio": 2.72,
+            "need": 4.5,
+            "large": false,
+            "fg": "#ffffff",
+            "ground": "#3cb33d",
+            "gradient": false,
+            "px": 14,
+            "weight": 400
+          },
+          {
+            "widget": "btnDelete",
+            "tag": "button",
+            "text": "Delete",
+            "ratio": 4.13,
+            "need": 4.5,
+            "large": false,
+            "fg": "#ffffff",
+            "ground": "#e33f4e",
+            "gradient": false,
+            "px": 14,
+            "weight": 400
+          },
+          {
+            "widget": "btnToggle",
+            "tag": "button",
+            "text": "Done / Undo",
+            "ratio": 2.72,
+            "need": 4.5,
+            "large": false,
+            "fg": "#ffffff",
+            "ground": "#3cb33d",
+            "gradient": false,
+            "px": 14,
+            "weight": 400
+          },
+          {
+            "widget": "btnDelete",
+            "tag": "button",
+            "text": "Delete",
+            "ratio": 4.13,
+            "need": 4.5,
+            "large": false,
+            "fg": "#ffffff",
+            "ground": "#e33f4e",
+            "gradient": false,
+            "px": 14,
+            "weight": 400
+          },
+          {
+            "widget": "btnToggle",
+            "tag": "button",
+            "text": "Done / Undo",
+            "ratio": 2.72,
+            "need": 4.5,
+            "large": false,
+            "fg": "#ffffff",
+            "ground": "#3cb33d",
+            "gradient": false,
+            "px": 14,
+            "weight": 400
+          },
+          {
+            "widget": "btnDelete",
+            "tag": "button",
+            "text": "Delete",
+            "ratio": 4.13,
+            "need": 4.5,
+            "large": false,
+            "fg": "#ffffff",
+            "ground": "#e33f4e",
+            "gradient": false,
+            "px": 14,
+            "weight": 400
+          },
+          {
+            "widget": "btnToggle",
+            "tag": "button",
+            "text": "Done / Undo",
+            "ratio": 2.72,
+            "need": 4.5,
+            "large": false,
+            "fg": "#ffffff",
+            "ground": "#3cb33d",
+            "gradient": false,
+            "px": 14,
+            "weight": 400
+          },
+          {
+            "widget": "btnDelete",
+            "tag": "button",
+            "text": "Delete",
+            "ratio": 4.13,
+            "need": 4.5,
+            "large": false,
+            "fg": "#ffffff",
+            "ground": "#e33f4e",
+            "gradient": false,
+            "px": 14,
+            "weight": 400
+          },
+          {
+            "widget": "btnToggle",
+            "tag": "button",
+            "text": "Done / Undo",
+            "ratio": 2.72,
+            "need": 4.5,
+            "large": false,
+            "fg": "#ffffff",
+            "ground": "#3cb33d",
+            "gradient": false,
+            "px": 14,
+            "weight": 400
+          },
+          {
+            "widget": "btnDelete",
+            "tag": "button",
+            "text": "Delete",
+            "ratio": 4.13,
+            "need": 4.5,
+            "large": false,
+            "fg": "#ffffff",
+            "ground": "#e33f4e",
+            "gradient": false,
+            "px": 14,
+            "weight": 400
+          },
+          {
+            "widget": "btnToggle",
+            "tag": "button",
+            "text": "Done / Undo",
+            "ratio": 2.72,
+            "need": 4.5,
+            "large": false,
+            "fg": "#ffffff",
+            "ground": "#3cb33d",
+            "gradient": false,
+            "px": 14,
+            "weight": 400
+          },
+          {
+            "widget": "btnDelete",
+            "tag": "button",
+            "text": "Delete",
+            "ratio": 4.13,
+            "need": 4.5,
+            "large": false,
+            "fg": "#ffffff",
+            "ground": "#e33f4e",
+            "gradient": false,
+            "px": 14,
+            "weight": 400
+          },
+          {
+            "widget": "btnToggle",
+            "tag": "button",
+            "text": "Done / Undo",
+            "ratio": 2.72,
+            "need": 4.5,
+            "large": false,
+            "fg": "#ffffff",
+            "ground": "#3cb33d",
+            "gradient": false,
+            "px": 14,
+            "weight": 400
+          },
+          {
+            "widget": "btnDelete",
+            "tag": "button",
+            "text": "Delete",
+            "ratio": 4.13,
+            "need": 4.5,
+            "large": false,
+            "fg": "#ffffff",
+            "ground": "#e33f4e",
+            "gradient": false,
+            "px": 14,
+            "weight": 400
+          },
+          {
+            "widget": "btnToggle",
+            "tag": "button",
+            "text": "Done / Undo",
+            "ratio": 2.72,
+            "need": 4.5,
+            "large": false,
+            "fg": "#ffffff",
+            "ground": "#3cb33d",
+            "gradient": false,
+            "px": 14,
+            "weight": 400
+          },
+          {
+            "widget": "btnDelete",
+            "tag": "button",
+            "text": "Delete",
+            "ratio": 4.13,
+            "need": 4.5,
+            "large": false,
+            "fg": "#ffffff",
+            "ground": "#e33f4e",
+            "gradient": false,
+            "px": 14,
+            "weight": 400
+          },
+          {
+            "widget": "btnToggle",
+            "tag": "button",
+            "text": "Done / Undo",
+            "ratio": 2.72,
+            "need": 4.5,
+            "large": false,
+            "fg": "#ffffff",
+            "ground": "#3cb33d",
+            "gradient": false,
+            "px": 14,
+            "weight": 400
+          },
+          {
+            "widget": "btnDelete",
+            "tag": "button",
+            "text": "Delete",
+            "ratio": 4.13,
+            "need": 4.5,
+            "large": false,
+            "fg": "#ffffff",
+            "ground": "#e33f4e",
+            "gradient": false,
+            "px": 14,
+            "weight": 400
+          },
+          {
+            "widget": "btnToggle",
+            "tag": "button",
+            "text": "Done / Undo",
+            "ratio": 2.72,
+            "need": 4.5,
+            "large": false,
+            "fg": "#ffffff",
+            "ground": "#3cb33d",
+            "gradient": false,
+            "px": 14,
+            "weight": 400
+          },
+          {
+            "widget": "btnDelete",
+            "tag": "button",
+            "text": "Delete",
+            "ratio": 4.13,
+            "need": 4.5,
+            "large": false,
+            "fg": "#ffffff",
+            "ground": "#e33f4e",
+            "gradient": false,
+            "px": 14,
+            "weight": 400
+          },
+          {
+            "widget": "btnToggle",
+            "tag": "button",
+            "text": "Done / Undo",
+            "ratio": 2.72,
+            "need": 4.5,
+            "large": false,
+            "fg": "#ffffff",
+            "ground": "#3cb33d",
+            "gradient": false,
+            "px": 14,
+            "weight": 400
+          },
+          {
+            "widget": "btnDelete",
+            "tag": "button",
+            "text": "Delete",
+            "ratio": 4.13,
+            "need": 4.5,
+            "large": false,
+            "fg": "#ffffff",
+            "ground": "#e33f4e",
+            "gradient": false,
+            "px": 14,
+            "weight": 400
+          },
+          {
+            "widget": "btnToggle",
+            "tag": "button",
+            "text": "Done / Undo",
+            "ratio": 2.72,
+            "need": 4.5,
+            "large": false,
+            "fg": "#ffffff",
+            "ground": "#3cb33d",
+            "gradient": false,
+            "px": 14,
+            "weight": 400
+          },
+          {
+            "widget": "btnDelete",
+            "tag": "button",
+            "text": "Delete",
+            "ratio": 4.13,
+            "need": 4.5,
+            "large": false,
+            "fg": "#ffffff",
+            "ground": "#e33f4e",
+            "gradient": false,
+            "px": 14,
+            "weight": 400
+          }
+        ],
+        "failed": 26,
+        "undecidedCount": 0,
+        "skipped": {
+          "clipped": 0,
+          "empty": 0,
+          "hidden": 0,
+          "inactive": 0
+        },
+        "palette": {
+          "tokens": 399,
+          "distinct": 128,
+          "painted": 9,
+          "exact": 9,
+          "tint": 0,
+          "offCount": 0,
+          "palette": [
+            {
+              "colour": "#0f6e6b",
+              "names": [
+                "--mxt-brand",
+                "--mxt-tone-info",
+                "--brand-primary"
+              ]
+            },
+            {
+              "colour": "#0b5754",
+              "names": [
+                "--mxt-brand-hover",
+                "--brand-primary-hover",
+                "--link-hover-color"
+              ]
+            },
+            {
+              "colour": "#ffffff",
+              "names": [
+                "--mxt-brand-ink",
+                "--mxt-surface",
+                "--mxt-rail-ink-active"
+              ]
+            },
+            {
+              "colour": "#1f7a4d",
+              "names": [
+                "--mxt-success",
+                "--brand-success"
+              ]
+            },
+            {
+              "colour": "#b45309",
+              "names": [
+                "--mxt-warning",
+                "--brand-warning"
+              ]
+            },
+            {
+              "colour": "#b42318",
+              "names": [
+                "--mxt-danger",
+                "--brand-danger"
+              ]
+            },
+            {
+              "colour": "#1f5fa8",
+              "names": [
+                "--mxt-info",
+                "--brand-info"
+              ]
+            },
+            {
+              "colour": "#f4f6f8",
+              "names": [
+                "--mxt-ground",
+                "--bg-color"
+              ]
+            },
+            {
+              "colour": "#f9fafb",
+              "names": [
+                "--mxt-surface-alt",
+                "--form-input-bg-disabled",
+                "--grid-bg-striped"
+              ]
+            },
+            {
+              "colour": "#edf2f2",
+              "names": [
+                "--mxt-surface-hover",
+                "--btn-link-bg-hover",
+                "--grid-bg-hover"
+              ]
+            },
+            {
+              "colour": "#e3efef",
+              "names": [
+                "--mxt-surface-selected",
+                "--grid-bg-selected",
+                "--grid-bg-selected-hover"
+              ]
+            },
+            {
+              "colour": "#14181f",
+              "names": [
+                "--mxt-ink",
+                "--mxt-rail",
+                "--color-contrast"
+              ]
+            },
+            {
+              "colour": "#5a6572",
+              "names": [
+                "--mxt-ink-muted",
+                "--bar-secondary-sub-color",
+                "--font-color-detail"
+              ]
+            },
+            {
+              "colour": "#98a1ad",
+              "names": [
+                "--mxt-ink-faint",
+                "--gray",
+                "--form-input-placeholder-color"
+              ]
+            },
+            {
+              "colour": "#dce1e7",
+              "names": [
+                "--mxt-line",
+                "--border-color-default",
+                "--bar-secondary-border-color"
+              ]
+            },
+            {
+              "colour": "#232a34",
+              "names": [
+                "--mxt-rail-line",
+                "--topbar-border-color",
+                "--navtopbar-border-color"
+              ]
+            },
+            {
+              "colour": "#d3d8de",
+              "names": [
+                "--mxt-rail-ink",
+                "--navigation-color",
+                "--navigation-sub-color"
+              ]
+            },
+            {
+              "colour": "#1f7a4d",
+              "names": [
+                "--mxt-tint-ok"
+              ]
+            },
+            {
+              "colour": "#196340",
+              "names": [
+                "--mxt-tone-ok"
+              ]
+            },
+            {
+              "colour": "#b45309",
+              "names": [
+                "--mxt-tint-warn"
+              ]
+            },
+            {
+              "colour": "#8f4207",
+              "names": [
+                "--mxt-tone-warn"
+              ]
+            },
+            {
+              "colour": "#b42318",
+              "names": [
+                "--mxt-tint-risk"
+              ]
+            },
+            {
+              "colour": "#8f1c13",
+              "names": [
+                "--mxt-tone-risk"
+              ]
+            },
+            {
+              "colour": "#0f6e6b",
+              "names": [
+                "--mxt-tint-info"
+              ]
+            },
+            {
+              "colour": "#edeff2",
+              "names": [
+                "--mxt-tint-neutral",
+                "--brand-default",
+                "--tabs-bg-pills"
+              ]
+            },
+            {
+              "colour": "#f5f5f6",
+              "names": [
+                "--brand-default-hover",
+                "--brand-default-200"
+              ]
+            },
+            {
+              "colour": "#246b25",
+              "names": [
+                "--brand-success-hover",
+                "--alert-success-color",
+                "--color-success-darker"
+              ]
+            },
+            {
+              "colour": "#8e6311",
+              "names": [
+                "--brand-warning-hover",
+                "--alert-warning-color",
+                "--color-warning-darker"
+              ]
+            },
+            {
+              "colour": "#88262f",
+              "names": [
+                "--brand-danger-hover",
+                "--alert-danger-color",
+                "--color-danger-darker"
+              ]
+            },
+            {
+              "colour": "#161c24",
+              "names": [
+                "--bar-primary-bg"
+              ]
+            },
+            {
+              "colour": "#1f2732",
+              "names": [
+                "--bar-primary-bg-hover"
+              ]
+            },
+            {
+              "colour": "#232c38",
+              "names": [
+                "--bar-primary-bg-active"
+              ]
+            },
+            {
+              "colour": "#c9d1da",
+              "names": [
+                "--bar-primary-color"
+              ]
+            },
+            {
+              "colour": "#7d8896",
+              "names": [
+                "--bar-primary-sub-color"
+              ]
+            },
+            {
+              "colour": "#ffffff",
+              "names": [
+                "--bar-primary-border-color"
+              ]
+            },
+            {
+              "colour": "#fafafb",
+              "names": [
+                "--bar-secondary-bg-hover",
+                "--callout-default-bg",
+                "--accordion-bg-striped"
+              ]
+            },
+            {
+              "colour": "#e7f0f0",
+              "names": [
+                "--bar-secondary-bg-active",
+                "--color-primary-lighter",
+                "--brand-primary-50"
+              ]
+            },
+            {
+              "colour": "#123a3d",
+              "names": [
+                "--bar-secondary-color-active",
+                "--brand-primary-900"
+              ]
+            },
+            {
+              "colour": "#020557",
+              "names": [
+                "--m-header-bg",
+                "--navtopbar-sub-bg"
+              ]
+            },
+            {
+              "colour": "#000000",
+              "names": [
+                "--navtopbar-bg-secondary",
+                "--shadow-color",
+                "--grid-bg"
+              ]
+            },
+            {
+              "colour": "#ced0d3",
+              "names": [
+                "--shadow-color-border",
+                "--dataview-controls-border-color",
+                "--wizard-default-border-color"
+              ]
+            },
+            {
+              "colour": "#0a1325",
+              "names": [
+                "--form-input-focus-color",
+                "--tabs-color-active",
+                "--tabs-lined-color-active"
+              ]
+            },
+            {
+              "colour": "#9da1a8",
+              "names": [
+                "--form-input-disabled-color"
+              ]
+            },
+            {
+              "colour": "#8798e7",
+              "names": [
+                "--form-input-border-hover-color"
+              ]
+            },
+            {
+              "colour": "#e7e7e9",
+              "names": [
+                "--form-input-static-border-color",
+                "--btn-default-bg-hover",
+                "--grid-footer-bg"
+              ]
+            },
+            {
+              "colour": "#3cb33d",
+              "names": [
+                "--btn-success-bg",
+                "--btn-success-border-color",
+                "--label-success-bg"
+              ]
+            },
+            {
+              "colour": "#eca51c",
+              "names": [
+                "--btn-warning-bg",
+                "--btn-warning-border-color",
+                "--label-warning-bg"
+              ]
+            },
+            {
+              "colour": "#e33f4e",
+              "names": [
+                "--btn-danger-bg",
+                "--btn-danger-border-color",
+                "--label-danger-bg"
+              ]
+            },
+            {
+              "colour": "#308f31",
+              "names": [
+                "--btn-success-bg-hover",
+                "--accordion-header-success-bg-hover"
+              ]
+            },
+            {
+              "colour": "#bd8416",
+              "names": [
+                "--btn-warning-bg-hover",
+                "--accordion-header-warning-bg-hover"
+              ]
+            },
+            {
+              "colour": "#b6323e",
+              "names": [
+                "--btn-danger-bg-hover",
+                "--accordion-header-danger-bg-hover"
+              ]
+            },
+            {
+              "colour": "#f4f5f7",
+              "names": [
+                "--btn-default-bg-active",
+                "--brand-default-300"
+              ]
+            },
+            {
+              "colour": "#1f7a4d",
+              "names": [
+                "--btn-success-bg-active",
+                "--brand-success-500"
+              ]
+            },
+            {
+              "colour": "#b45309",
+              "names": [
+                "--btn-warning-bg-active",
+                "--brand-warning-500"
+              ]
+            },
+            {
+              "colour": "#b42318",
+              "names": [
+                "--btn-danger-bg-active",
+                "--brand-danger-500"
+              ]
+            },
+            {
+              "colour": "#edeff2",
+              "names": [
+                "--btn-link-bg-active",
+                "--brand-default-500"
+              ]
+            },
+            {
+              "colour": "#ffffff",
+              "names": [
+                "--header-text-color-detail"
+              ]
+            },
+            {
+              "colour": "#a9acb3",
+              "names": [
+                "--grid-paging-color"
+              ]
+            },
+            {
+              "colour": "#264ae5",
+              "names": [
+                "--grid-paging-color-hover",
+                "--tabs-bg-active",
+                "--label-primary-bg"
+              ]
+            },
+            {
+              "colour": "#6c717e",
+              "names": [
+                "--tabs-color"
+              ]
+            },
+            {
+              "colour": "#dbdddf",
+              "names": [
+                "--tabs-bg-hover"
+              ]
+            },
+            {
+              "colour": "#f8f8f8",
+              "names": [
+                "--dataview-emptymessage-bg",
+                "--accordion-header-default-bg-hover"
+              ]
+            },
+            {
+              "colour": "#80adaf",
+              "names": [
+                "--card-border-color-hover"
+              ]
+            },
+            {
+              "colour": "#d4dbfa",
+              "names": [
+                "--alert-primary-bg"
+              ]
+            },
+            {
+              "colour": "#d8f0d8",
+              "names": [
+                "--alert-success-bg",
+                "--wizard-visited-bg",
+                "--callout-success-bg"
+              ]
+            },
+            {
+              "colour": "#fbedd2",
+              "names": [
+                "--alert-warning-bg",
+                "--callout-warning-bg",
+                "--color-warning-light"
+              ]
+            },
+            {
+              "colour": "#f9d9dc",
+              "names": [
+                "--alert-danger-bg",
+                "--callout-danger-bg",
+                "--color-danger-light"
+              ]
+            },
+            {
+              "colour": "#1f3696",
+              "names": [
+                "--alert-primary-color",
+                "--alert-primary-border-color"
+              ]
+            },
+            {
+              "colour": "#2a7d2b",
+              "names": [
+                "--alert-success-border-color",
+                "--wizard-visited-color",
+                "--wizard-visited-step-color"
+              ]
+            },
+            {
+              "colour": "#a57414",
+              "names": [
+                "--alert-warning-border-color",
+                "--color-warning-dark",
+                "--brand-warning-600"
+              ]
+            },
+            {
+              "colour": "#9f2c37",
+              "names": [
+                "--alert-danger-border-color",
+                "--color-danger-dark",
+                "--brand-danger-600"
+              ]
+            },
+            {
+              "colour": "#d4dbfa",
+              "names": [
+                "--wizard-active-bg",
+                "--alert-info-bg",
+                "--color-primary-light"
+              ]
+            },
+            {
+              "colour": "#1b34a0",
+              "names": [
+                "--wizard-active-color",
+                "--wizard-active-step-color",
+                "--wizard-active-border-color"
+              ]
+            },
+            {
+              "colour": "#a8b7f5",
+              "names": [
+                "--callout-primary-bg"
+              ]
+            },
+            {
+              "colour": "#f0f1f2",
+              "names": [
+                "--accordion-bg-striped-hover"
+              ]
+            },
+            {
+              "colour": "#1e3bb7",
+              "names": [
+                "--accordion-header-primary-bg-hover"
+              ]
+            },
+            {
+              "colour": "#24276c",
+              "names": [
+                "--btn-inverse-bg",
+                "--btn-inverse-border-color",
+                "--label-inverse-bg"
+              ]
+            },
+            {
+              "colour": "#0086d9",
+              "names": [
+                "--btn-info-bg",
+                "--btn-info-border-color",
+                "--label-info-bg"
+              ]
+            },
+            {
+              "colour": "#505289",
+              "names": [
+                "--btn-inverse-bg-hover"
+              ]
+            },
+            {
+              "colour": "#006bae",
+              "names": [
+                "--btn-info-bg-hover"
+              ]
+            },
+            {
+              "colour": "#172c89",
+              "names": [
+                "--alert-info-color",
+                "--color-primary-darker",
+                "--brand-primary-700"
+              ]
+            },
+            {
+              "colour": "#cce7f7",
+              "names": [
+                "--callout-info-bg"
+              ]
+            },
+            {
+              "colour": "#f5f6f7",
+              "names": [
+                "--gray-lighter",
+                "--color-default-lighter",
+                "--gray-50"
+              ]
+            },
+            {
+              "colour": "#c1c7ce",
+              "names": [
+                "--gray-light",
+                "--gray-300"
+              ]
+            },
+            {
+              "colour": "#d6d9de",
+              "names": [
+                "--gray-primary",
+                "--gray-200"
+              ]
+            },
+            {
+              "colour": "#636a74",
+              "names": [
+                "--gray-dark",
+                "--color-default-darker",
+                "--gray-700"
+              ]
+            },
+            {
+              "colour": "#565c66",
+              "names": [
+                "--gray-darker",
+                "--gray-800"
+              ]
+            },
+            {
+              "colour": "#7e8691",
+              "names": [
+                "--color-default-dark",
+                "--gray-600"
+              ]
+            },
+            {
+              "colour": "#eaecef",
+              "names": [
+                "--color-default-light",
+                "--gray-100"
+              ]
+            },
+            {
+              "colour": "#e9f2ed",
+              "names": [
+                "--color-success-lighter",
+                "--brand-success-50"
+              ]
+            },
+            {
+              "colour": "#f7eee6",
+              "names": [
+                "--color-warning-lighter",
+                "--brand-warning-50"
+              ]
+            },
+            {
+              "colour": "#f7e9e8",
+              "names": [
+                "--color-danger-lighter",
+                "--brand-danger-50"
+              ]
+            },
+            {
+              "colour": "#a8b7f5",
+              "names": [
+                "--brand-primary-200"
+              ]
+            },
+            {
+              "colour": "#6fa8a6",
+              "names": [
+                "--brand-primary-300"
+              ]
+            },
+            {
+              "colour": "#3f8b89",
+              "names": [
+                "--brand-primary-400"
+              ]
+            },
+            {
+              "colour": "#0f6e6b",
+              "names": [
+                "--brand-primary-500"
+              ]
+            },
+            {
+              "colour": "#124345",
+              "names": [
+                "--brand-primary-800"
+              ]
+            },
+            {
+              "colour": "#b1e1b1",
+              "names": [
+                "--brand-success-200"
+              ]
+            },
+            {
+              "colour": "#79af94",
+              "names": [
+                "--brand-success-300"
+              ]
+            },
+            {
+              "colour": "#4c9571",
+              "names": [
+                "--brand-success-400"
+              ]
+            },
+            {
+              "colour": "#1a4936",
+              "names": [
+                "--brand-success-800"
+              ]
+            },
+            {
+              "colour": "#183f31",
+              "names": [
+                "--brand-success-900"
+              ]
+            },
+            {
+              "colour": "#f7dba4",
+              "names": [
+                "--brand-warning-200"
+              ]
+            },
+            {
+              "colour": "#d2986b",
+              "names": [
+                "--brand-warning-300"
+              ]
+            },
+            {
+              "colour": "#c3753a",
+              "names": [
+                "--brand-warning-400"
+              ]
+            },
+            {
+              "colour": "#643614",
+              "names": [
+                "--brand-warning-800"
+              ]
+            },
+            {
+              "colour": "#543016",
+              "names": [
+                "--brand-warning-900"
+              ]
+            },
+            {
+              "colour": "#f4b2b8",
+              "names": [
+                "--brand-danger-200"
+              ]
+            },
+            {
+              "colour": "#d27b74",
+              "names": [
+                "--brand-danger-300"
+              ]
+            },
+            {
+              "colour": "#c34f46",
+              "names": [
+                "--brand-danger-400"
+              ]
+            },
+            {
+              "colour": "#641d1b",
+              "names": [
+                "--brand-danger-800"
+              ]
+            },
+            {
+              "colour": "#541c1c",
+              "names": [
+                "--brand-danger-900"
+              ]
+            },
+            {
+              "colour": "#fdfdfe",
+              "names": [
+                "--brand-default-50"
+              ]
+            },
+            {
+              "colour": "#f1f2f5",
+              "names": [
+                "--brand-default-400"
+              ]
+            },
+            {
+              "colour": "#a2a2a3",
+              "names": [
+                "--brand-default-600"
+              ]
+            },
+            {
+              "colour": "#8b8b8c",
+              "names": [
+                "--brand-default-700"
+              ]
+            },
+            {
+              "colour": "#818388",
+              "names": [
+                "--brand-default-800"
+              ]
+            },
+            {
+              "colour": "#6b6e73",
+              "names": [
+                "--brand-default-900"
+              ]
+            },
+            {
+              "colour": "#adb4bd",
+              "names": [
+                "--gray-400"
+              ]
+            },
+            {
+              "colour": "#98a1ad",
+              "names": [
+                "--gray-500"
+              ]
+            },
+            {
+              "colour": "#494f58",
+              "names": [
+                "--gray-900"
+              ]
+            },
+            {
+              "colour": "#ffffff",
+              "names": [
+                "--navtopbar-bg-hover",
+                "--navigation-bg-hover",
+                "--navigation-border-color"
+              ]
+            },
+            {
+              "colour": "#ffffff",
+              "names": [
+                "--navtopbar-bg-active",
+                "--navigation-bg-active",
+                "--navsidebar-bg-active"
+              ]
+            },
+            {
+              "colour": "#282b70",
+              "names": [
+                "--navtopbar-sub-bg-hover",
+                "--navtopbar-sub-bg-active"
+              ]
+            },
+            {
+              "colour": "#ffffff",
+              "names": [
+                "--navigation-sub-bg",
+                "--navsidebar-sub-bg"
+              ]
+            },
+            {
+              "colour": "#000000",
+              "names": [
+                "--navigation-sub-bg-hover"
+              ]
+            },
+            {
+              "colour": "#000000",
+              "names": [
+                "--navigation-sub-bg-active"
+              ]
+            },
+            {
+              "colour": "#171946",
+              "names": [
+                "--navsidebar-sub-bg-header",
+                "--navsidebar-sub-bg-collapsed"
+              ]
+            }
+          ]
+        },
+        "dark": {
+          "checked": 70,
+          "passed": 57,
+          "failures": [
+            {
+              "widget": "btnDelete",
+              "tag": "button",
+              "text": "Delete",
+              "ratio": 4.01,
+              "need": 4.5,
+              "large": false,
+              "fg": "#06231f",
+              "ground": "#e33f4e",
+              "gradient": false,
+              "px": 14,
+              "weight": 400
+            },
+            {
+              "widget": "btnDelete",
+              "tag": "button",
+              "text": "Delete",
+              "ratio": 4.01,
+              "need": 4.5,
+              "large": false,
+              "fg": "#06231f",
+              "ground": "#e33f4e",
+              "gradient": false,
+              "px": 14,
+              "weight": 400
+            },
+            {
+              "widget": "btnDelete",
+              "tag": "button",
+              "text": "Delete",
+              "ratio": 4.01,
+              "need": 4.5,
+              "large": false,
+              "fg": "#06231f",
+              "ground": "#e33f4e",
+              "gradient": false,
+              "px": 14,
+              "weight": 400
+            },
+            {
+              "widget": "btnDelete",
+              "tag": "button",
+              "text": "Delete",
+              "ratio": 4.01,
+              "need": 4.5,
+              "large": false,
+              "fg": "#06231f",
+              "ground": "#e33f4e",
+              "gradient": false,
+              "px": 14,
+              "weight": 400
+            },
+            {
+              "widget": "btnDelete",
+              "tag": "button",
+              "text": "Delete",
+              "ratio": 4.01,
+              "need": 4.5,
+              "large": false,
+              "fg": "#06231f",
+              "ground": "#e33f4e",
+              "gradient": false,
+              "px": 14,
+              "weight": 400
+            },
+            {
+              "widget": "btnDelete",
+              "tag": "button",
+              "text": "Delete",
+              "ratio": 4.01,
+              "need": 4.5,
+              "large": false,
+              "fg": "#06231f",
+              "ground": "#e33f4e",
+              "gradient": false,
+              "px": 14,
+              "weight": 400
+            },
+            {
+              "widget": "btnDelete",
+              "tag": "button",
+              "text": "Delete",
+              "ratio": 4.01,
+              "need": 4.5,
+              "large": false,
+              "fg": "#06231f",
+              "ground": "#e33f4e",
+              "gradient": false,
+              "px": 14,
+              "weight": 400
+            },
+            {
+              "widget": "btnDelete",
+              "tag": "button",
+              "text": "Delete",
+              "ratio": 4.01,
+              "need": 4.5,
+              "large": false,
+              "fg": "#06231f",
+              "ground": "#e33f4e",
+              "gradient": false,
+              "px": 14,
+              "weight": 400
+            },
+            {
+              "widget": "btnDelete",
+              "tag": "button",
+              "text": "Delete",
+              "ratio": 4.01,
+              "need": 4.5,
+              "large": false,
+              "fg": "#06231f",
+              "ground": "#e33f4e",
+              "gradient": false,
+              "px": 14,
+              "weight": 400
+            },
+            {
+              "widget": "btnDelete",
+              "tag": "button",
+              "text": "Delete",
+              "ratio": 4.01,
+              "need": 4.5,
+              "large": false,
+              "fg": "#06231f",
+              "ground": "#e33f4e",
+              "gradient": false,
+              "px": 14,
+              "weight": 400
+            },
+            {
+              "widget": "btnDelete",
+              "tag": "button",
+              "text": "Delete",
+              "ratio": 4.01,
+              "need": 4.5,
+              "large": false,
+              "fg": "#06231f",
+              "ground": "#e33f4e",
+              "gradient": false,
+              "px": 14,
+              "weight": 400
+            },
+            {
+              "widget": "btnDelete",
+              "tag": "button",
+              "text": "Delete",
+              "ratio": 4.01,
+              "need": 4.5,
+              "large": false,
+              "fg": "#06231f",
+              "ground": "#e33f4e",
+              "gradient": false,
+              "px": 14,
+              "weight": 400
+            },
+            {
+              "widget": "btnDelete",
+              "tag": "button",
+              "text": "Delete",
+              "ratio": 4.01,
+              "need": 4.5,
+              "large": false,
+              "fg": "#06231f",
+              "ground": "#e33f4e",
+              "gradient": false,
+              "px": 14,
+              "weight": 400
+            }
+          ],
+          "failed": 13,
+          "undecidedCount": 0,
+          "skipped": {
+            "clipped": 0,
+            "empty": 0,
+            "hidden": 0,
+            "inactive": 0
+          },
+          "changed": 70,
+          "hardCoded": [
+            {
+              "widget": "btnToggle",
+              "tag": "button",
+              "text": "Done / Undo",
+              "stayed": "background",
+              "lightFg": "#ffffff",
+              "lightGround": "#3cb33d",
+              "darkFg": "#06231f",
+              "darkGround": "#3cb33d",
+              "ratio": 6.08,
+              "need": 4.5
+            },
+            {
+              "widget": "btnDelete",
+              "tag": "button",
+              "text": "Delete",
+              "stayed": "background",
+              "lightFg": "#ffffff",
+              "lightGround": "#e33f4e",
+              "darkFg": "#06231f",
+              "darkGround": "#e33f4e",
+              "ratio": 4.01,
+              "need": 4.5
+            },
+            {
+              "widget": "btnToggle",
+              "tag": "button",
+              "text": "Done / Undo",
+              "stayed": "background",
+              "lightFg": "#ffffff",
+              "lightGround": "#3cb33d",
+              "darkFg": "#06231f",
+              "darkGround": "#3cb33d",
+              "ratio": 6.08,
+              "need": 4.5
+            },
+            {
+              "widget": "btnDelete",
+              "tag": "button",
+              "text": "Delete",
+              "stayed": "background",
+              "lightFg": "#ffffff",
+              "lightGround": "#e33f4e",
+              "darkFg": "#06231f",
+              "darkGround": "#e33f4e",
+              "ratio": 4.01,
+              "need": 4.5
+            },
+            {
+              "widget": "btnToggle",
+              "tag": "button",
+              "text": "Done / Undo",
+              "stayed": "background",
+              "lightFg": "#ffffff",
+              "lightGround": "#3cb33d",
+              "darkFg": "#06231f",
+              "darkGround": "#3cb33d",
+              "ratio": 6.08,
+              "need": 4.5
+            },
+            {
+              "widget": "btnDelete",
+              "tag": "button",
+              "text": "Delete",
+              "stayed": "background",
+              "lightFg": "#ffffff",
+              "lightGround": "#e33f4e",
+              "darkFg": "#06231f",
+              "darkGround": "#e33f4e",
+              "ratio": 4.01,
+              "need": 4.5
+            },
+            {
+              "widget": "btnToggle",
+              "tag": "button",
+              "text": "Done / Undo",
+              "stayed": "background",
+              "lightFg": "#ffffff",
+              "lightGround": "#3cb33d",
+              "darkFg": "#06231f",
+              "darkGround": "#3cb33d",
+              "ratio": 6.08,
+              "need": 4.5
+            },
+            {
+              "widget": "btnDelete",
+              "tag": "button",
+              "text": "Delete",
+              "stayed": "background",
+              "lightFg": "#ffffff",
+              "lightGround": "#e33f4e",
+              "darkFg": "#06231f",
+              "darkGround": "#e33f4e",
+              "ratio": 4.01,
+              "need": 4.5
+            },
+            {
+              "widget": "btnToggle",
+              "tag": "button",
+              "text": "Done / Undo",
+              "stayed": "background",
+              "lightFg": "#ffffff",
+              "lightGround": "#3cb33d",
+              "darkFg": "#06231f",
+              "darkGround": "#3cb33d",
+              "ratio": 6.08,
+              "need": 4.5
+            },
+            {
+              "widget": "btnDelete",
+              "tag": "button",
+              "text": "Delete",
+              "stayed": "background",
+              "lightFg": "#ffffff",
+              "lightGround": "#e33f4e",
+              "darkFg": "#06231f",
+              "darkGround": "#e33f4e",
+              "ratio": 4.01,
+              "need": 4.5
+            },
+            {
+              "widget": "btnToggle",
+              "tag": "button",
+              "text": "Done / Undo",
+              "stayed": "background",
+              "lightFg": "#ffffff",
+              "lightGround": "#3cb33d",
+              "darkFg": "#06231f",
+              "darkGround": "#3cb33d",
+              "ratio": 6.08,
+              "need": 4.5
+            },
+            {
+              "widget": "btnDelete",
+              "tag": "button",
+              "text": "Delete",
+              "stayed": "background",
+              "lightFg": "#ffffff",
+              "lightGround": "#e33f4e",
+              "darkFg": "#06231f",
+              "darkGround": "#e33f4e",
+              "ratio": 4.01,
+              "need": 4.5
+            },
+            {
+              "widget": "btnToggle",
+              "tag": "button",
+              "text": "Done / Undo",
+              "stayed": "background",
+              "lightFg": "#ffffff",
+              "lightGround": "#3cb33d",
+              "darkFg": "#06231f",
+              "darkGround": "#3cb33d",
+              "ratio": 6.08,
+              "need": 4.5
+            },
+            {
+              "widget": "btnDelete",
+              "tag": "button",
+              "text": "Delete",
+              "stayed": "background",
+              "lightFg": "#ffffff",
+              "lightGround": "#e33f4e",
+              "darkFg": "#06231f",
+              "darkGround": "#e33f4e",
+              "ratio": 4.01,
+              "need": 4.5
+            },
+            {
+              "widget": "btnToggle",
+              "tag": "button",
+              "text": "Done / Undo",
+              "stayed": "background",
+              "lightFg": "#ffffff",
+              "lightGround": "#3cb33d",
+              "darkFg": "#06231f",
+              "darkGround": "#3cb33d",
+              "ratio": 6.08,
+              "need": 4.5
+            },
+            {
+              "widget": "btnDelete",
+              "tag": "button",
+              "text": "Delete",
+              "stayed": "background",
+              "lightFg": "#ffffff",
+              "lightGround": "#e33f4e",
+              "darkFg": "#06231f",
+              "darkGround": "#e33f4e",
+              "ratio": 4.01,
+              "need": 4.5
+            },
+            {
+              "widget": "btnToggle",
+              "tag": "button",
+              "text": "Done / Undo",
+              "stayed": "background",
+              "lightFg": "#ffffff",
+              "lightGround": "#3cb33d",
+              "darkFg": "#06231f",
+              "darkGround": "#3cb33d",
+              "ratio": 6.08,
+              "need": 4.5
+            },
+            {
+              "widget": "btnDelete",
+              "tag": "button",
+              "text": "Delete",
+              "stayed": "background",
+              "lightFg": "#ffffff",
+              "lightGround": "#e33f4e",
+              "darkFg": "#06231f",
+              "darkGround": "#e33f4e",
+              "ratio": 4.01,
+              "need": 4.5
+            },
+            {
+              "widget": "btnToggle",
+              "tag": "button",
+              "text": "Done / Undo",
+              "stayed": "background",
+              "lightFg": "#ffffff",
+              "lightGround": "#3cb33d",
+              "darkFg": "#06231f",
+              "darkGround": "#3cb33d",
+              "ratio": 6.08,
+              "need": 4.5
+            },
+            {
+              "widget": "btnDelete",
+              "tag": "button",
+              "text": "Delete",
+              "stayed": "background",
+              "lightFg": "#ffffff",
+              "lightGround": "#e33f4e",
+              "darkFg": "#06231f",
+              "darkGround": "#e33f4e",
+              "ratio": 4.01,
+              "need": 4.5
+            },
+            {
+              "widget": "btnToggle",
+              "tag": "button",
+              "text": "Done / Undo",
+              "stayed": "background",
+              "lightFg": "#ffffff",
+              "lightGround": "#3cb33d",
+              "darkFg": "#06231f",
+              "darkGround": "#3cb33d",
+              "ratio": 6.08,
+              "need": 4.5
+            },
+            {
+              "widget": "btnDelete",
+              "tag": "button",
+              "text": "Delete",
+              "stayed": "background",
+              "lightFg": "#ffffff",
+              "lightGround": "#e33f4e",
+              "darkFg": "#06231f",
+              "darkGround": "#e33f4e",
+              "ratio": 4.01,
+              "need": 4.5
+            },
+            {
+              "widget": "btnToggle",
+              "tag": "button",
+              "text": "Done / Undo",
+              "stayed": "background",
+              "lightFg": "#ffffff",
+              "lightGround": "#3cb33d",
+              "darkFg": "#06231f",
+              "darkGround": "#3cb33d",
+              "ratio": 6.08,
+              "need": 4.5
+            },
+            {
+              "widget": "btnDelete",
+              "tag": "button",
+              "text": "Delete",
+              "stayed": "background",
+              "lightFg": "#ffffff",
+              "lightGround": "#e33f4e",
+              "darkFg": "#06231f",
+              "darkGround": "#e33f4e",
+              "ratio": 4.01,
+              "need": 4.5
+            },
+            {
+              "widget": "btnToggle",
+              "tag": "button",
+              "text": "Done / Undo",
+              "stayed": "background",
+              "lightFg": "#ffffff",
+              "lightGround": "#3cb33d",
+              "darkFg": "#06231f",
+              "darkGround": "#3cb33d",
+              "ratio": 6.08,
+              "need": 4.5
+            },
+            {
+              "widget": "btnDelete",
+              "tag": "button",
+              "text": "Delete",
+              "stayed": "background",
+              "lightFg": "#ffffff",
+              "lightGround": "#e33f4e",
+              "darkFg": "#06231f",
+              "darkGround": "#e33f4e",
+              "ratio": 4.01,
+              "need": 4.5
+            }
+          ],
+          "hardCodedCount": 26,
+          "palette": {
+            "tokens": 399,
+            "distinct": 131,
+            "painted": 10,
+            "exact": 10,
+            "tint": 0,
+            "offCount": 0,
+            "palette": [
+              {
+                "colour": "#2aa39f",
+                "names": [
+                  "--mxt-brand",
+                  "--brand-primary",
+                  "--link-color"
+                ]
+              },
+              {
+                "colour": "#3fbdb8",
+                "names": [
+                  "--mxt-brand-hover",
+                  "--mxt-tone-info",
+                  "--brand-primary-hover"
+                ]
+              },
+              {
+                "colour": "#06231f",
+                "names": [
+                  "--mxt-brand-ink",
+                  "--btn-primary-color",
+                  "--btn-success-color"
+                ]
+              },
+              {
+                "colour": "#3fb950",
+                "names": [
+                  "--mxt-success",
+                  "--brand-success"
+                ]
+              },
+              {
+                "colour": "#d29922",
+                "names": [
+                  "--mxt-warning",
+                  "--brand-warning"
+                ]
+              },
+              {
+                "colour": "#f85149",
+                "names": [
+                  "--mxt-danger",
+                  "--brand-danger"
+                ]
+              },
+              {
+                "colour": "#58a6ff",
+                "names": [
+                  "--mxt-info",
+                  "--brand-info"
+                ]
+              },
+              {
+                "colour": "#0e1116",
+                "names": [
+                  "--mxt-ground",
+                  "--bg-color"
+                ]
+              },
+              {
+                "colour": "#161b22",
+                "names": [
+                  "--mxt-surface",
+                  "--color-base",
+                  "--bar-secondary-bg"
+                ]
+              },
+              {
+                "colour": "#1b212a",
+                "names": [
+                  "--mxt-surface-alt",
+                  "--form-input-bg-disabled",
+                  "--grid-bg-striped"
+                ]
+              },
+              {
+                "colour": "#1f2630",
+                "names": [
+                  "--mxt-surface-hover",
+                  "--btn-link-bg-hover",
+                  "--grid-bg-hover"
+                ]
+              },
+              {
+                "colour": "#14312f",
+                "names": [
+                  "--mxt-surface-selected",
+                  "--grid-bg-selected",
+                  "--grid-bg-selected-hover"
+                ]
+              },
+              {
+                "colour": "#e6edf3",
+                "names": [
+                  "--mxt-ink",
+                  "--color-contrast",
+                  "--font-color-default"
+                ]
+              },
+              {
+                "colour": "#98a3b3",
+                "names": [
+                  "--mxt-ink-muted",
+                  "--bar-secondary-sub-color",
+                  "--font-color-detail"
+                ]
+              },
+              {
+                "colour": "#6b7787",
+                "names": [
+                  "--mxt-ink-faint",
+                  "--gray",
+                  "--form-input-placeholder-color"
+                ]
+              },
+              {
+                "colour": "#262c36",
+                "names": [
+                  "--mxt-line",
+                  "--border-color-default",
+                  "--bar-secondary-border-color"
+                ]
+              },
+              {
+                "colour": "#0a0d11",
+                "names": [
+                  "--mxt-rail",
+                  "--topbar-bg",
+                  "--navtopbar-bg"
+                ]
+              },
+              {
+                "colour": "#1c222b",
+                "names": [
+                  "--mxt-rail-line",
+                  "--topbar-border-color",
+                  "--navtopbar-border-color"
+                ]
+              },
+              {
+                "colour": "#b6c0cc",
+                "names": [
+                  "--mxt-rail-ink",
+                  "--navigation-color",
+                  "--navigation-sub-color"
+                ]
+              },
+              {
+                "colour": "#ffffff",
+                "names": [
+                  "--mxt-rail-ink-active",
+                  "--font-color-contrast",
+                  "--bar-primary-color-hover"
+                ]
+              },
+              {
+                "colour": "#3fb950",
+                "names": [
+                  "--mxt-tint-ok"
+                ]
+              },
+              {
+                "colour": "#56d364",
+                "names": [
+                  "--mxt-tone-ok"
+                ]
+              },
+              {
+                "colour": "#d29922",
+                "names": [
+                  "--mxt-tint-warn"
+                ]
+              },
+              {
+                "colour": "#e3b341",
+                "names": [
+                  "--mxt-tone-warn"
+                ]
+              },
+              {
+                "colour": "#f85149",
+                "names": [
+                  "--mxt-tint-risk"
+                ]
+              },
+              {
+                "colour": "#ff7b72",
+                "names": [
+                  "--mxt-tone-risk"
+                ]
+              },
+              {
+                "colour": "#2aa39f",
+                "names": [
+                  "--mxt-tint-info"
+                ]
+              },
+              {
+                "colour": "#21262d",
+                "names": [
+                  "--mxt-tint-neutral",
+                  "--brand-default",
+                  "--tabs-bg-pills"
+                ]
+              },
+              {
+                "colour": "#f5f5f6",
+                "names": [
+                  "--brand-default-hover",
+                  "--brand-default-200"
+                ]
+              },
+              {
+                "colour": "#246b25",
+                "names": [
+                  "--brand-success-hover",
+                  "--alert-success-color",
+                  "--color-success-darker"
+                ]
+              },
+              {
+                "colour": "#8e6311",
+                "names": [
+                  "--brand-warning-hover",
+                  "--alert-warning-color",
+                  "--color-warning-darker"
+                ]
+              },
+              {
+                "colour": "#88262f",
+                "names": [
+                  "--brand-danger-hover",
+                  "--alert-danger-color",
+                  "--color-danger-darker"
+                ]
+              },
+              {
+                "colour": "#161c24",
+                "names": [
+                  "--bar-primary-bg"
+                ]
+              },
+              {
+                "colour": "#1f2732",
+                "names": [
+                  "--bar-primary-bg-hover"
+                ]
+              },
+              {
+                "colour": "#232c38",
+                "names": [
+                  "--bar-primary-bg-active"
+                ]
+              },
+              {
+                "colour": "#c9d1da",
+                "names": [
+                  "--bar-primary-color"
+                ]
+              },
+              {
+                "colour": "#7d8896",
+                "names": [
+                  "--bar-primary-sub-color"
+                ]
+              },
+              {
+                "colour": "#ffffff",
+                "names": [
+                  "--bar-primary-border-color"
+                ]
+              },
+              {
+                "colour": "#fafafb",
+                "names": [
+                  "--bar-secondary-bg-hover",
+                  "--callout-default-bg",
+                  "--accordion-bg-striped"
+                ]
+              },
+              {
+                "colour": "#18292f",
+                "names": [
+                  "--bar-secondary-bg-active",
+                  "--color-primary-lighter",
+                  "--brand-primary-50"
+                ]
+              },
+              {
+                "colour": "#9bcfd1",
+                "names": [
+                  "--bar-secondary-color-active",
+                  "--brand-primary-900"
+                ]
+              },
+              {
+                "colour": "#020557",
+                "names": [
+                  "--m-header-bg",
+                  "--navtopbar-sub-bg"
+                ]
+              },
+              {
+                "colour": "#000000",
+                "names": [
+                  "--navtopbar-bg-secondary",
+                  "--shadow-color",
+                  "--grid-bg"
+                ]
+              },
+              {
+                "colour": "#ced0d3",
+                "names": [
+                  "--shadow-color-border",
+                  "--dataview-controls-border-color",
+                  "--wizard-default-border-color"
+                ]
+              },
+              {
+                "colour": "#0a1325",
+                "names": [
+                  "--form-input-focus-color",
+                  "--tabs-color-active",
+                  "--tabs-lined-color-active"
+                ]
+              },
+              {
+                "colour": "#9da1a8",
+                "names": [
+                  "--form-input-disabled-color"
+                ]
+              },
+              {
+                "colour": "#8798e7",
+                "names": [
+                  "--form-input-border-hover-color"
+                ]
+              },
+              {
+                "colour": "#e7e7e9",
+                "names": [
+                  "--form-input-static-border-color",
+                  "--btn-default-bg-hover",
+                  "--grid-footer-bg"
+                ]
+              },
+              {
+                "colour": "#3cb33d",
+                "names": [
+                  "--btn-success-bg",
+                  "--btn-success-border-color",
+                  "--label-success-bg"
+                ]
+              },
+              {
+                "colour": "#eca51c",
+                "names": [
+                  "--btn-warning-bg",
+                  "--btn-warning-border-color",
+                  "--label-warning-bg"
+                ]
+              },
+              {
+                "colour": "#e33f4e",
+                "names": [
+                  "--btn-danger-bg",
+                  "--btn-danger-border-color",
+                  "--label-danger-bg"
+                ]
+              },
+              {
+                "colour": "#308f31",
+                "names": [
+                  "--btn-success-bg-hover",
+                  "--accordion-header-success-bg-hover"
+                ]
+              },
+              {
+                "colour": "#bd8416",
+                "names": [
+                  "--btn-warning-bg-hover",
+                  "--accordion-header-warning-bg-hover"
+                ]
+              },
+              {
+                "colour": "#b6323e",
+                "names": [
+                  "--btn-danger-bg-hover",
+                  "--accordion-header-danger-bg-hover"
+                ]
+              },
+              {
+                "colour": "#1d2229",
+                "names": [
+                  "--btn-default-bg-active",
+                  "--brand-default-300"
+                ]
+              },
+              {
+                "colour": "#3fb950",
+                "names": [
+                  "--btn-success-bg-active",
+                  "--brand-success-500"
+                ]
+              },
+              {
+                "colour": "#d29922",
+                "names": [
+                  "--btn-warning-bg-active",
+                  "--brand-warning-500"
+                ]
+              },
+              {
+                "colour": "#f85149",
+                "names": [
+                  "--btn-danger-bg-active",
+                  "--brand-danger-500"
+                ]
+              },
+              {
+                "colour": "#21262d",
+                "names": [
+                  "--btn-link-bg-active",
+                  "--brand-default-500"
+                ]
+              },
+              {
+                "colour": "#ffffff",
+                "names": [
+                  "--header-text-color-detail"
+                ]
+              },
+              {
+                "colour": "#a9acb3",
+                "names": [
+                  "--grid-paging-color"
+                ]
+              },
+              {
+                "colour": "#264ae5",
+                "names": [
+                  "--grid-paging-color-hover",
+                  "--tabs-bg-active",
+                  "--label-primary-bg"
+                ]
+              },
+              {
+                "colour": "#6c717e",
+                "names": [
+                  "--tabs-color"
+                ]
+              },
+              {
+                "colour": "#dbdddf",
+                "names": [
+                  "--tabs-bg-hover"
+                ]
+              },
+              {
+                "colour": "#f8f8f8",
+                "names": [
+                  "--dataview-emptymessage-bg",
+                  "--accordion-header-default-bg-hover"
+                ]
+              },
+              {
+                "colour": "#286265",
+                "names": [
+                  "--card-border-color-hover"
+                ]
+              },
+              {
+                "colour": "#192449",
+                "names": [
+                  "--alert-primary-bg"
+                ]
+              },
+              {
+                "colour": "#d8f0d8",
+                "names": [
+                  "--alert-success-bg",
+                  "--wizard-visited-bg",
+                  "--callout-success-bg"
+                ]
+              },
+              {
+                "colour": "#fbedd2",
+                "names": [
+                  "--alert-warning-bg",
+                  "--callout-warning-bg",
+                  "--color-warning-light"
+                ]
+              },
+              {
+                "colour": "#f9d9dc",
+                "names": [
+                  "--alert-danger-bg",
+                  "--callout-danger-bg",
+                  "--color-danger-light"
+                ]
+              },
+              {
+                "colour": "#738beb",
+                "names": [
+                  "--alert-primary-color",
+                  "--alert-primary-border-color"
+                ]
+              },
+              {
+                "colour": "#2a7d2b",
+                "names": [
+                  "--alert-success-border-color",
+                  "--wizard-visited-color",
+                  "--wizard-visited-step-color"
+                ]
+              },
+              {
+                "colour": "#a57414",
+                "names": [
+                  "--alert-warning-border-color",
+                  "--color-warning-dark",
+                  "--brand-warning-600"
+                ]
+              },
+              {
+                "colour": "#9f2c37",
+                "names": [
+                  "--alert-danger-border-color",
+                  "--color-danger-dark",
+                  "--brand-danger-600"
+                ]
+              },
+              {
+                "colour": "#d4dbfa",
+                "names": [
+                  "--wizard-active-bg",
+                  "--alert-info-bg",
+                  "--color-primary-light"
+                ]
+              },
+              {
+                "colour": "#1b34a0",
+                "names": [
+                  "--wizard-active-color",
+                  "--wizard-active-step-color",
+                  "--wizard-active-border-color"
+                ]
+              },
+              {
+                "colour": "#1c2e70",
+                "names": [
+                  "--callout-primary-bg"
+                ]
+              },
+              {
+                "colour": "#f0f1f2",
+                "names": [
+                  "--accordion-bg-striped-hover"
+                ]
+              },
+              {
+                "colour": "#1e3bb7",
+                "names": [
+                  "--accordion-header-primary-bg-hover"
+                ]
+              },
+              {
+                "colour": "#24276c",
+                "names": [
+                  "--btn-inverse-bg",
+                  "--btn-inverse-border-color",
+                  "--label-inverse-bg"
+                ]
+              },
+              {
+                "colour": "#0086d9",
+                "names": [
+                  "--btn-info-bg",
+                  "--btn-info-border-color",
+                  "--label-info-bg"
+                ]
+              },
+              {
+                "colour": "#505289",
+                "names": [
+                  "--btn-inverse-bg-hover"
+                ]
+              },
+              {
+                "colour": "#006bae",
+                "names": [
+                  "--btn-info-bg-hover"
+                ]
+              },
+              {
+                "colour": "#172c89",
+                "names": [
+                  "--alert-info-color",
+                  "--color-primary-darker",
+                  "--brand-primary-700"
+                ]
+              },
+              {
+                "colour": "#cce7f7",
+                "names": [
+                  "--callout-info-bg"
+                ]
+              },
+              {
+                "colour": "#1f242c",
+                "names": [
+                  "--gray-lighter",
+                  "--color-default-lighter",
+                  "--gray-50"
+                ]
+              },
+              {
+                "colour": "#49525f",
+                "names": [
+                  "--gray-light",
+                  "--gray-300"
+                ]
+              },
+              {
+                "colour": "#38404a",
+                "names": [
+                  "--gray-primary",
+                  "--gray-200"
+                ]
+              },
+              {
+                "colour": "#9ca6b2",
+                "names": [
+                  "--gray-dark",
+                  "--color-default-darker",
+                  "--gray-700"
+                ]
+              },
+              {
+                "colour": "#a8b2bd",
+                "names": [
+                  "--gray-darker",
+                  "--gray-800"
+                ]
+              },
+              {
+                "colour": "#848f9d",
+                "names": [
+                  "--color-default-dark",
+                  "--gray-600"
+                ]
+              },
+              {
+                "colour": "#272d36",
+                "names": [
+                  "--color-default-light",
+                  "--gray-100"
+                ]
+              },
+              {
+                "colour": "#1a2b27",
+                "names": [
+                  "--color-success-lighter",
+                  "--brand-success-50"
+                ]
+              },
+              {
+                "colour": "#292822",
+                "names": [
+                  "--color-warning-lighter",
+                  "--brand-warning-50"
+                ]
+              },
+              {
+                "colour": "#2d2026",
+                "names": [
+                  "--color-danger-lighter",
+                  "--brand-danger-50"
+                ]
+              },
+              {
+                "colour": "#a8b7f5",
+                "names": [
+                  "--brand-primary-200"
+                ]
+              },
+              {
+                "colour": "#226d6d",
+                "names": [
+                  "--brand-primary-300"
+                ]
+              },
+              {
+                "colour": "#268886",
+                "names": [
+                  "--brand-primary-400"
+                ]
+              },
+              {
+                "colour": "#2aa39f",
+                "names": [
+                  "--brand-primary-500"
+                ]
+              },
+              {
+                "colour": "#88c8c9",
+                "names": [
+                  "--brand-primary-800"
+                ]
+              },
+              {
+                "colour": "#b1e1b1",
+                "names": [
+                  "--brand-success-200"
+                ]
+              },
+              {
+                "colour": "#2f7a3e",
+                "names": [
+                  "--brand-success-300"
+                ]
+              },
+              {
+                "colour": "#379947",
+                "names": [
+                  "--brand-success-400"
+                ]
+              },
+              {
+                "colour": "#93d3a1",
+                "names": [
+                  "--brand-success-800"
+                ]
+              },
+              {
+                "colour": "#a3d8b2",
+                "names": [
+                  "--brand-success-900"
+                ]
+              },
+              {
+                "colour": "#f7dba4",
+                "names": [
+                  "--brand-warning-200"
+                ]
+              },
+              {
+                "colour": "#876722",
+                "names": [
+                  "--brand-warning-300"
+                ]
+              },
+              {
+                "colour": "#ac8022",
+                "names": [
+                  "--brand-warning-400"
+                ]
+              },
+              {
+                "colour": "#dcc38a",
+                "names": [
+                  "--brand-warning-800"
+                ]
+              },
+              {
+                "colour": "#decb9f",
+                "names": [
+                  "--brand-warning-900"
+                ]
+              },
+              {
+                "colour": "#f4b2b8",
+                "names": [
+                  "--brand-danger-200"
+                ]
+              },
+              {
+                "colour": "#9e3b39",
+                "names": [
+                  "--brand-danger-300"
+                ]
+              },
+              {
+                "colour": "#cb4641",
+                "names": [
+                  "--brand-danger-400"
+                ]
+              },
+              {
+                "colour": "#ef9f9e",
+                "names": [
+                  "--brand-danger-800"
+                ]
+              },
+              {
+                "colour": "#edafaf",
+                "names": [
+                  "--brand-danger-900"
+                ]
+              },
+              {
+                "colour": "#171c23",
+                "names": [
+                  "--brand-default-50"
+                ]
+              },
+              {
+                "colour": "#1f242b",
+                "names": [
+                  "--brand-default-400"
+                ]
+              },
+              {
+                "colour": "#a2a2a3",
+                "names": [
+                  "--brand-default-600"
+                ]
+              },
+              {
+                "colour": "#8b8b8c",
+                "names": [
+                  "--brand-default-700"
+                ]
+              },
+              {
+                "colour": "#838a90",
+                "names": [
+                  "--brand-default-800"
+                ]
+              },
+              {
+                "colour": "#979da4",
+                "names": [
+                  "--brand-default-900"
+                ]
+              },
+              {
+                "colour": "#5a6573",
+                "names": [
+                  "--gray-400"
+                ]
+              },
+              {
+                "colour": "#6b7787",
+                "names": [
+                  "--gray-500"
+                ]
+              },
+              {
+                "colour": "#b5bec8",
+                "names": [
+                  "--gray-900"
+                ]
+              },
+              {
+                "colour": "#ffffff",
+                "names": [
+                  "--navtopbar-bg-hover",
+                  "--navigation-bg-hover",
+                  "--navigation-border-color"
+                ]
+              },
+              {
+                "colour": "#ffffff",
+                "names": [
+                  "--navtopbar-bg-active",
+                  "--navigation-bg-active",
+                  "--navsidebar-bg-active"
+                ]
+              },
+              {
+                "colour": "#282b70",
+                "names": [
+                  "--navtopbar-sub-bg-hover",
+                  "--navtopbar-sub-bg-active"
+                ]
+              },
+              {
+                "colour": "#ffffff",
+                "names": [
+                  "--navigation-sub-bg",
+                  "--navsidebar-sub-bg"
+                ]
+              },
+              {
+                "colour": "#000000",
+                "names": [
+                  "--navigation-sub-bg-hover"
+                ]
+              },
+              {
+                "colour": "#000000",
+                "names": [
+                  "--navigation-sub-bg-active"
+                ]
+              },
+              {
+                "colour": "#171946",
+                "names": [
+                  "--navsidebar-sub-bg-header",
+                  "--navsidebar-sub-bg-collapsed"
+                ]
+              }
+            ]
+          }
+        },
+        "layout": {
+          "widths": [
+            1280,
+            768,
+            390
+          ],
+          "findings": [
+            {
+              "check": "touching",
+              "widget": "btnToggle + btnEdit",
+              "detail": "0 px apart",
+              "widths": [
+                1280,
+                768,
+                390
+              ],
+              "count": 13
+            },
+            {
+              "check": "touching",
+              "widget": "btnEdit + btnDelete",
+              "detail": "0 px apart",
+              "widths": [
+                1280,
+                768,
+                390
+              ],
+              "count": 13
+            },
+            {
+              "check": "touching",
+              "widget": "btnToggle + btnDelete",
+              "detail": "0 px apart",
+              "widths": [
+                390
+              ],
+              "count": 13
+            }
+          ]
+        },
+        "columns": {
+          "widths": [
+            1280,
+            768,
+            390
+          ],
+          "tables": 0
+        },
+        "score": {
+          "width": 1280,
+          "height": 720,
+          "fontScale": [
+            12,
+            14,
+            16,
+            18,
+            22,
+            28
+          ],
+          "spaceScale": [
+            0,
+            2,
+            4,
+            8,
+            16,
+            24,
+            32,
+            48
+          ],
+          "tokens": 109,
+          "palette": {
+            "cells": 25119,
+            "onCells": 25119,
+            "cell": 8,
+            "off": []
+          },
+          "type": {
+            "chars": 1006,
+            "onChars": 1006,
+            "distinct": 3,
+            "sizes": [
+              {
+                "px": 14,
+                "chars": 762,
+                "on": true
+              },
+              {
+                "px": 16,
+                "chars": 232,
+                "on": true
+              },
+              {
+                "px": 22,
+                "chars": 12,
+                "on": true
+              }
+            ]
+          },
+          "faces": {
+            "families": [
+              {
+                "name": "IBM Plex Sans",
+                "chars": 1006
+              }
+            ],
+            "weights": [
+              {
+                "name": "400",
+                "chars": 762
+              },
+              {
+                "name": "600",
+                "chars": 244
+              }
+            ]
+          },
+          "lineLength": {
+            "chars": 0,
+            "inBand": 0,
+            "worst": []
+          },
+          "lineHeight": {
+            "chars": 0,
+            "ok": 0,
+            "worst": []
+          },
+          "spacing": {
+            "values": 314,
+            "onValues": 229,
+            "off": [
+              {
+                "px": 14,
+                "count": 80
+              },
+              {
+                "px": 1,
+                "count": 5
+              }
+            ]
+          },
+          "alignment": {
+            "containers": 43,
+            "columns": 85,
+            "lines": 85,
+            "near": 0,
+            "worst": []
+          },
+          "density": {
+            "cells": 12183,
+            "total": 14400
+          }
+        },
+        "wcag": {
+          "lang": "en-US",
+          "findings": [
+            {
+              "check": "heading-skip",
+              "criterion": "1.3.1",
+              "widget": "txtTitle",
+              "tag": "h4",
+              "text": "Book flights",
+              "detail": "h2 is followed by h4",
+              "count": 1
+            },
+            {
+              "check": "h1",
+              "criterion": "1.3.1",
+              "widget": "page",
+              "tag": "html",
+              "detail": "no level-1 heading",
+              "count": 1
+            },
+            {
+              "check": "focus",
+              "criterion": "2.4.7",
+              "widget": "comboBox1",
+              "tag": "input",
+              "detail": "takes focus but has no size, so nothing shows it",
+              "count": 1
+            }
+          ],
+          "checked": {
+            "controls": 43,
+            "links": 0,
+            "headings": 14,
+            "reflow": 1,
+            "spacing": 3,
+            "focusable": 43
+          },
+          "headings": [
+            2,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "focusWalked": true
+        },
+        "advisory": {
+          "width": 1280,
+          "height": 720,
+          "colourfulness": 32.56,
+          "complexity": 10984,
+          "content": true,
+          "balance": 0.5236801436602135,
+          "symmetry": 0.5594203125366805
+        },
+        "evidence": [
+          {
+            "key": "contrast-dark:Todo.Task_Overview:btnDelete",
+            "mode": "dark",
+            "width": 1280,
+            "png": "iVBORw0KGgoAAAANSUhEUgAAAFoAAABDCAIAAACTE4UGAAAFXklEQVR4AeyaXWhbZRjHz1dykp4kS5M0tVu2lbRuCtMqDubwYtNdiCh6sVnmxQRBvNAbP0B0CGN4UendqM4LQaVbB9uFODdBcYKuCPVj4mB0TtrRru3apvlqcvJxPuPTpsnOm6Qnbc7Jmmxv+ffkfd73eZ/zPL/znISehvJvCWIVCVAE/tEQwDg0MAgC48A4EAKIgbsD40AIIAbuDowDIYAYuDswDoQAYuDuwDgQAoiBuwPF4W71aeV0uVnWTpIrmHw086Gv48fOnVe6dzWvIP+jbZuhFqT0SgYVj4W1SvFJkiRbOAcQ8dHMYCB4yO31MZZKe5tmDvI/uMkDtVQlstIFxcpUVclm07IsWVn2DY+/3WItLjX7AGp5y9uuX0Upjry3JIpWK7ufc+bNe+b4VItDvxaq4jL0CE0z3ia/R8pLq1pRZRzlgcpnAr+cb0yVp7r2mdpxwDlmyWONJsjKiAzhMHLixtyLcSDXxRwcyr5/NlZITQYMc3AYSKCxtmIcyPXAOBoJx4QsgJCMNtQwszu+T8VeDY3n9V50cogPq7mcfnVDfASk7zMhCTOyoO9j1qqZOGYVKUWob7r8oN1W7lwq+m70lvFEz6YiF9OLxuOsJYIxHGVncJH0kzYn6BWH75y/a1TKXMrcqeSmlD3Dh8OKVLZvZSKbU8+nYsPZRK7QVleF1JQsTCviSDapFCarxlkJt/4Xk3FoE2BJ+gW7+4dMHCbhrnk7MvlOdPKmJBwMjfXFZ2CyRL9nkwfmro8IycFk+Ln5G6NiGhyGUpErYnoky59MhKRcbi1xYFfNqiMOyMlD0VOyCIOv+AUhp37j3/FR65YzbcHTfAQuO8wXlVGV92PTA62dfZ5tX7QF97COE4l5WO33bNvLOg5xnkF/l42iqsaBLUZUXxyQmQK/BPFzJrHTYvtT4KHnAdBDVvvfyxd/eXHpAC1AEoRIqOAA6mZsfwj80gL6WzUO6r5uq7440kTuAYqBpFI55VI2AQ2fF0dQXOFxLKyCwCGmyvlVOP6UWXzE0iKpKixpBW76cbTONYzri2M4k4C3VUjLR1lec7RBwxfV6/DCfFHg4KOY4mp+YKFK0/NVi1MMWNug9Hy1RSnfFVGkY7HpiKq8zLXC6gG762s+PLf8PpJU5SOhsbgiwzzcIHAE9Vjt8E55KhmGMegsHzm5/N4BY61Wi6P1MTI2GcdlIdk1fRW0d3Y0qsqn2oLw+QL5Hea8QYZ9eu7fw6Gx3tD4PpvLTS/dRD0W+5f8wgfRKYak+j1bBxLzz8xdB58L6fiLLW7YCHrcyvUnZnffvgbj1eLAkikyE8frLv94oCev/wI9A95OL73yHwmKJE94t19of/Dopo6L7TvAM5/981wr+H/i2Qom3FaXOx7ucwc+9W4/7e8KMCxMgo44feDz1+ZdMF4tDiyZIjNxVE2o22J/lOVosniLlO6Aj9I9NqevALF0uWBXjVNwXPfrXcWx7uzu+gaMA0GOcdQBB/3rYxsrpCYDBu4OBF5dcSBnagrDEI6O3PFGk0HoteOY3v9SY8oIkdpxGDlrw+6tjIOiaEWRI/KqT/Eath79xKpWVBmHxWoVRXE4ldSP3nSrv6UrPFLSVlGKA/qCtdkZxiIK2c+jocXlP8O1G5p3DLV8Fll64KhTAqX92iCMOYeTIMh0iofHtGFF7r019u1iNNzkdw3k/10iBrVARYTuT+k3B5OJuJBNA4v8Ltj/8cLtZyduPDF2rXkF+R8PzUAt+aJ0jqU3i47r/bCEcSBXGePAOBACiIG7A+NACCDGRnYHkkhjGBgHch0wDowDIYAYuDswDoQAYuDuQHD8DwAA//8kmx68AAAABklEQVQDAON1ufHfL/h4AAAAAElFTkSuQmCC"
+          },
+          {
+            "key": "darkmode:Todo.Task_Overview:btnToggle",
+            "mode": "dark",
+            "width": 1280,
+            "png": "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"
+          },
+          {
+            "key": "darkmode:Todo.Task_Overview:btnDelete",
+            "mode": "dark",
+            "width": 1280,
+            "png": "iVBORw0KGgoAAAANSUhEUgAAAFoAAABDCAIAAACTE4UGAAAFXklEQVR4AeyaXWhbZRjHz1dykp4kS5M0tVu2lbRuCtMqDubwYtNdiCh6sVnmxQRBvNAbP0B0CGN4UendqM4LQaVbB9uFODdBcYKuCPVj4mB0TtrRru3apvlqcvJxPuPTpsnOm6Qnbc7Jmmxv+ffkfd73eZ/zPL/znISehvJvCWIVCVAE/tEQwDg0MAgC48A4EAKIgbsD40AIIAbuDowDIYAYuDswDoQAYuDuwDgQAoiBuwPF4W71aeV0uVnWTpIrmHw086Gv48fOnVe6dzWvIP+jbZuhFqT0SgYVj4W1SvFJkiRbOAcQ8dHMYCB4yO31MZZKe5tmDvI/uMkDtVQlstIFxcpUVclm07IsWVn2DY+/3WItLjX7AGp5y9uuX0Upjry3JIpWK7ufc+bNe+b4VItDvxaq4jL0CE0z3ia/R8pLq1pRZRzlgcpnAr+cb0yVp7r2mdpxwDlmyWONJsjKiAzhMHLixtyLcSDXxRwcyr5/NlZITQYMc3AYSKCxtmIcyPXAOBoJx4QsgJCMNtQwszu+T8VeDY3n9V50cogPq7mcfnVDfASk7zMhCTOyoO9j1qqZOGYVKUWob7r8oN1W7lwq+m70lvFEz6YiF9OLxuOsJYIxHGVncJH0kzYn6BWH75y/a1TKXMrcqeSmlD3Dh8OKVLZvZSKbU8+nYsPZRK7QVleF1JQsTCviSDapFCarxlkJt/4Xk3FoE2BJ+gW7+4dMHCbhrnk7MvlOdPKmJBwMjfXFZ2CyRL9nkwfmro8IycFk+Ln5G6NiGhyGUpErYnoky59MhKRcbi1xYFfNqiMOyMlD0VOyCIOv+AUhp37j3/FR65YzbcHTfAQuO8wXlVGV92PTA62dfZ5tX7QF97COE4l5WO33bNvLOg5xnkF/l42iqsaBLUZUXxyQmQK/BPFzJrHTYvtT4KHnAdBDVvvfyxd/eXHpAC1AEoRIqOAA6mZsfwj80gL6WzUO6r5uq7440kTuAYqBpFI55VI2AQ2fF0dQXOFxLKyCwCGmyvlVOP6UWXzE0iKpKixpBW76cbTONYzri2M4k4C3VUjLR1lec7RBwxfV6/DCfFHg4KOY4mp+YKFK0/NVi1MMWNug9Hy1RSnfFVGkY7HpiKq8zLXC6gG762s+PLf8PpJU5SOhsbgiwzzcIHAE9Vjt8E55KhmGMegsHzm5/N4BY61Wi6P1MTI2GcdlIdk1fRW0d3Y0qsqn2oLw+QL5Hea8QYZ9eu7fw6Gx3tD4PpvLTS/dRD0W+5f8wgfRKYak+j1bBxLzz8xdB58L6fiLLW7YCHrcyvUnZnffvgbj1eLAkikyE8frLv94oCev/wI9A95OL73yHwmKJE94t19of/Dopo6L7TvAM5/981wr+H/i2Qom3FaXOx7ucwc+9W4/7e8KMCxMgo44feDz1+ZdMF4tDiyZIjNxVE2o22J/lOVosniLlO6Aj9I9NqevALF0uWBXjVNwXPfrXcWx7uzu+gaMA0GOcdQBB/3rYxsrpCYDBu4OBF5dcSBnagrDEI6O3PFGk0HoteOY3v9SY8oIkdpxGDlrw+6tjIOiaEWRI/KqT/Eath79xKpWVBmHxWoVRXE4ldSP3nSrv6UrPFLSVlGKA/qCtdkZxiIK2c+jocXlP8O1G5p3DLV8Fll64KhTAqX92iCMOYeTIMh0iofHtGFF7r019u1iNNzkdw3k/10iBrVARYTuT+k3B5OJuJBNA4v8Ltj/8cLtZyduPDF2rXkF+R8PzUAt+aJ0jqU3i47r/bCEcSBXGePAOBACiIG7A+NACCDGRnYHkkhjGBgHch0wDowDIYAYuDswDoQAYuDuQHD8DwAA//8kmx68AAAABklEQVQDAON1ufHfL/h4AAAAAElFTkSuQmCC"
+          },
+          {
+            "key": "contrast:Todo.Task_Overview:btnToggle",
+            "mode": "light",
+            "width": 1280,
+            "png": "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"
+          },
+          {
+            "key": "contrast:Todo.Task_Overview:btnDelete",
+            "mode": "light",
+            "width": 1280,
+            "png": "iVBORw0KGgoAAAANSUhEUgAAAFoAAABDCAIAAACTE4UGAAAFcklEQVR4AeyafWwTZRjAe71+XXvdutKt3WCoY8EgBBaZDhwJ20KGbDG4aXCR4CKagIqoMJxxWyYm6BRwMUEbv5lmuhg+okSD/mEwalTiB4YlLBgSMsc+uq7dura7df3wqSdd3669g7sru+rbPPfufd73eZ97nt891+veVhnBrzgCSgV+xRHAOOJgKBQYB8aBEEAUXB0YB0IAUXB1YBwIAUTB1YFxIAQQBVcHxoEQQBRcHSiOS/3D8dI/OOqa8AaDIdYq5HS5X7MP1jcOVGzOXIH43YffhFzYpDha5ZLFtnix5eYoIpFh5zgQCTldIzubfJ+fDrvGOVzIfwri9536CnLhJZJ4s2jUKrPJqKe0Hq/f09UTdo7JP9trjBBymXjnI27jRBysNa3Xef3M1Pc/s+p/pmXO/sadS3IcUCMzwVDYndn3yNzMeTNKjmOuo7kji858Jk+ZG+q1jwjHAecYItrlJhCVGBGFQ8yJ5bkW40CuizQ4QuvPza8gOYlQpMEhIgB5LcU4kOuBccgJh7q4CASJaF4VKavDcM/GPPtBViwvtRi33q8gefzT99WCcBNQF9+iuqmQ20aqWZ5wr+s0ZK5FqdNNdh8Dme7tM2ysshxouS4PSY3pe2sM1RVJpyQfFIdjTjhhnw/+8QOZ/Pj4yI496qKb9dWVMSv10iVQMqQtLzaS0CH0FF1XS1WUKwiCndKWrlLZrKTNSq0rU6hU7CCvH9ZMQCsxjvgIIlPM1Hc/6tffFR0klZaOtgVte9WFC632Qzn7dkUH0UNXfmf+J29rVy2n62ujnZXLYZ7evEm9tEi7chlwJLQauPt4/cAqwZJGHBBTeNxDWnOhk9XYQGg0ww/vdnW87ni6xVBdCZcdxmNC0AZz0y7Xgc6xF14d3f38dO+FrO0PwuxYW0egt8//9RnHY/siPj+vH1giRtKLIxrZP++m1JrSmcv91JrVUPPqwoLgwKB2xW3R2auHrrQEduEIjZpaVwYS7B/Q3Fp8dXL2L6+fWVNBvfTiIHTa8Fh004SgdLqy1VDwrIQZJsIw8QErKYqg9ewstLq1dwA+KKh4G+jz+gEbMZJeHNrSEubceYgP7hrvyS+g4GMy2XMSxmMScrnCHm9slu1EAoGYAdvh9cOaCW7ThQPeMsyte0gj7T1+CoKb+ukXeF6qFhVAX2nKznvrMGkxQ18RiTZwML+fJ1Rk1kNboA9ibKjP3tkInQRJ6SfBTqgqMQ7NimXsFhk8GkhTtuOZVni+QGyTPSeCV4ZsXUes73Za7Qdhz5Ld1A5cuGjYtGHB/mZFYMZ96A3jA3X5xz4AG6qy3Hf6G1gIEui7CLfPwi97oJ/KD0xJIlLi8LzfPftdTFXdaFN7aGT03yhDYWfzi44nmsftR4e2Pe55r5sdh/1+WDLW/gqo8GllcMsj7k67s/Vlx469wct/wSCI58NPweZKTQP0FSn8RKekOKTEwRtPoO/P6V//UASDqSzhUcr8cDY07EhlwI7z+mHNBLQ3FIeA+G7wEowDAY5xpAEH+W3J/AqSkwgFVwcCL604kDNlhCIKR35kv9xEJHThOOCjkTxFDBHhOMScVbZrk+MIzATVKlKZY5Jt3MIC480oOQ6vn6H1OmptqbCzynaVrux27tgScUBduCa8/qnpLFqftX0rQRu412fQLOSS/eg27oCVl/qRXw4Oj7phk85mMalUJGxJ2I4e0ddsUJoz+66B+PV3V0EukBEPjvifDUJ/cUGu2WQEFuwyWG9+9smCE13sLkaGthC/+bmnIBc2KY428WbhMP0/TGEcyFXGODAOhACi4OrAOBACiDKf1YEEIg8F40CuA8aBcSAEEAVXB8aBEEAUXB0Ijr8BAAD//0tCg5QAAAAGSURBVAMAtcdoxDkDsgUAAAAASUVORK5CYII="
+          },
+          {
+            "key": "wcag:Todo.Task_Overview:focus:comboBox1",
+            "mode": "light",
+            "width": 1280,
+            "png": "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"
+          },
+          {
+            "key": "wcag:Todo.Task_Overview:heading-skip:txtTitle",
+            "mode": "light",
+            "width": 1280,
+            "png": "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"
+          },
+          {
+            "key": "layout:Todo.Task_Overview:touching:btnToggle + btnEdit",
+            "mode": "light",
+            "width": 1280,
+            "png": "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"
+          }
+        ],
+        "evidenceSkipped": 2
+      },
+      {
+        "name": "Administration.Account_Edit",
+        "status": "not checked",
+        "reason": "needs a page parameter, so it cannot be opened on its own",
+        "checked": 0,
+        "passed": 0,
+        "failed": 0,
+        "undecidedCount": 0
+      },
+      {
+        "name": "Administration.Account_New",
+        "status": "not checked",
+        "reason": "needs a page parameter, so it cannot be opened on its own",
+        "checked": 0,
+        "passed": 0,
+        "failed": 0,
+        "undecidedCount": 0
+      },
+      {
+        "name": "Administration.Account_Overview",
+        "status": "not checked",
+        "reason": "has no URL; it is reached only through navigation or another page",
+        "checked": 0,
+        "passed": 0,
+        "failed": 0,
+        "undecidedCount": 0
+      },
+      {
+        "name": "Administration.ActiveSessions",
+        "status": "not checked",
+        "reason": "has no URL; it is reached only through navigation or another page",
+        "checked": 0,
+        "passed": 0,
+        "failed": 0,
+        "undecidedCount": 0
+      },
+      {
+        "name": "Administration.ChangeMyPasswordForm",
+        "status": "not checked",
+        "reason": "needs a page parameter, so it cannot be opened on its own",
+        "checked": 0,
+        "passed": 0,
+        "failed": 0,
+        "undecidedCount": 0
+      },
+      {
+        "name": "Administration.ChangePasswordForm",
+        "status": "not checked",
+        "reason": "needs a page parameter, so it cannot be opened on its own",
+        "checked": 0,
+        "passed": 0,
+        "failed": 0,
+        "undecidedCount": 0
+      },
+      {
+        "name": "Administration.MyAccount",
+        "status": "not checked",
+        "reason": "needs a page parameter, so it cannot be opened on its own",
+        "checked": 0,
+        "passed": 0,
+        "failed": 0,
+        "undecidedCount": 0
+      },
+      {
+        "name": "Administration.RuntimeInstances",
+        "status": "not checked",
+        "reason": "has no URL; it is reached only through navigation or another page",
+        "checked": 0,
+        "passed": 0,
+        "failed": 0,
+        "undecidedCount": 0
+      },
+      {
+        "name": "Administration.ScheduledEvents",
+        "status": "not checked",
+        "reason": "has no URL; it is reached only through navigation or another page",
+        "checked": 0,
+        "passed": 0,
+        "failed": 0,
+        "undecidedCount": 0
+      },
+      {
+        "name": "FeedbackModule.PopupFailure",
+        "status": "not checked",
+        "reason": "has no URL; it is reached only through navigation or another page",
+        "checked": 0,
+        "passed": 0,
+        "failed": 0,
+        "undecidedCount": 0
+      },
+      {
+        "name": "FeedbackModule.PopupSuccess",
+        "status": "not checked",
+        "reason": "needs a page parameter, so it cannot be opened on its own",
+        "checked": 0,
+        "passed": 0,
+        "failed": 0,
+        "undecidedCount": 0
+      },
+      {
+        "name": "FeedbackModule.ShareFeedback",
+        "status": "not checked",
+        "reason": "has no URL; it is reached only through navigation or another page",
+        "checked": 0,
+        "passed": 0,
+        "failed": 0,
+        "undecidedCount": 0
+      },
+      {
+        "name": "Todo.Task_NewEdit",
+        "status": "not checked",
+        "reason": "needs a page parameter, so it cannot be opened on its own",
+        "checked": 0,
+        "passed": 0,
+        "failed": 0,
+        "undecidedCount": 0
+      }
+    ]
+  }
+}

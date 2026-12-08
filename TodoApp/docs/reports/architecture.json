@@ -1,0 +1,296 @@
+{
+  "kind": "architecture",
+  "schema": 1,
+  "project": "TodoApp",
+  "generated": "2026-12-08 09:36",
+  "mxcli": "nightly-20261207-faa12782f",
+  "method": [
+    "Every number is read from the mxcli catalog (`refresh catalog full`, plus the `communities` pass for clusters, layers and centrality). Each section is a query over `CATALOG.REFS` or a `CATALOG.GRAPH_*` view and can be re-run by hand.",
+    "The app is the project's own modules: Marketplace modules, `System` and the test runner's `MxTest` are outside unless `--include-marketplace` or `--modules` says otherwise. Their edges from app modules are listed under \"Outside the app\".",
+    "Domain dependencies are every reference kind except screen wiring (`layout`, `show_page`, `menu_item`, `home_page`, `widget`, `snippet_call`). The map, layers, matrix and cycles use domain edges only; navigation is reported separately.",
+    "A module's layer is the longest path from it down the condensed domain graph to a module with no dependencies; modules in a cycle share a layer.",
+    "Cohesion is internal references divided by internal plus outbound references, over every kind.",
+    "Clusters are Leiden communities over the structural kinds (`CATALOG.GRAPH_ANALYSIS_SCOPE`), restricted to app modules; clusters smaller than three documents are counted, not shown."
+  ],
+  "limits": [
+    "References made from Java actions are not in the graph (ako/mxcli#1819): a microflow called only from Java reads as unused, and a dependency through Java is invisible.",
+    "A name in a string — a constant's value, a `call microflow` by name, a URL — is not a reference. Such documents are marked \"verify\", never \"used\".",
+    "Some references have no row in the graph (a menu document's items, a template grid's content, a mapping's microflow, a disallow-concurrency error microflow — ako/mxcli#2799). Before a document is listed as unused, every other unit is searched for its qualified name; one that occurs is marked \"verify\" and names the document it occurs in.",
+    "Layers and cycles are about module dependencies, not runtime behaviour: a cycle closed by one reference is as much a cycle as one closed by a hundred.",
+    "Cluster labels are derived (dominant module, then most central member); they are not names. Name them with `--annotations`."
+  ],
+  "data": {
+    "scope": {
+      "app": [
+        "MyFirstModule",
+        "Todo"
+      ],
+      "outside": [
+        "Administration",
+        "Atlas_Core",
+        "Atlas_Web_Content",
+        "DataWidgets",
+        "FeedbackModule",
+        "NanoflowCommons",
+        "System",
+        "WebActions"
+      ]
+    },
+    "navigationKinds": [
+      "layout",
+      "show_page",
+      "menu_item",
+      "home_page",
+      "widget",
+      "snippet_call"
+    ],
+    "modules": [
+      {
+        "name": "MyFirstModule",
+        "purpose": "Template module from mxcli new: holds the app's own layout and images.",
+        "layer": 0,
+        "documents": 2,
+        "internal": 0,
+        "externalOut": 1,
+        "externalIn": 1,
+        "cohesion": 0,
+        "fanIn": 0,
+        "fanOut": 0,
+        "navShare": 100,
+        "inCycle": false,
+        "role": "shell",
+        "roleReason": "100% of its outbound references are navigation, or it owns the layouts other modules use"
+      },
+      {
+        "name": "Todo",
+        "purpose": "Personal todo lists: each user keeps their own tasks, marks them done and removes them.",
+        "layer": 0,
+        "documents": 13,
+        "internal": 39,
+        "externalOut": 2,
+        "externalIn": 0,
+        "cohesion": 95.1,
+        "fanIn": 0,
+        "fanOut": 0,
+        "navShare": 100,
+        "inCycle": false
+      }
+    ],
+    "domainEdges": null,
+    "navigationEdges": [
+      {
+        "from": "Todo",
+        "to": "MyFirstModule",
+        "refs": 1,
+        "kinds": [
+          "layout"
+        ],
+        "samples": [
+          "Todo.Task_Overview → MyFirstModule.App_Default (layout)"
+        ]
+      }
+    ],
+    "outsideEdges": [
+      {
+        "from": "MyFirstModule",
+        "to": "Atlas_Core",
+        "refs": 1,
+        "kinds": [
+          "snippet_call"
+        ],
+        "samples": [
+          "MyFirstModule.App_Default → Atlas_Core.LanguageSelectorWidget (snippet_call)"
+        ]
+      },
+      {
+        "from": "Todo",
+        "to": "Atlas_Core",
+        "refs": 1,
+        "kinds": [
+          "layout"
+        ],
+        "samples": [
+          "Todo.Task_NewEdit → Atlas_Core.PopupLayout (layout)"
+        ]
+      }
+    ],
+    "cycles": null,
+    "modulesInCyclesWithNavigation": 0,
+    "communitiesComputed": true,
+    "communities": [
+      {
+        "key": "cluster:Todo.Task",
+        "label": "Todo",
+        "size": 11,
+        "keyMember": "Todo.Task",
+        "modules": [
+          {
+            "module": "Todo",
+            "count": 11
+          }
+        ],
+        "members": [
+          "Todo.Task",
+          "Todo.SUB_Task_Create",
+          "Todo.SUB_Task_Delete",
+          "Todo.SUB_Task_ToggleDone",
+          "Todo.SUB_Task_Save",
+          "Todo.VAL_Task",
+          "Todo.ACT_Task_Delete",
+          "Todo.ACT_Task_New",
+          "Todo.ACT_Task_Save",
+          "Todo.ACT_Task_ToggleDone",
+          "Todo.Task_NewEdit"
+        ]
+      }
+    ],
+    "smallCommunities": 0,
+    "godNodes": [
+      {
+        "name": "Todo.Task",
+        "type": "ENTITY",
+        "module": "Todo",
+        "in": 16,
+        "out": 1,
+        "degree": 17,
+        "betweenness": 0
+      },
+      {
+        "name": "Todo.Task_Overview",
+        "type": "PAGE",
+        "module": "Todo",
+        "in": 2,
+        "out": 10,
+        "degree": 12,
+        "betweenness": 0
+      },
+      {
+        "name": "Todo.Task_NewEdit",
+        "type": "PAGE",
+        "module": "Todo",
+        "in": 2,
+        "out": 9,
+        "degree": 11,
+        "betweenness": 0
+      },
+      {
+        "name": "Todo.SUB_Task_ToggleDone",
+        "type": "MICROFLOW",
+        "module": "Todo",
+        "in": 1,
+        "out": 4,
+        "degree": 5,
+        "betweenness": 0
+      },
+      {
+        "name": "Todo.ACT_Task_Save",
+        "type": "MICROFLOW",
+        "module": "Todo",
+        "in": 1,
+        "out": 3,
+        "degree": 4,
+        "betweenness": 0
+      },
+      {
+        "name": "Todo.ACT_Task_Delete",
+        "type": "MICROFLOW",
+        "module": "Todo",
+        "in": 1,
+        "out": 2,
+        "degree": 3,
+        "betweenness": 0
+      },
+      {
+        "name": "Todo.ACT_Task_New",
+        "type": "MICROFLOW",
+        "module": "Todo",
+        "in": 1,
+        "out": 2,
+        "degree": 3,
+        "betweenness": 0
+      },
+      {
+        "name": "Todo.ACT_Task_ToggleDone",
+        "type": "MICROFLOW",
+        "module": "Todo",
+        "in": 1,
+        "out": 2,
+        "degree": 3,
+        "betweenness": 0
+      },
+      {
+        "name": "Todo.SUB_Task_Create",
+        "type": "MICROFLOW",
+        "module": "Todo",
+        "in": 1,
+        "out": 2,
+        "degree": 3,
+        "betweenness": 1
+      },
+      {
+        "name": "Todo.SUB_Task_Delete",
+        "type": "MICROFLOW",
+        "module": "Todo",
+        "in": 1,
+        "out": 2,
+        "degree": 3,
+        "betweenness": 0
+      },
+      {
+        "name": "Todo.SUB_Task_Save",
+        "type": "MICROFLOW",
+        "module": "Todo",
+        "in": 1,
+        "out": 2,
+        "degree": 3,
+        "betweenness": 0
+      },
+      {
+        "name": "Todo.VAL_Task",
+        "type": "MICROFLOW",
+        "module": "Todo",
+        "in": 1,
+        "out": 2,
+        "degree": 3,
+        "betweenness": 0
+      },
+      {
+        "name": "MyFirstModule.App_Default",
+        "type": "LAYOUT",
+        "module": "MyFirstModule",
+        "in": 1,
+        "out": 1,
+        "degree": 2,
+        "betweenness": 0
+      },
+      {
+        "name": "Todo.ENUM_Priority",
+        "type": "ENUMERATION",
+        "module": "Todo",
+        "in": 1,
+        "out": 0,
+        "degree": 1,
+        "betweenness": 0
+      }
+    ],
+    "bridges": [
+      {
+        "name": "Todo.SUB_Task_Create",
+        "type": "MICROFLOW",
+        "module": "Todo",
+        "in": 1,
+        "out": 2,
+        "degree": 3,
+        "betweenness": 1
+      }
+    ],
+    "hotspots": [
+      {
+        "entity": "Todo.Task",
+        "flows": 8,
+        "modules": "Todo"
+      }
+    ],
+    "unused": null
+  }
+}

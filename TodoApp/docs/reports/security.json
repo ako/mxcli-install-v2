@@ -1,0 +1,165 @@
+{
+  "kind": "security",
+  "schema": 1,
+  "project": "TodoApp",
+  "generated": "2026-12-08 09:36",
+  "mxcli": "nightly-20261207-faa12782f",
+  "method": [
+    "A review of the model, read from the mxcli catalog (`refresh catalog full` and `source`) and the project security settings. Nothing ran against the app.",
+    "Who can read what: each user role's module roles (`CATALOG.ROLE_MAPPINGS`) joined to entity access rules (`CATALOG.PERMISSIONS`). A rule's XPath is classified as own rows (`[System.owner = '[%CurrentUser%]']`), via user (any other path to the current user), filtered (a constraint not about the user) or all (no constraint); a cell shows the widest.",
+    "Client-callable flows: microflows granted to a user role that take a persistent object or list. A flow checks its caller when its body (`CATALOG.SOURCE`) uses `$currentUser` or `[%CurrentUser%]`; a sub-microflow it calls that does so on an entity the flow takes is named as a check to confirm. A flow writes when it or a sub-microflow changes, creates, deletes or commits an entity it takes. With entity access off, a write is high only when the granted roles read every object of that entity: the client can pass only what it may read.",
+    "Unsafe defaults: string constants whose default (or a committed configuration value) looks like key material — base64 of 16/24/32/64 bytes, a 128/192/256-bit hex string, a PEM block — or that are named like a secret; boolean constants named like test switches that default to `true`; the security level, demo users, guest access, strict mode and password policy.",
+    "Lint security rules are grouped per rule with a verdict slot, so the score is explained rather than alarming.",
+    "Each finding and lint security rule is put under its OWASP Top 10 (2025) category by its kind (a flow that trusts its caller under A01 Broken Access Control, a secret-looking default under A04 and A07); the rules that check access is not too narrow (a page a role cannot open) are no vulnerability and have none."
+  ],
+  "limits": [
+    "This is a model review, not a penetration test. Hosting (HTTPS, headers, TLS), Marketplace module vulnerabilities (`mxcli report dependencies` checks those), rate limiting and the deployment's own constant values are not covered.",
+    "Object parameters versus association values: an object parameter is a plain id, so a caller can substitute any object it may read; a forged association value is rejected by the runtime (\"Hash is invalid\"), and with strict mode `mx.data.get` is refused. Only the first is flagged here — confirm a flagged flow before fixing it.",
+    "A caller check is detected by name (`$currentUser`), in the flow or a sub-microflow it calls; whether that check constrains the object the page passed in is not proven, so a flow checked through a sub names it. A check in a Java action is not seen, and such a flow is shown as trusting its caller.",
+    "Access through Java actions, OQL datasets, published services' own authentication and nanoflows is not analysed.",
+    "Demo accounts: dropping a demo user from the model does not delete its account from an existing database, and the runtime does not reactivate a deactivated demo account. Check each environment's database."
+  ],
+  "data": {
+    "scope": {
+      "app": [
+        "MyFirstModule",
+        "Todo"
+      ],
+      "outside": [
+        "Administration",
+        "Atlas_Core",
+        "Atlas_Web_Content",
+        "DataWidgets",
+        "FeedbackModule",
+        "NanoflowCommons",
+        "System",
+        "WebActions"
+      ]
+    },
+    "settings": {
+      "known": true,
+      "level": "CheckEverything",
+      "strictMode": true,
+      "demoUsersEnabled": false,
+      "demoUsers": [
+        {
+          "name": "demo_administrator",
+          "roles": [
+            "Administrator"
+          ]
+        },
+        {
+          "name": "demo_user",
+          "roles": [
+            "User"
+          ]
+        }
+      ],
+      "guestAccess": false,
+      "adminUser": "MxAdmin",
+      "adminRole": "Administrator",
+      "passwordMinLength": 12,
+      "adminRoles": [
+        "Administrator"
+      ]
+    },
+    "findings": null,
+    "controls": [
+      "Security is at Production level: entity access rules are enforced.",
+      "Strict mode is on: the client API is limited to what pages request.",
+      "Demo users are disabled.",
+      "1 of 1 persistent app entities have an XPath constraint on every role's read access."
+    ],
+    "roles": [
+      "Administrator",
+      "User"
+    ],
+    "grid": [
+      {
+        "entity": "Todo.Task",
+        "access": {
+          "Administrator": "RW own rows",
+          "User": "RW own rows"
+        }
+      }
+    ],
+    "xpaths": [
+      {
+        "entity": "Todo.Task",
+        "xpath": "[System.owner = '[%CurrentUser%]']",
+        "class": "own rows",
+        "roles": [
+          "Todo.Administrator",
+          "Todo.User"
+        ]
+      }
+    ],
+    "flows": [
+      {
+        "name": "Todo.ACT_Task_Delete",
+        "roles": [
+          "Administrator",
+          "User"
+        ],
+        "params": [
+          "$Task: Object:Todo.Task"
+        ],
+        "applyEntityAccess": false,
+        "checksCaller": false,
+        "takesUser": false,
+        "writes": true,
+        "writesVia": "Todo.SUB_Task_Delete",
+        "risk": "medium",
+        "triage": "changes an object the client chose, with entity access off: a substituted id is limited to what the granted roles read (own rows), so it relies on that read rule (it writes through `Todo.SUB_Task_Delete`)"
+      },
+      {
+        "name": "Todo.ACT_Task_Save",
+        "roles": [
+          "Administrator",
+          "User"
+        ],
+        "params": [
+          "$Task: Object:Todo.Task"
+        ],
+        "applyEntityAccess": false,
+        "checksCaller": false,
+        "takesUser": false,
+        "writes": true,
+        "writesVia": "Todo.SUB_Task_Save",
+        "risk": "medium",
+        "triage": "changes an object the client chose, with entity access off: a substituted id is limited to what the granted roles read (own rows), so it relies on that read rule (it writes through `Todo.SUB_Task_Save`)"
+      },
+      {
+        "name": "Todo.ACT_Task_ToggleDone",
+        "roles": [
+          "Administrator",
+          "User"
+        ],
+        "params": [
+          "$Task: Object:Todo.Task"
+        ],
+        "applyEntityAccess": false,
+        "checksCaller": false,
+        "takesUser": false,
+        "writes": true,
+        "writesVia": "Todo.SUB_Task_ToggleDone",
+        "risk": "medium",
+        "triage": "changes an object the client chose, with entity access off: a substituted id is limited to what the granted roles read (own rows), so it relies on that read rule (it writes through `Todo.SUB_Task_ToggleDone`)"
+      }
+    ],
+    "sourceIndexed": true,
+    "lintRules": [
+      {
+        "rule": "SEC010",
+        "severity": "info",
+        "count": 1,
+        "examples": null,
+        "hint": "Fires when a page's role may not read a listed entity. Often intended when access is row-level by design; real when a role sees an empty page.",
+        "accepted": 1,
+        "acceptedBy": [
+          "2f5bd4"
+        ]
+      }
+    ]
+  }
+}

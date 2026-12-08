@@ -1,0 +1,329 @@
+{
+  "kind": "dependencies",
+  "schema": 1,
+  "project": "TodoApp",
+  "generated": "2026-12-08 09:36",
+  "mxcli": "nightly-20261207-faa12782f",
+  "method": [
+    "The Mendix version is the project's; its release line (LTS, MTS or a monthly release) comes from mxcli's version registry, which records the lines but no support dates.",
+    "Marketplace modules are the modules that record a Marketplace version (FromAppStore). A module is identified by the version UUID it records (AppStoreGuid), not by its name or version number, which collide across content; the newest compatible version is the newest whose minimum Mendix version is at most the project's. This needs a Marketplace token (mxcli auth login).",
+    "Pluggable widgets are the packages in widgets/, with the name and version their package.xml declares; the newest published version comes from the Marketplace catalog by name.",
+    "Java libraries are the jars in userlib/ and vendorlib/. Maven coordinates come from the jar's own META-INF/maven/…/pom.properties; a jar without them is named after its file and cannot be looked up. Known vulnerabilities come from the OSV database (osv.dev), queried by Maven coordinates.",
+    "A library's licence is read from the jar itself: the licences its own pom.xml declares, else its OSGi Bundle-License header, else the licence text it bundles (META-INF/LICENSE…, LICENSE…, COPYING…) by its title. Several licences are a choice, as Maven reads them, so the most permissive counts. Permissive: Apache, MIT, BSD, ISC; weak copyleft: LGPL, MPL, EPL, CDDL, GPL with the Classpath exception; strong copyleft: GPL, AGPL. Strong copyleft and unknown licences are to review."
+  ],
+  "limits": [
+    "Local changes to a Marketplace module are not measured here: `mxcli marketplace diff \u003ccontent-id\u003e` compares a module with the package it was installed from.",
+    "Support end dates are not known to mxcli; check the Mendix support policy for the line the project is on.",
+    "Vulnerabilities in JavaScript dependencies of widgets, in the Mendix runtime itself, and in jars that are not in userlib/ or vendorlib/ are not checked.",
+    "A vulnerability is listed for the library version; whether the app reaches the vulnerable code is not judged.",
+    "Whether a licence is acceptable depends on how the app is distributed and hosted, which is a legal decision; the report lists what to review and does not block on it. A licence a jar declares only through its parent pom, or not at all, is unknown. Licences of widgets, Marketplace modules and the libraries a jar shades inside it are not read."
+  ],
+  "data": {
+    "mendixVersion": "11.17.0",
+    "line": "unknown",
+    "lineName": "11.17",
+    "modules": [
+      {
+        "name": "Administration",
+        "installed": "4.5.0",
+        "versionId": "d6d35b0e-c44b-4a28-987c-77aefcd027f5",
+        "contentId": 23513,
+        "latest": "4.5.0",
+        "latestCompatible": "4.5.0",
+        "status": "up to date"
+      },
+      {
+        "name": "Atlas_Core",
+        "installed": "4.7.1",
+        "versionId": "0d8f64ce-e385-4dd7-9875-61f90458e50b",
+        "contentId": 117187,
+        "latest": "4.7.1",
+        "latestCompatible": "4.7.1",
+        "status": "up to date"
+      },
+      {
+        "name": "Atlas_Web_Content",
+        "installed": "4.4.0",
+        "versionId": "6f909901-0800-4dd3-a5ed-de0fab52fa41",
+        "contentId": 117183,
+        "latest": "4.4.0",
+        "latestCompatible": "4.4.0",
+        "status": "up to date"
+      },
+      {
+        "name": "DataWidgets",
+        "installed": "3.11.10",
+        "versionId": "fd80ed2c-960f-419e-b601-bb4f9fa9647c",
+        "contentId": 116540,
+        "latest": "3.11.10",
+        "latestCompatible": "3.11.10",
+        "status": "up to date"
+      },
+      {
+        "name": "FeedbackModule",
+        "installed": "5.0.0",
+        "versionId": "b744748a-81a0-4179-bc95-4d0bf637f0ae",
+        "contentId": 205506,
+        "latest": "5.0.0",
+        "latestCompatible": "5.0.0",
+        "status": "up to date"
+      },
+      {
+        "name": "NanoflowCommons",
+        "installed": "8.0.1",
+        "versionId": "5f61bad2-cd51-4452-a1de-2b6719f2f5e4",
+        "contentId": 109515,
+        "latest": "8.0.1",
+        "latestCompatible": "8.0.1",
+        "status": "up to date"
+      },
+      {
+        "name": "WebActions",
+        "installed": "2.11.2",
+        "versionId": "f35c23c0-9742-4a14-82d1-8e7389875fa9",
+        "contentId": 114337,
+        "latest": "2.11.2",
+        "latestCompatible": "2.11.2",
+        "status": "up to date"
+      }
+    ],
+    "widgets": [
+      {
+        "package": "Badge.mpk",
+        "name": "Badge",
+        "version": "3.2.3",
+        "latest": "3.2.3",
+        "status": "up to date"
+      },
+      {
+        "package": "BadgeButton.mpk",
+        "name": "BadgeButton",
+        "version": "3.1.0",
+        "latest": "3.3.0",
+        "status": "newer available"
+      },
+      {
+        "package": "Charts.mpk",
+        "name": "Charts",
+        "version": "6.3.2",
+        "latest": "7.0.1",
+        "status": "newer available"
+      },
+      {
+        "package": "Maps.mpk",
+        "name": "Maps",
+        "version": "4.0.0",
+        "latest": "5.0.0",
+        "status": "newer available"
+      },
+      {
+        "package": "ProgressBar.mpk",
+        "name": "Progress Bar",
+        "version": "3.2.3",
+        "latest": "3.2.3",
+        "status": "up to date"
+      },
+      {
+        "package": "ProgressCircle.mpk",
+        "name": "ProgressCircle",
+        "version": "3.3.3",
+        "latest": "3.4.0",
+        "status": "newer available"
+      },
+      {
+        "package": "RangeSlider.mpk",
+        "name": "RangeSlider",
+        "version": "2.0.0",
+        "latest": "3.0.3",
+        "status": "newer available"
+      },
+      {
+        "package": "Slider.mpk",
+        "name": "Slider",
+        "version": "2.0.1",
+        "latest": "3.0.4",
+        "status": "newer available"
+      },
+      {
+        "package": "SprintrFeedbackWidget.mpk",
+        "name": "SprintrFeedback",
+        "version": "12.0.4",
+        "status": "not identified",
+        "note": "no catalog widget has this name (it may come with a module, as the Datagrid filters come with Data Widgets)"
+      },
+      {
+        "package": "StarRating.mpk",
+        "name": "StarRating",
+        "version": "3.1.1",
+        "status": "not identified",
+        "note": "no catalog widget has this name (it may come with a module, as the Datagrid filters come with Data Widgets)"
+      },
+      {
+        "package": "Switch.mpk",
+        "name": "Switch",
+        "version": "4.1.0",
+        "latest": "4.3.0",
+        "status": "newer available"
+      },
+      {
+        "package": "com.mendix.widget.native.Feedback.mpk",
+        "name": "Feedback",
+        "version": "3.6.2",
+        "latest": "3.2.0",
+        "status": "up to date"
+      },
+      {
+        "package": "com.mendix.widget.web.AccessibilityHelper.mpk",
+        "name": "AccessibilityHelper",
+        "version": "2.1.0",
+        "latest": "2.2.2",
+        "status": "newer available"
+      },
+      {
+        "package": "com.mendix.widget.web.Accordion.mpk",
+        "name": "Accordion",
+        "version": "2.2.0",
+        "latest": "2.4.0",
+        "status": "newer available"
+      },
+      {
+        "package": "com.mendix.widget.web.BarcodeScanner.mpk",
+        "name": "Barcode Scanner",
+        "version": "2.2.4",
+        "status": "not identified",
+        "note": "2 catalog widgets have this name"
+      },
+      {
+        "package": "com.mendix.widget.web.Combobox.mpk",
+        "name": "Combobox",
+        "version": "2.10.0",
+        "latest": "2.11.0",
+        "status": "newer available"
+      },
+      {
+        "package": "com.mendix.widget.web.Datagrid.mpk",
+        "name": "Datagrid",
+        "version": "3.11.10",
+        "status": "not identified",
+        "note": "5 catalog widgets start with this name"
+      },
+      {
+        "package": "com.mendix.widget.web.DatagridDateFilter.mpk",
+        "name": "DatagridDateFilter",
+        "version": "3.11.10",
+        "status": "not identified",
+        "note": "no catalog widget has this name (it may come with a module, as the Datagrid filters come with Data Widgets)"
+      },
+      {
+        "package": "com.mendix.widget.web.DatagridDropdownFilter.mpk",
+        "name": "DatagridDropdownFilter",
+        "version": "3.11.10",
+        "status": "not identified",
+        "note": "no catalog widget has this name (it may come with a module, as the Datagrid filters come with Data Widgets)"
+      },
+      {
+        "package": "com.mendix.widget.web.DatagridNumberFilter.mpk",
+        "name": "DatagridNumberFilter",
+        "version": "3.11.10",
+        "status": "not identified",
+        "note": "no catalog widget has this name (it may come with a module, as the Datagrid filters come with Data Widgets)"
+      },
+      {
+        "package": "com.mendix.widget.web.DatagridTextFilter.mpk",
+        "name": "DatagridTextFilter",
+        "version": "3.11.10",
+        "status": "not identified",
+        "note": "no catalog widget has this name (it may come with a module, as the Datagrid filters come with Data Widgets)"
+      },
+      {
+        "package": "com.mendix.widget.web.DropdownSort.mpk",
+        "name": "DropdownSort",
+        "version": "3.11.10",
+        "latest": "2.0.3",
+        "status": "up to date"
+      },
+      {
+        "package": "com.mendix.widget.web.Fieldset.mpk",
+        "name": "Fieldset",
+        "version": "3.1.1",
+        "latest": "3.2.2",
+        "status": "newer available"
+      },
+      {
+        "package": "com.mendix.widget.web.Gallery.mpk",
+        "name": "Gallery",
+        "version": "3.11.10",
+        "status": "not identified",
+        "note": "no catalog widget has this name (it may come with a module, as the Datagrid filters come with Data Widgets)"
+      },
+      {
+        "package": "com.mendix.widget.web.HTMLElement.mpk",
+        "name": "HTMLElement",
+        "version": "1.0.1",
+        "latest": "1.2.14",
+        "status": "newer available"
+      },
+      {
+        "package": "com.mendix.widget.web.Image.mpk",
+        "name": "Image",
+        "version": "1.5.0",
+        "latest": "1.6.2",
+        "status": "newer available"
+      },
+      {
+        "package": "com.mendix.widget.web.LanguageSelector.mpk",
+        "name": "LanguageSelector",
+        "version": "1.0.1",
+        "latest": "1.1.4",
+        "status": "newer available"
+      },
+      {
+        "package": "com.mendix.widget.web.PopupMenu.mpk",
+        "name": "PopupMenu",
+        "version": "3.3.0",
+        "latest": "4.4.0",
+        "status": "newer available"
+      },
+      {
+        "package": "com.mendix.widget.web.SelectionHelper.mpk",
+        "name": "SelectionHelper",
+        "version": "3.11.10",
+        "status": "not identified",
+        "note": "no catalog widget has this name (it may come with a module, as the Datagrid filters come with Data Widgets)"
+      },
+      {
+        "package": "com.mendix.widget.web.Timeline.mpk",
+        "name": "Timeline",
+        "version": "3.2.3",
+        "latest": "3.2.3",
+        "status": "up to date"
+      },
+      {
+        "package": "com.mendix.widget.web.Tooltip.mpk",
+        "name": "Tooltip",
+        "version": "1.2.1",
+        "latest": "1.6.0",
+        "status": "newer available"
+      },
+      {
+        "package": "com.mendix.widget.web.TreeNode.mpk",
+        "name": "TreeNode",
+        "version": "3.11.10",
+        "status": "not identified",
+        "note": "no catalog widget has this name (it may come with a module, as the Datagrid filters come with Data Widgets)"
+      },
+      {
+        "package": "com.mendix.widget.web.VideoPlayer.mpk",
+        "name": "VideoPlayer",
+        "version": "3.1.1",
+        "latest": "3.2.4",
+        "status": "newer available"
+      }
+    ],
+    "libraries": null,
+    "marketplaceChecked": true,
+    "vulnChecked": true,
+    "vulnSource": "OSV (osv.dev)",
+    "licencesRead": true
+  }
+}

@@ -1,0 +1,226 @@
+{
+  "kind": "tests",
+  "schema": 1,
+  "project": "TodoApp",
+  "generated": "2026-12-08 09:36",
+  "mxcli": "nightly-20261207-faa12782f",
+  "method": [
+    "Microflow test results and per-test assertion counts come from `mxcli test --junit` (the `assertions` property), run by this command with `--run` or read from `--junit`.",
+    "Static reach: the microflows each `.test.mdl`/`.test.md` test calls (`call microflow` and its setups), plus everything those call in turn through the catalog's `call` references.",
+    "Runtime reach: with `--journeys`, every `Microflow \u003cname\u003e` span that starts inside a journey's time window counts as executed by that journey. This is measured, not estimated — the app was running with `run --local --trace-otlp` into the span collector.",
+    "\"Startup or scheduled\" is the after-startup, before-shutdown and health-check microflows and every scheduled event's microflow, with what they call. Those run without a test and are not counted as gaps; the page lists the two apart.",
+    "Gaps by kind: *callable by a role* has a microflow EXECUTE grant; *seed or demo data* is named like it (seed, demo, sample, mock, fixture, dummy); *no reference in the model* has no `CATALOG.REFS` row pointing at it; the rest are *called by other logic*.",
+    "The app is the project's own modules; Marketplace modules, `System` and `MxTest` are outside."
+  ],
+  "limits": [
+    "Static reach overstates: a microflow that a test enters may have branches no test takes. \"Reached\" means entered, not exercised.",
+    "Nanoflows and page logic are not counted. A page whose data source is a database query runs no microflow, so journeys cannot be seen to reach it through spans.",
+    "Microflows called from Java actions are invisible to the call graph (ako/mxcli#1819), so static reach misses them; runtime reach does not.",
+    "Entity event handlers a test triggers by committing are not followed statically.",
+    "Journeys consume seed data. A run on a database earlier runs used can stop on its own precondition; the database state is stated above when the journey log records it."
+  ],
+  "data": {
+    "scope": {
+      "app": [
+        "MyFirstModule",
+        "Todo"
+      ],
+      "outside": [
+        "Administration",
+        "Atlas_Core",
+        "Atlas_Web_Content",
+        "DataWidgets",
+        "FeedbackModule",
+        "NanoflowCommons",
+        "System",
+        "WebActions"
+      ]
+    },
+    "hasResults": true,
+    "hasJourneys": false,
+    "hasSpans": false,
+    "tests": [
+      {
+        "name": "A new task is open, Medium priority and numbered",
+        "file": "tests/todo.test.mdl",
+        "status": "passed",
+        "assertions": 1,
+        "seconds": 0.034,
+        "calls": [
+          "Todo.SUB_Task_Create"
+        ],
+        "reached": [
+          "Todo.SUB_Task_Create"
+        ]
+      },
+      {
+        "name": "Two new tasks get different task numbers",
+        "file": "tests/todo.test.mdl",
+        "status": "passed",
+        "assertions": 1,
+        "seconds": 0.008,
+        "calls": [
+          "Todo.SUB_Task_Create"
+        ],
+        "reached": [
+          "Todo.SUB_Task_Create"
+        ]
+      },
+      {
+        "name": "SUB_Task_ToggleDone marks an open task done and saves it",
+        "file": "tests/todo.test.mdl",
+        "status": "passed",
+        "assertions": 1,
+        "seconds": 0.033,
+        "calls": [
+          "Todo.SUB_Task_ToggleDone"
+        ],
+        "reached": [
+          "Todo.SUB_Task_ToggleDone"
+        ]
+      },
+      {
+        "name": "SUB_Task_ToggleDone twice puts the task back to open",
+        "file": "tests/todo.test.mdl",
+        "status": "passed",
+        "assertions": 1,
+        "seconds": 0.013,
+        "calls": [
+          "Todo.SUB_Task_ToggleDone"
+        ],
+        "reached": [
+          "Todo.SUB_Task_ToggleDone"
+        ]
+      },
+      {
+        "name": "SUB_Task_Save stores a valid task",
+        "file": "tests/todo.test.mdl",
+        "status": "passed",
+        "assertions": 1,
+        "seconds": 0.011,
+        "calls": [
+          "Todo.SUB_Task_Save"
+        ],
+        "reached": [
+          "Todo.SUB_Task_Save"
+        ]
+      },
+      {
+        "name": "SUB_Task_Delete removes the task from the database",
+        "file": "tests/todo.test.mdl",
+        "status": "passed",
+        "assertions": 1,
+        "seconds": 0.049,
+        "calls": [
+          "Todo.SUB_Task_Delete"
+        ],
+        "reached": [
+          "Todo.SUB_Task_Delete"
+        ]
+      },
+      {
+        "name": "VAL_Task refuses an empty title",
+        "file": "tests/todo.test.mdl",
+        "status": "passed",
+        "assertions": 1,
+        "seconds": 0.04,
+        "calls": [
+          "Todo.VAL_Task"
+        ],
+        "reached": [
+          "Todo.VAL_Task"
+        ]
+      },
+      {
+        "name": "VAL_Task refuses a title of only spaces",
+        "file": "tests/todo.test.mdl",
+        "status": "passed",
+        "assertions": 1,
+        "seconds": 0.008,
+        "calls": [
+          "Todo.VAL_Task"
+        ],
+        "reached": [
+          "Todo.VAL_Task"
+        ]
+      },
+      {
+        "name": "VAL_Task accepts a title",
+        "file": "tests/todo.test.mdl",
+        "status": "passed",
+        "assertions": 1,
+        "seconds": 0.005,
+        "calls": [
+          "Todo.VAL_Task"
+        ],
+        "reached": [
+          "Todo.VAL_Task"
+        ]
+      },
+      {
+        "name": "The entity rule refuses to commit a task without a title",
+        "file": "tests/todo.test.mdl",
+        "status": "passed",
+        "assertions": 1,
+        "seconds": 0.007,
+        "calls": null,
+        "reached": []
+      }
+    ],
+    "journeys": null,
+    "microflows": 9,
+    "modules": [
+      {
+        "module": "Todo",
+        "total": 9,
+        "both": 0,
+        "testsOnly": 5,
+        "journeysOnly": 0,
+        "startup": 0,
+        "neither": 4
+      }
+    ],
+    "totals": {
+      "module": "",
+      "total": 9,
+      "both": 0,
+      "testsOnly": 5,
+      "journeysOnly": 0,
+      "startup": 0,
+      "neither": 4
+    },
+    "gaps": [
+      {
+        "module": "Todo",
+        "microflows": [
+          "Todo.ACT_Task_Delete",
+          "Todo.ACT_Task_New",
+          "Todo.ACT_Task_Save",
+          "Todo.ACT_Task_ToggleDone"
+        ]
+      }
+    ],
+    "reach": {
+      "Todo.ACT_Task_Delete": "neither",
+      "Todo.ACT_Task_New": "neither",
+      "Todo.ACT_Task_Save": "neither",
+      "Todo.ACT_Task_ToggleDone": "neither",
+      "Todo.SUB_Task_Create": "tests only",
+      "Todo.SUB_Task_Delete": "tests only",
+      "Todo.SUB_Task_Save": "tests only",
+      "Todo.SUB_Task_ToggleDone": "tests only",
+      "Todo.VAL_Task": "tests only"
+    },
+    "gapKinds": [
+      {
+        "kind": "callable by a role",
+        "microflows": [
+          "Todo.ACT_Task_Delete",
+          "Todo.ACT_Task_New",
+          "Todo.ACT_Task_Save",
+          "Todo.ACT_Task_ToggleDone"
+        ]
+      }
+    ]
+  }
+}

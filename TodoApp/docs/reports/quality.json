@@ -1,0 +1,323 @@
+{
+  "projectName": "TodoApp",
+  "date": "2026-12-08 09:36:49",
+  "overallScore": 100,
+  "accepted": 2,
+  "acceptedByRule": {
+    "CONV015": 1,
+    "SEC010": 1
+  },
+  "builds": true,
+  "consistency": {
+    "ran": true,
+    "source": "mx check",
+    "errors": 0,
+    "warnings": 29,
+    "deprecations": 1,
+    "findings": [
+      {
+        "severity": "warning",
+        "code": "CW0029",
+        "message": "Module role is not part of any user role.",
+        "module": "NanoflowCommons",
+        "document": "Security",
+        "element": "Module role 'User'"
+      },
+      {
+        "severity": "warning",
+        "code": "CW0055",
+        "message": "No 'On click' action specified.",
+        "module": "Atlas_Core",
+        "document": "Menu 'Tablet_Menu'",
+        "element": "Menu item"
+      },
+      {
+        "severity": "warning",
+        "code": "CW0055",
+        "message": "No 'On click' action specified.",
+        "module": "Atlas_Core",
+        "document": "Menu 'Tablet_Menu'",
+        "element": "Menu item"
+      },
+      {
+        "severity": "warning",
+        "code": "CW0055",
+        "message": "No 'On click' action specified.",
+        "module": "Atlas_Core",
+        "document": "Menu 'Tablet_Menu'",
+        "element": "Menu item"
+      },
+      {
+        "severity": "warning",
+        "code": "CW0055",
+        "message": "No 'On click' action specified.",
+        "module": "Atlas_Core",
+        "document": "Menu 'Tablet_Menu'",
+        "element": "Menu item"
+      },
+      {
+        "severity": "warning",
+        "code": "CW0263",
+        "message": "Empty template. [English, United States]",
+        "module": "Atlas_Web_Content",
+        "document": "Nanoflow 'ACT_Login'",
+        "element": "Validation feedback activity 'Show validation message on member Username of LoginContext'"
+      },
+      {
+        "severity": "warning",
+        "code": "CW0263",
+        "message": "Empty template. [English, United States]",
+        "module": "Atlas_Web_Content",
+        "document": "Nanoflow 'ACT_Login'",
+        "element": "Validation feedback activity 'Show validation message on member Password of LoginContext'"
+      },
+      {
+        "severity": "warning",
+        "code": "CW0114",
+        "message": "Microflow 'Administration.ManageMyAccount' is accessible through the server API because it specifies allowed roles. This is unnecessary because the microflow is not used from navigation, a page or a published service.",
+        "module": "Administration",
+        "document": "Microflow 'ManageMyAccount'",
+        "element": "-"
+      },
+      {
+        "severity": "warning",
+        "code": "CW0094",
+        "message": "Variable 'Account' is never used.",
+        "module": "Atlas_Core",
+        "document": "Microflow 'DS_Account_CurrentUser'",
+        "element": "Retrieve object(s) activity 'Retrieve User from database'"
+      },
+      {
+        "severity": "warning",
+        "code": "CW0029",
+        "message": "Module role is not part of any user role.",
+        "module": "Administration",
+        "document": "Security",
+        "element": "Module role 'EditOwnDetails'"
+      },
+      {
+        "severity": "warning",
+        "code": "CW0029",
+        "message": "Module role is not part of any user role.",
+        "module": "Administration",
+        "document": "Security",
+        "element": "Module role 'EditOwnPassword'"
+      },
+      {
+        "severity": "warning",
+        "code": "CW0029",
+        "message": "Module role is not part of any user role.",
+        "module": "Administration",
+        "document": "Security",
+        "element": "Module role 'ReadOthersEmail'"
+      },
+      {
+        "severity": "warning",
+        "code": "CW0029",
+        "message": "Module role is not part of any user role.",
+        "module": "Administration",
+        "document": "Security",
+        "element": "Module role 'ReadOthersFullName'"
+      },
+      {
+        "severity": "warning",
+        "code": "CW0029",
+        "message": "Module role is not part of any user role.",
+        "module": "Administration",
+        "document": "Security",
+        "element": "Module role 'ReadOwnDetails'"
+      },
+      {
+        "severity": "warning",
+        "code": "CE0635",
+        "message": "Widgets used in a building block should not contain references to other documents",
+        "module": "FeedbackModule",
+        "document": "Building block 'FeedbackWidget'",
+        "element": "Nanoflow of feedback 'feedback1'"
+      },
+      {
+        "severity": "warning",
+        "code": "CW0029",
+        "message": "Module role is not part of any user role.",
+        "module": "FeedbackModule",
+        "document": "Security",
+        "element": "Module role 'User'"
+      },
+      {
+        "severity": "warning",
+        "code": "CE0635",
+        "message": "Widgets used in a page template should not contain references to other documents",
+        "module": "Atlas_Web_Content",
+        "document": "Page template 'Tablet_Login'",
+        "element": "Nanoflow of action button 'actionButton3'"
+      },
+      {
+        "severity": "warning",
+        "code": "CE0635",
+        "message": "Widgets used in a page template should not contain references to other documents",
+        "module": "Atlas_Web_Content",
+        "document": "Page template 'Tablet_Login'",
+        "element": "Attribute of text 'text2'"
+      },
+      {
+        "severity": "warning",
+        "code": "CE0635",
+        "message": "Widgets used in a page template should not contain references to other documents",
+        "module": "Atlas_Web_Content",
+        "document": "Page template 'Tablet_Login'",
+        "element": "Expression of text 'text2'"
+      },
+      {
+        "severity": "warning",
+        "code": "CE0635",
+        "message": "Widgets used in a page template should not contain references to other documents",
+        "module": "Atlas_Web_Content",
+        "document": "Page template 'Tablet_Login'",
+        "element": "Nanoflow of data view 'dataView1'"
+      },
+      {
+        "severity": "warning",
+        "code": "CW0055",
+        "message": "No 'On click' action specified.",
+        "module": "Atlas_Core",
+        "document": "Menu 'Phone_Menu'",
+        "element": "Menu item"
+      },
+      {
+        "severity": "warning",
+        "code": "CW0055",
+        "message": "No 'On click' action specified.",
+        "module": "Atlas_Core",
+        "document": "Menu 'Phone_Menu'",
+        "element": "Menu item"
+      },
+      {
+        "severity": "warning",
+        "code": "CW0055",
+        "message": "No 'On click' action specified.",
+        "module": "Atlas_Core",
+        "document": "Menu 'Phone_Menu'",
+        "element": "Menu item"
+      },
+      {
+        "severity": "warning",
+        "code": "CW0055",
+        "message": "No 'On click' action specified.",
+        "module": "Atlas_Core",
+        "document": "Menu 'Phone_Menu'",
+        "element": "Menu item"
+      },
+      {
+        "severity": "warning",
+        "code": "CW0029",
+        "message": "Module role is not part of any user role.",
+        "module": "DataWidgets",
+        "document": "Security",
+        "element": "Module role 'User'"
+      },
+      {
+        "severity": "warning",
+        "code": "CE0582",
+        "message": "Widget static image is not supported in React client. Right-click this error to convert it to an alternative widget type.",
+        "module": "Atlas_Web_Content",
+        "document": "Page template 'Detail_Timeline'",
+        "element": "Static image 'image6'"
+      },
+      {
+        "severity": "warning",
+        "code": "CW0029",
+        "message": "Module role is not part of any user role.",
+        "module": "Atlas_Web_Content",
+        "document": "Security",
+        "element": "Module role 'Anonymous'"
+      },
+      {
+        "severity": "warning",
+        "code": "CW0029",
+        "message": "Module role is not part of any user role.",
+        "module": "Atlas_Web_Content",
+        "document": "Security",
+        "element": "Module role 'Administrator'"
+      },
+      {
+        "severity": "warning",
+        "code": "CW0029",
+        "message": "Module role is not part of any user role.",
+        "module": "Atlas_Web_Content",
+        "document": "Security",
+        "element": "Module role 'User'"
+      },
+      {
+        "severity": "deprecation",
+        "code": "CW0700",
+        "message": "The old string behavior is deprecated and will be removed in Mendix 12. Enable 'Use new string behavior' in the runtime settings to use the recommended null handling.",
+        "module": "-",
+        "document": "Settings",
+        "element": "Runtime settings"
+      }
+    ]
+  },
+  "summary": {
+    "total": 0,
+    "errors": 0,
+    "warnings": 0,
+    "infos": 0
+  },
+  "categories": [
+    {
+      "name": "Security",
+      "score": 100,
+      "total": 0,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 0,
+      "topActions": null
+    },
+    {
+      "name": "Quality",
+      "score": 100,
+      "total": 0,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 0,
+      "topActions": null
+    },
+    {
+      "name": "Architecture",
+      "score": 100,
+      "total": 0,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 0,
+      "topActions": null
+    },
+    {
+      "name": "Performance",
+      "score": 100,
+      "total": 0,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 0,
+      "topActions": null
+    },
+    {
+      "name": "Naming",
+      "score": 100,
+      "total": 0,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 0,
+      "topActions": null
+    },
+    {
+      "name": "Design",
+      "score": 100,
+      "total": 0,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 0,
+      "topActions": null
+    }
+  ],
+  "violations": null
+}

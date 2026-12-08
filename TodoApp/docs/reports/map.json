@@ -1,0 +1,540 @@
+{
+  "kind": "map",
+  "schema": 1,
+  "project": "TodoApp",
+  "generated": "2026-12-08 09:36",
+  "mxcli": "nightly-20261207-faa12782f",
+  "method": [
+    "Everything is read from the mxcli catalog (`refresh catalog full`): modules, documents, the reference graph (`CATALOG.REFS`), access rules, navigation and task queues. Nothing ran against the app.",
+    "Domain use and screen links (`layout`, `show_page`, `menu_item`, `home_page`, `widget`, `snippet_call`) are counted apart; the module most others use is the hub and is hidden from the module map by default.",
+    "Entry points are grouped by what starts them, from the reference that reaches the flow: a page button or data source, a menu item, a schedule, a published service, a project setting (startup), a workflow, a task queue (`queue`), an entity event, or a constant whose value is the flow's name (`by_name`).",
+    "Page flows per role start at the role's home pages and the menu, then follow show-page actions, page buttons and the flows behind them, through snippets and layouts, limited to pages the role may view and flows it may execute.",
+    "Index: attribute and enumeration-value references are folded into their entity or enumeration.",
+    "Module purposes come from the module's domain-model documentation, or from `--annotations` (`module:\u003cName\u003e` notes) when the model has none.",
+    "Features (when the project has a brain with a plan) are its slices. A feature reaches its anchored flows and the requirements' footprints (as `report traceability` computes them), the flows behind buttons of its anchored pages, and the call closure of all of those; the pages anchored or opened by those flows; the entities anchored or written by them. Entry points are the reached flows something outside the feature starts; roles are the user roles that may open one of its pages. Milestones come from the plan."
+  ],
+  "limits": [
+    "Calls from Java actions are not in the reference graph (ako/mxcli#1819): a flow called only from Java has no caller here.",
+    "A page the role may open but no click path reaches is listed, not judged: workflow task pages and links from notifications are reached that way on purpose.",
+    "Page flows follow the model, not the running app: a button hidden by a condition still counts as a path.",
+    "Clients of published services and the systems behind consumed ones are outside the model; the map names the services, not who calls them.",
+    "A feature is only as complete as its anchors: a requirement anchored on one microflow of a larger flow shows that flow's closure, not the pages that lead to it. \"Reached by no feature\" is what no anchor leads to — unspecified, or reached only through navigation the plan does not anchor."
+  ],
+  "data": {
+    "scope": {
+      "app": [
+        "MyFirstModule",
+        "Todo"
+      ],
+      "outside": [
+        "Administration",
+        "Atlas_Core",
+        "Atlas_Web_Content",
+        "DataWidgets",
+        "FeedbackModule",
+        "NanoflowCommons",
+        "System",
+        "WebActions"
+      ]
+    },
+    "modules": [
+      {
+        "name": "MyFirstModule",
+        "purpose": "Template module from mxcli new: holds the app's own layout and images.",
+        "counts": {
+          "image_collection": 1,
+          "layout": 1
+        },
+        "entryPoints": {}
+      },
+      {
+        "name": "Todo",
+        "purpose": "Personal todo lists: each user keeps their own tasks, marks them done and removes them.",
+        "counts": {
+          "entity": 1,
+          "enumeration": 1,
+          "microflow": 9,
+          "page": 2
+        },
+        "entryPoints": {
+          "page button": 4
+        }
+      }
+    ],
+    "moduleEdges": [
+      {
+        "from": "Todo",
+        "to": "MyFirstModule",
+        "domain": 0,
+        "navigation": 1
+      }
+    ],
+    "roles": [
+      {
+        "name": "Administrator",
+        "moduleRoles": [
+          "Administration.Administrator",
+          "Atlas_Core.Administrator",
+          "System.Administrator",
+          "Todo.Administrator"
+        ],
+        "starts": [
+          "Todo.Task_Overview",
+          "Administration.Account_Overview"
+        ],
+        "reachable": [
+          "Todo.Task_NewEdit",
+          "Todo.Task_Overview"
+        ],
+        "unreached": null,
+        "allowed": 2
+      },
+      {
+        "name": "User",
+        "moduleRoles": [
+          "Administration.User",
+          "Atlas_Core.User",
+          "MyFirstModule.User",
+          "System.User",
+          "Todo.User"
+        ],
+        "starts": [
+          "Todo.Task_Overview"
+        ],
+        "reachable": [
+          "Todo.Task_NewEdit",
+          "Todo.Task_Overview"
+        ],
+        "unreached": null,
+        "allowed": 2
+      }
+    ],
+    "systems": null,
+    "background": null,
+    "entities": [
+      {
+        "name": "Todo.Task",
+        "module": "Todo",
+        "persistent": true,
+        "attributes": [
+          "TaskNumber: AutoNumber",
+          "Title: String",
+          "Notes: String",
+          "DueDate: DateTime",
+          "Priority: Enumeration",
+          "IsDone: Boolean"
+        ],
+        "writtenBy": [
+          "Todo.SUB_Task_Create",
+          "Todo.SUB_Task_Delete",
+          "Todo.SUB_Task_Save",
+          "Todo.SUB_Task_ToggleDone"
+        ]
+      }
+    ],
+    "associations": null,
+    "flows": [
+      {
+        "name": "Todo.ACT_Task_Delete",
+        "module": "Todo",
+        "calls": [
+          "Todo.SUB_Task_Delete"
+        ],
+        "triggers": [
+          {
+            "kind": "page button",
+            "source": "Todo.Task_Overview",
+            "flow": "Todo.ACT_Task_Delete"
+          }
+        ]
+      },
+      {
+        "name": "Todo.ACT_Task_New",
+        "module": "Todo",
+        "calls": [
+          "Todo.SUB_Task_Create"
+        ],
+        "pages": [
+          "Todo.Task_NewEdit"
+        ],
+        "triggers": [
+          {
+            "kind": "page button",
+            "source": "Todo.Task_Overview",
+            "flow": "Todo.ACT_Task_New"
+          }
+        ]
+      },
+      {
+        "name": "Todo.ACT_Task_Save",
+        "module": "Todo",
+        "calls": [
+          "Todo.VAL_Task",
+          "Todo.SUB_Task_Save"
+        ],
+        "triggers": [
+          {
+            "kind": "page button",
+            "source": "Todo.Task_NewEdit",
+            "flow": "Todo.ACT_Task_Save"
+          }
+        ]
+      },
+      {
+        "name": "Todo.ACT_Task_ToggleDone",
+        "module": "Todo",
+        "calls": [
+          "Todo.SUB_Task_ToggleDone"
+        ],
+        "triggers": [
+          {
+            "kind": "page button",
+            "source": "Todo.Task_Overview",
+            "flow": "Todo.ACT_Task_ToggleDone"
+          }
+        ]
+      },
+      {
+        "name": "Todo.SUB_Task_Create",
+        "module": "Todo"
+      },
+      {
+        "name": "Todo.SUB_Task_Delete",
+        "module": "Todo"
+      },
+      {
+        "name": "Todo.SUB_Task_Save",
+        "module": "Todo"
+      },
+      {
+        "name": "Todo.SUB_Task_ToggleDone",
+        "module": "Todo"
+      },
+      {
+        "name": "Todo.VAL_Task",
+        "module": "Todo"
+      }
+    ],
+    "pages": [
+      {
+        "name": "Todo.Task_NewEdit",
+        "module": "Todo",
+        "title": "Task",
+        "popup": true,
+        "roles": [
+          "Todo.User",
+          "Todo.Administrator"
+        ],
+        "flows": [
+          "Todo.ACT_Task_Save"
+        ]
+      },
+      {
+        "name": "Todo.Task_Overview",
+        "module": "Todo",
+        "title": "My todo list",
+        "roles": [
+          "Todo.User",
+          "Todo.Administrator"
+        ],
+        "flows": [
+          "Todo.ACT_Task_New",
+          "Todo.ACT_Task_ToggleDone",
+          "Todo.ACT_Task_Delete"
+        ]
+      }
+    ],
+    "pageEdges": [
+      {
+        "from": "Todo.ACT_Task_New",
+        "to": "Todo.Task_NewEdit",
+        "kind": "flow opens"
+      },
+      {
+        "from": "Administration.ManageMyAccount",
+        "to": "Administration.MyAccount",
+        "kind": "flow opens"
+      },
+      {
+        "from": "Administration.ShowMyPasswordForm",
+        "to": "Administration.ChangeMyPasswordForm",
+        "kind": "flow opens"
+      },
+      {
+        "from": "Administration.ShowPasswordForm",
+        "to": "Administration.ChangePasswordForm",
+        "kind": "flow opens"
+      },
+      {
+        "from": "Administration.NewWebServiceAccount",
+        "to": "Administration.Account_New",
+        "kind": "flow opens"
+      },
+      {
+        "from": "Administration.NewAccount",
+        "to": "Administration.Account_New",
+        "kind": "flow opens"
+      },
+      {
+        "from": "FeedbackModule.ACT_SubmitFeedback",
+        "to": "FeedbackModule.PopupFailure",
+        "kind": "flow opens"
+      },
+      {
+        "from": "FeedbackModule.ACT_SubmitFeedback",
+        "to": "FeedbackModule.PopupSuccess",
+        "kind": "flow opens"
+      },
+      {
+        "from": "FeedbackModule.ACT_Open_Feedback_Modal",
+        "to": "FeedbackModule.ShareFeedback",
+        "kind": "flow opens"
+      },
+      {
+        "from": "FeedbackModule.ACT_Feedback_TriggerScreenshotMode",
+        "to": "FeedbackModule.ShareFeedback",
+        "kind": "flow opens"
+      },
+      {
+        "from": "FeedbackModule.ACT_Feedback_UploadImage",
+        "to": "FeedbackModule.ShareFeedback",
+        "kind": "flow opens"
+      },
+      {
+        "from": "Todo.Task_Overview",
+        "to": "Todo.Task_NewEdit",
+        "kind": "show page"
+      },
+      {
+        "from": "Administration.Account_Overview",
+        "to": "Administration.Account_Edit",
+        "kind": "show page"
+      }
+    ],
+    "javaActions": null,
+    "constants": null,
+    "published": null,
+    "consumed": null,
+    "httpCalls": null,
+    "queues": null,
+    "prefixes": [
+      {
+        "prefix": "ACT",
+        "total": 4,
+        "byModule": {
+          "Todo": 4
+        }
+      },
+      {
+        "prefix": "SUB",
+        "total": 4,
+        "byModule": {
+          "Todo": 4
+        }
+      }
+    ],
+    "sharedFlows": null,
+    "commitScopes": [
+      {
+        "entry": "Todo.ACT_Task_Save",
+        "kinds": "page button",
+        "entity": "Todo.Task",
+        "in": [
+          "Todo.SUB_Task_Save"
+        ],
+        "validates": [
+          "Todo.VAL_Task",
+          "validation feedback in Todo.VAL_Task"
+        ]
+      },
+      {
+        "entry": "Todo.ACT_Task_ToggleDone",
+        "kinds": "page button",
+        "entity": "Todo.Task",
+        "in": [
+          "Todo.SUB_Task_ToggleDone"
+        ]
+      }
+    ],
+    "index": [
+      {
+        "name": "MyFirstModule.App_Default",
+        "type": "LAYOUT",
+        "module": "MyFirstModule",
+        "uses": [
+          "Atlas_Core.LanguageSelectorWidget"
+        ],
+        "usedBy": [
+          "Todo.Task_Overview"
+        ]
+      },
+      {
+        "name": "MyFirstModule.Images",
+        "type": "IMAGE_COLLECTION",
+        "module": "MyFirstModule"
+      },
+      {
+        "name": "Todo.ACT_Task_Delete",
+        "type": "MICROFLOW",
+        "module": "Todo",
+        "uses": [
+          "Todo.SUB_Task_Delete",
+          "Todo.Task"
+        ],
+        "usedBy": [
+          "Todo.Task_Overview"
+        ]
+      },
+      {
+        "name": "Todo.ACT_Task_New",
+        "type": "MICROFLOW",
+        "module": "Todo",
+        "uses": [
+          "Todo.SUB_Task_Create",
+          "Todo.Task_NewEdit"
+        ],
+        "usedBy": [
+          "Todo.Task_Overview"
+        ]
+      },
+      {
+        "name": "Todo.ACT_Task_Save",
+        "type": "MICROFLOW",
+        "module": "Todo",
+        "uses": [
+          "Todo.SUB_Task_Save",
+          "Todo.Task",
+          "Todo.VAL_Task"
+        ],
+        "usedBy": [
+          "Todo.Task_NewEdit"
+        ]
+      },
+      {
+        "name": "Todo.ACT_Task_ToggleDone",
+        "type": "MICROFLOW",
+        "module": "Todo",
+        "uses": [
+          "Todo.SUB_Task_ToggleDone",
+          "Todo.Task"
+        ],
+        "usedBy": [
+          "Todo.Task_Overview"
+        ]
+      },
+      {
+        "name": "Todo.ENUM_Priority",
+        "type": "ENUMERATION",
+        "module": "Todo",
+        "usedBy": [
+          "Todo.Task"
+        ]
+      },
+      {
+        "name": "Todo.SUB_Task_Create",
+        "type": "MICROFLOW",
+        "module": "Todo",
+        "uses": [
+          "Todo.Task"
+        ],
+        "usedBy": [
+          "Todo.ACT_Task_New"
+        ]
+      },
+      {
+        "name": "Todo.SUB_Task_Delete",
+        "type": "MICROFLOW",
+        "module": "Todo",
+        "uses": [
+          "Todo.Task"
+        ],
+        "usedBy": [
+          "Todo.ACT_Task_Delete"
+        ]
+      },
+      {
+        "name": "Todo.SUB_Task_Save",
+        "type": "MICROFLOW",
+        "module": "Todo",
+        "uses": [
+          "Todo.Task"
+        ],
+        "usedBy": [
+          "Todo.ACT_Task_Save"
+        ]
+      },
+      {
+        "name": "Todo.SUB_Task_ToggleDone",
+        "type": "MICROFLOW",
+        "module": "Todo",
+        "uses": [
+          "Todo.Task"
+        ],
+        "usedBy": [
+          "Todo.ACT_Task_ToggleDone"
+        ]
+      },
+      {
+        "name": "Todo.Task",
+        "type": "ENTITY",
+        "module": "Todo",
+        "uses": [
+          "Todo.ENUM_Priority"
+        ],
+        "usedBy": [
+          "Todo.ACT_Task_Delete",
+          "Todo.ACT_Task_Save",
+          "Todo.ACT_Task_ToggleDone",
+          "Todo.SUB_Task_Create",
+          "Todo.SUB_Task_Delete",
+          "Todo.SUB_Task_Save",
+          "Todo.SUB_Task_ToggleDone",
+          "Todo.Task_NewEdit",
+          "Todo.Task_Overview",
+          "Todo.VAL_Task"
+        ]
+      },
+      {
+        "name": "Todo.Task_NewEdit",
+        "type": "PAGE",
+        "module": "Todo",
+        "uses": [
+          "Atlas_Core.PopupLayout",
+          "Todo.ACT_Task_Save",
+          "Todo.Task"
+        ],
+        "usedBy": [
+          "Todo.ACT_Task_New",
+          "Todo.Task_Overview"
+        ]
+      },
+      {
+        "name": "Todo.Task_Overview",
+        "type": "PAGE",
+        "module": "Todo",
+        "uses": [
+          "MyFirstModule.App_Default",
+          "Todo.ACT_Task_Delete",
+          "Todo.ACT_Task_New",
+          "Todo.ACT_Task_ToggleDone",
+          "Todo.Task",
+          "Todo.Task_NewEdit"
+        ],
+        "usedBy": [
+          "Navigation.Responsive"
+        ]
+      },
+      {
+        "name": "Todo.VAL_Task",
+        "type": "MICROFLOW",
+        "module": "Todo",
+        "uses": [
+          "Todo.Task"
+        ],
+        "usedBy": [
+          "Todo.ACT_Task_Save"
+        ]
+      }
+    ]
+  }
+}

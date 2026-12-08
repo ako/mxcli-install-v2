@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quality score</title>
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--fg:#1b1b1c;--muted:#5e6066;--line:#dedcd5;--accent:#2a78d6;--heat:#2a78d6;--hit:#fff1d9;
+--s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--s4:#eda100;--s5:#e87ba4;--s6:#008300;--s7:#6250d6;--s8:#e34948;
+--good:#127a3a;--good-bg:#e6f4ec;--warn:#9a6b00;--warn-bg:#fdf3dc;--bad:#b3261e;--bad-bg:#fbe7e6;--none-bg:#eeede8;
+--ok:var(--good);--okbg:var(--good-bg);--warnbg:var(--warn-bg);--badbg:var(--bad-bg);--info:var(--s1);--infobg:#e7f0fb;
+--mono:ui-monospace,"JetBrains Mono","SF Mono",Menlo,Consolas,monospace;--body:system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#131313;--card:#1b1b1c;--fg:#ececec;--muted:#a2a4aa;--line:#2f2f31;--accent:#3987e5;--heat:#3987e5;--hit:#2c2210;color-scheme:dark;
+--s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--s5:#d55181;--s6:#0ca30c;--s7:#9085e9;--s8:#e66767;
+--good:#5cc98e;--good-bg:#15291e;--warn:#e0b54a;--warn-bg:#2d2510;--bad:#f07575;--bad-bg:#321615;--none-bg:#242426;--infobg:#16233a}}
+:root[data-theme="dark"]{--bg:#131313;--card:#1b1b1c;--fg:#ececec;--muted:#a2a4aa;--line:#2f2f31;--accent:#3987e5;--heat:#3987e5;--hit:#2c2210;color-scheme:dark;
+--s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--s5:#d55181;--s6:#0ca30c;--s7:#9085e9;--s8:#e66767;
+--good:#5cc98e;--good-bg:#15291e;--warn:#e0b54a;--warn-bg:#2d2510;--bad:#f07575;--bad-bg:#321615;--none-bg:#242426;--infobg:#16233a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 var(--body)}
+main{max-width:1180px;margin:0 auto;padding:0 16px 64px}main>*{min-width:0}main>header:not(.top){padding-top:28px}
+header.top{border-bottom:6px solid var(--accent);padding:32px 0 22px;margin-bottom:28px;display:grid;gap:10px}
+.eyebrow{font:600 12px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font:700 clamp(28px,5vw,40px)/1.1 var(--mono);margin:0;letter-spacing:-.02em}
+h2{font:700 21px/1.25 var(--mono);margin:0 0 10px;letter-spacing:-.01em}h3{font:600 16px/1.3 var(--body);margin:0 0 6px}
+p,.lede,.intro,ul{max-width:76ch}p{margin:0 0 10px}.lede{font-size:17px;margin:0}.intro{color:var(--muted)}
+a{color:var(--accent)}code{font:12.5px var(--mono);background:var(--card);border:1px solid var(--line);border-radius:4px;padding:0 3px}
+nav.reports{display:flex;flex-wrap:wrap;gap:4px 14px;font:500 13px var(--body)}nav.reports a{color:var(--muted);text-decoration:none}
+nav.reports a[aria-current]{color:var(--fg);font-weight:600}
+nav.toc ol{columns:2;color:var(--muted);font-size:14px;margin:0 0 28px}nav.toc a{color:var(--accent);text-decoration:none}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:14px;margin:0 0 28px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px 16px;display:grid;gap:5px;align-content:start}
+.kpi .v{font:600 24px/1.1 var(--mono);font-variant-numeric:tabular-nums}.kpi .l{color:var(--muted);font-size:13.5px}
+.kpi .n{color:var(--muted);font-size:13px}
+.kpi.good{border-left:4px solid var(--good)}.kpi.warn{border-left:4px solid var(--warn)}.kpi.bad{border-left:4px solid var(--bad)}
+section{margin:0 0 36px}
+.tw{overflow-x:auto;margin:8px 0 14px;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:4px 10px}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+caption{text-align:left;font-weight:600;padding:8px 0 4px}
+th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:top}tbody tr:last-child td{border-bottom:0}
+thead th{font:600 11.5px/1.2 var(--body);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);border-bottom:2px solid var(--fg);white-space:nowrap}
+td.none{color:var(--muted);font-style:italic}td.num{text-align:right;font:13px var(--mono);white-space:nowrap}th.num{text-align:right}
+td.ok,td.good{background:var(--good-bg);color:var(--good)}td.warn{background:var(--warn-bg);color:var(--warn)}td.bad{background:var(--bad-bg);color:var(--bad)}
+td.info{background:var(--infobg);color:var(--info)}td.muted{color:var(--muted)}tr.hit{background:var(--hit)}
+.callout{border-left:4px solid var(--info);background:var(--infobg);padding:10px 14px;border-radius:4px;margin:8px 0;max-width:96ch}
+.callout.warn{border-color:var(--warn);background:var(--warn-bg)}
+.meter{position:relative;width:150px;height:18px;background:var(--bg);border:1px solid var(--line);border-radius:3px;overflow:hidden}
+.meter i{position:absolute;inset:0 auto 0 0;background:var(--accent)}
+.meter.good i{background:var(--good)}.meter.warn i{background:var(--warn)}.meter.bad i{background:var(--bad)}
+.meter span{position:absolute;top:0;font:600 11.5px/16px var(--mono);color:var(--fg)}
+.meter.good i+span,.meter.warn i+span,.meter.bad i+span{mix-blend-mode:normal}
+tr.group th{background:var(--bg);color:var(--fg);font-weight:600;text-align:left;padding-top:14px}
+.stacked{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px 14px;margin:8px 0 14px;display:grid;gap:7px}
+.stacked .cap{font-weight:600}.srow{display:grid;grid-template-columns:minmax(120px,220px) 1fr auto;gap:12px;align-items:center;font-size:13.5px}
+.srow .sl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.srow .sv{font:12.5px var(--mono);color:var(--muted);white-space:nowrap}
+@media (max-width:600px){.srow{grid-template-columns:1fr auto}.srow .stack{grid-column:1/-1;grid-row:2}.srow .sl{white-space:normal;overflow:visible}}
+.stack{display:flex;height:16px;border-radius:3px;overflow:hidden;gap:2px}.stack i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.finding{display:grid;grid-template-columns:72px 1fr;gap:16px;margin:0 0 20px}
+.tag{display:inline-block;font:700 12px/1 var(--mono);padding:8px 4px;border-radius:3px;text-align:center;height:fit-content;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tag.good{background:var(--good-bg);color:var(--good)}.tag.warn{background:var(--warn-bg);color:var(--warn)}
+.tag.bad{background:var(--bad-bg);color:var(--bad)}.tag.none{background:var(--none-bg);color:var(--muted)}
+.status{display:block;font:600 12px/1 var(--body);letter-spacing:.05em;text-transform:uppercase;margin-bottom:6px}
+.status.good{color:var(--good)}.status.warn{color:var(--warn)}.status.bad{color:var(--bad)}.status.none{color:var(--muted)}
+figure{margin:10px 0 16px;overflow-x:auto}figcaption{color:var(--muted);font-size:13px}.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin:8px 0 16px}.gallery figure{margin:0}.gallery img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:4px}.gallery figcaption{overflow-wrap:anywhere}.gallery-cap{color:var(--muted);font-size:13px;margin:12px 0 4px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:18px}
+.rcard{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px 18px;display:grid;gap:10px;align-content:start}
+.rcard h3{font:700 19px/1.2 var(--mono);margin:0}.rcard h3 a{color:var(--fg);text-decoration:none}.rcard p{margin:0;color:var(--muted)}
+.rcard.missing{border-style:dashed}.rcard .open{font-weight:600;font-size:14px}
+.minis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.mini{border:1px solid var(--line);border-radius:4px;padding:8px 10px;display:grid;gap:2px}
+.mini .v{font:600 17px/1.15 var(--mono);font-variant-numeric:tabular-nums}.mini .l{color:var(--muted);font-size:12.5px}
+.mini.good{border-left:3px solid var(--good)}.mini.warn{border-left:3px solid var(--warn)}.mini.bad{border-left:3px solid var(--bad)}
+footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:12px}
+svg text{fill:var(--fg);font:11px var(--mono)}svg .muted{fill:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+<header class="top"><nav class="reports"><a href="index.html">Overview</a><a href="readiness.html">Readiness</a><a href="quality.html" aria-current="page">Quality score</a><a href="architecture.html">Architecture</a><a href="security.html">Security</a><a href="configuration.html">Configuration</a><a href="dependencies.html">Dependencies</a><a href="tests.html">Tests</a><a href="release.html">Release</a><a href="ui.html">UI</a><a href="map.html">Software map</a></nav><span class="eyebrow">TodoApp · Quality score · 2026-12-08</span><h1>Quality score</h1><p class="lede">The project scores 100.0 out of 100 on the lint rules.</p></header>
+<section class="kpis"><div class="kpi good"><span class="v">100.0/100</span><span class="l">overall score</span><span class="n">a weighted mean of the categories; a plain mean would read 100.0</span></div><div class="kpi good"><span class="v">yes</span><span class="l">builds</span><span class="n">Mendix&#39;s own consistency check, not part of the score</span></div><div class="kpi good"><span class="v">0</span><span class="l">lint errors</span></div><div class="kpi"><span class="v">0 · 0</span><span class="l">warnings · info</span></div><div class="kpi"><span class="v">2</span><span class="l">accepted</span><span class="n">findings decisions in the project brain accept; not scored</span></div></section>
+<nav class="toc"><ol><li><a href="#builds">Does it build?</a></li><li><a href="#categories">Categories</a></li><li><a href="#rules">Rules</a></li></ol></nav>
+<section id="builds"><h2>Does it build?</h2>
+<div class="callout info">Mendix&#39;s consistency check (<code>mx check</code>) found no errors.</div>
+<div class="tw"><table><thead><tr><th>Severity</th><th>Code</th><th class="num">Count</th><th>Message</th><th>Where</th></tr></thead><tbody><tr><td class="warn">warning</td><td>CW0029</td><td class="num">11</td><td>Module role is not part of any user role.</td><td>NanoflowCommons: Security; Administration: Security; FeedbackModule: Security; DataWidgets: Security; Atlas_Web_Content: Security</td></tr><tr><td class="warn">warning</td><td>CW0055</td><td class="num">8</td><td>No &#39;On click&#39; action specified.</td><td>Atlas_Core: Menu &#39;Tablet_Menu&#39;; Atlas_Core: Menu &#39;Phone_Menu&#39;</td></tr><tr><td class="warn">warning</td><td>CE0635</td><td class="num">5</td><td>Widgets used in a building block should not contain references to other documents</td><td>FeedbackModule: Building block &#39;FeedbackWidget&#39;; Atlas_Web_Content: Page template &#39;Tablet_Login&#39;</td></tr><tr><td class="warn">warning</td><td>CW0263</td><td class="num">2</td><td>Empty template. [English, United States]</td><td>Atlas_Web_Content: Nanoflow &#39;ACT_Login&#39;</td></tr><tr><td class="warn">warning</td><td>CW0114</td><td class="num">1</td><td>Microflow &#39;Administration.ManageMyAccount&#39; is accessible through the server API because it specifies allowed roles. This is unnecessary because the microflow is not used from navigation, a page or a published service.</td><td>Administration: Microflow &#39;ManageMyAccount&#39;</td></tr><tr><td class="warn">warning</td><td>CW0094</td><td class="num">1</td><td>Variable &#39;Account&#39; is never used.</td><td>Atlas_Core: Microflow &#39;DS_Account_CurrentUser&#39;</td></tr><tr><td class="warn">warning</td><td>CE0582</td><td class="num">1</td><td>Widget static image is not supported in React client. Right-click this error to convert it to an alternative widget type.</td><td>Atlas_Web_Content: Page template &#39;Detail_Timeline&#39;</td></tr><tr><td>deprecation</td><td>CW0700</td><td class="num">1</td><td>The old string behavior is deprecated and will be removed in Mendix 12. Enable &#39;Use new string behavior&#39; in the runtime settings to use the recommended null handling.</td><td>-: Settings</td></tr></tbody></table></div>
+</section>
+<section id="categories"><h2>Categories</h2>
+<p class="intro">Each category starts at 100 and loses 10 points per error, 3 per warning and 1 per info, floored at 0. The overall score weighs the categories; &#34;overall lost&#34; is what each costs the headline. Penalty is the points its findings cost, and how many are left before the floor or how far past it they go: past the floor, fixes do not move the score until it comes back under 100.</p>
+<div class="tw"><table><thead><tr><th>Category</th><th>Score</th><th class="num">Weight</th><th class="num">Overall lost</th><th class="num">Errors</th><th class="num">Warnings</th><th class="num">Info</th><th>Penalty</th></tr></thead><tbody><tr><td>Security</td><td><div class="meter good"><i style="width:100.0%"></i><span style="left:6px">100</span></div></td><td class="num">26%</td><td class="num">0.0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td><div class="meter good"><i style="width:0.0%"></i><span style="left:calc(0% + 6px)">0</span></div></td></tr><tr><td>Quality</td><td><div class="meter good"><i style="width:100.0%"></i><span style="left:6px">100</span></div></td><td class="num">21%</td><td class="num">0.0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td><div class="meter good"><i style="width:0.0%"></i><span style="left:calc(0% + 6px)">0</span></div></td></tr><tr><td>Architecture</td><td><div class="meter good"><i style="width:100.0%"></i><span style="left:6px">100</span></div></td><td class="num">16%</td><td class="num">0.0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td><div class="meter good"><i style="width:0.0%"></i><span style="left:calc(0% + 6px)">0</span></div></td></tr><tr><td>Performance</td><td><div class="meter good"><i style="width:100.0%"></i><span style="left:6px">100</span></div></td><td class="num">16%</td><td class="num">0.0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td><div class="meter good"><i style="width:0.0%"></i><span style="left:calc(0% + 6px)">0</span></div></td></tr><tr><td>Naming</td><td><div class="meter good"><i style="width:100.0%"></i><span style="left:6px">100</span></div></td><td class="num">11%</td><td class="num">0.0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td><div class="meter good"><i style="width:0.0%"></i><span style="left:calc(0% + 6px)">0</span></div></td></tr><tr><td>Design</td><td><div class="meter good"><i style="width:100.0%"></i><span style="left:6px">100</span></div></td><td class="num">11%</td><td class="num">0.0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td><div class="meter good"><i style="width:0.0%"></i><span style="left:calc(0% + 6px)">0</span></div></td></tr></tbody></table></div>
+</section>
+<section id="rules"><h2>Rules</h2>
+<p class="intro">Every rule that found something, most findings first. A verdict comes from a brain decision that accepts the finding, or from <code>rule:&lt;ID&gt;</code> in the annotations (status and note).</p>
+<div class="tw"><table><thead><tr><th>Rule</th><th>Category</th><th>Severity</th><th class="num">Findings</th><th class="num">Accepted</th><th class="num">Gain if fixed</th><th>Verdict</th><th>Where</th></tr></thead><tbody><tr><td><code>CONV015</code></td><td>Quality</td><td></td><td class="num">0</td><td class="num">1</td><td class="num">0.0</td><td>accepted in the brain</td><td></td></tr><tr><td><code>SEC010</code></td><td>Security</td><td></td><td class="num">0</td><td class="num">1</td><td class="num">0.0</td><td>accepted in the brain</td><td></td></tr></tbody></table></div>
+</section>
+<footer>Generated 2026-12-08 09:36:49 by mxcli nightly-20261207-faa12782f</footer>
+</main>
+</body>
+</html>

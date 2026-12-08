@@ -1,0 +1,131 @@
+{
+  "kind": "readiness",
+  "schema": 1,
+  "project": "TodoApp",
+  "generated": "2026-12-08 09:36",
+  "mxcli": "nightly-20261207-faa12782f",
+  "method": [
+    "Rolled up from the other reports' JSON, as `mxcli report all` writes them (or run for this page): quality (with Mendix's consistency check), release, dependencies, configuration, security, tests, traceability, performance, UI and architecture. Each item names the report it came from; open that report for the evidence.",
+    "Blocking: consistency errors; a release change that destroys production data; a high or critical vulnerability; a location fixed to localhost, a private address or a test host, or a literal credential; an open high security finding; a failing microflow test or journey; a requirement of the milestone being released (`--milestone`) that is not built in full.",
+    "Risks: lint warnings and errors by category; release changes to verify; a monthly or unknown Mendix release line; Marketplace modules behind; Java libraries under a strong-copyleft licence (one each) or none recognised (together); medium security findings and flows without a verdict; callable microflows no test reaches; requirements not built or not proven; journey steps over the server-time budget (`--budget-ms`); per page, text below WCAG AA contrast in each mode measured, layout defects that hide or block content (cut off, painted over, overlapping controls, small targets, horizontal scroll), WCAG failures beyond contrast (no accessible name, no page language, a link told apart by colour only, focus not visible or covered) and a page that could not be measured; domain cycles. The UI report's palette, dark-mode colours, visual consistency score and its WCAG warnings (headings, a faint focus ring) never reach readiness.",
+    "Accepted: findings a project-brain decision accepts, verdicts recorded on the other reports (fixed, accepted, intended), and blocking items signed off on this page."
+  ],
+  "limits": [
+    "The verdict is only as complete as the reports it read: one not given is listed as not assessed, and a report that decides a blocking question keeps the verdict at \"not assessed in full\".",
+    "Everything under \"Not covered by the model\" has to be checked elsewhere, every time."
+  ],
+  "data": {
+    "verdict": "ready, with risks",
+    "rule": "Any open blocking item: not ready. Otherwise, when a report that decides a blocking question was not given or could not check: not assessed in full. Otherwise: ready, with risks when there are risks, else ready. A blocking item signed off (readiness:\u003ckey\u003e, status \"signed off\") counts as accepted.",
+    "blocking": [],
+    "risks": [
+      {
+        "key": "mendix-line",
+        "source": "dependencies",
+        "text": "Mendix 11.17.0's release line is not in mxcli's registry: check its support status"
+      },
+      {
+        "key": "flows",
+        "source": "security",
+        "text": "3 client-callable flow(s) at medium risk without a verdict"
+      },
+      {
+        "key": "gaps",
+        "source": "tests",
+        "text": "4 microflow(s) a user role may call are reached by no test or journey"
+      },
+      {
+        "key": "contrast:Todo.Task_Overview",
+        "source": "ui",
+        "text": "`Todo.Task_Overview`: 26 text runs below WCAG AA contrast"
+      },
+      {
+        "key": "contrast-dark:Todo.Task_Overview",
+        "source": "ui",
+        "text": "`Todo.Task_Overview`: 13 text runs below WCAG AA contrast in dark mode"
+      },
+      {
+        "key": "wcag:Todo.Task_Overview",
+        "source": "ui",
+        "text": "`Todo.Task_Overview`: 1 WCAG failure beyond contrast (focus not visible)"
+      }
+    ],
+    "accepted": [
+      {
+        "key": "rule:CONV015",
+        "source": "quality",
+        "text": "1 finding(s) of CONV015",
+        "note": "accepted by a decision in the project brain (mxcli lint --show-accepted)"
+      },
+      {
+        "key": "rule:SEC010",
+        "source": "quality",
+        "text": "1 finding(s) of SEC010",
+        "note": "accepted by a decision in the project brain (mxcli lint --show-accepted)"
+      }
+    ],
+    "admin": [],
+    "sources": [
+      {
+        "kind": "quality",
+        "assessed": true,
+        "decides": true
+      },
+      {
+        "kind": "release",
+        "assessed": true,
+        "decides": true
+      },
+      {
+        "kind": "dependencies",
+        "assessed": true,
+        "decides": true
+      },
+      {
+        "kind": "configuration",
+        "assessed": true,
+        "decides": true
+      },
+      {
+        "kind": "security",
+        "assessed": true,
+        "decides": true
+      },
+      {
+        "kind": "tests",
+        "assessed": true,
+        "decides": true
+      },
+      {
+        "kind": "traceability",
+        "assessed": false,
+        "note": "failed: no requirements: docs/brain/plan has no plan slices.",
+        "decides": false
+      },
+      {
+        "kind": "performance",
+        "assessed": false,
+        "note": "not given: no journeys were measured",
+        "decides": false
+      },
+      {
+        "kind": "ui",
+        "assessed": true,
+        "decides": false
+      },
+      {
+        "kind": "architecture",
+        "assessed": true,
+        "decides": false
+      }
+    ],
+    "notCovered": [
+      "Behaviour on the production infrastructure, and load beyond the measured journeys.",
+      "Hosting: TLS, HTTP security headers, network rules, the deployment's own constant values and scheduled-event switches.",
+      "Backups, and a restore that was actually tried.",
+      "Licences: the Mendix runtime licence, and the terms of widgets and Marketplace modules (Java library licences are in the dependencies report).",
+      "A penetration test, and a review of Java and JavaScript code the model does not show."
+    ],
+    "budgetMs": 1000
+  }
+}
