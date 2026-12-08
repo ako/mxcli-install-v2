@@ -103,7 +103,7 @@ Surprises met while building this app, and how each was verified.
   (`idx_todo$task_system$owner`), then sorts the user's rows in memory: 1 ms for 2,015 rows.
   Report: docs/reports/performance.html.
 - **`auto_explain` settings cannot be set before the module is loaded**: `ALTER SYSTEM SET
-  auto_explain.*` fails until `shared_preload_libraries` includes it and Postgres has restarted.
+  auto_explain.*` fails until `shared_preload_libraries` includes it and Postgres has restarted. ako/mxcli#2941.
 - **Give `--plans` only the measurement's log lines.** Otherwise the seed's own 6-second INSERT
-  is listed as the slowest plan. When no journey statement reaches the threshold, the page
-  says "no Postgres log given" although one was given.
+  is listed as the slowest plan (ako/mxcli#2939). When no journey statement reaches the threshold, the page
+  says "no Postgres log given" although one was given (ako/mxcli#2940).
