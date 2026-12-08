@@ -18,7 +18,7 @@ Surprises met while building this app, and how each was verified.
 - **`mxcli test --local` cannot compile its Java helper on Java 11**: the generated
   `RegisterTestEndpoint.java` uses static members in an anonymous class (Java 16+).
   `--legacy-runner` works, but stops the whole run at the first validation feedback
-  or expected error.
+  or expected error. ako/mxcli#2934.
 - **The unlicensed local runtime allows 6 sessions.** Browser scripts that don't sign
   out fail on the sixth run with a generic error; the runtime log says "Maximum number
   of sessions exceeded". `mxcli run clear-sessions` frees them; the e2e test signs out.

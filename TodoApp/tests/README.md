@@ -14,7 +14,7 @@ On Mendix 9.24 `--legacy-runner` is needed: the default runner's Java helper
 uses Java 16+ syntax and does not compile against the project's Java 11. Drop the
 flag once the project is on a Java version that compiles it. The legacy runner
 runs the suite at startup, where a validation message or an expected error stops
-the whole run, so the title check and the entity rule are covered by the browser
+the whole run (ako/mxcli#2934), so the title check and the entity rule are covered by the browser
 test instead.
 
 ## Browser test: `e2e/todo.e2e.js`
