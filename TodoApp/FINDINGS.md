@@ -121,7 +121,8 @@ was not changed.
 - **Its schema hash differs from Mendix's own tools'**: v2 writes
   `{SHA256}it82zwGFeH2mKcRIvREsMZdSl225aNbaUJK0O/oWbuY=` (a blank v2 project carries the same
   hash), while mxbuild 11.17.0 writes `{SHA256}nocVe9…`. mxcli's upgrade skill compares exactly
-  this hash, so it would read a v2-converted project as not converted.
+  this hash, so it would read a v2-converted project as not converted
+  ([ako/mxcli#2945](https://github.com/ako/mxcli/issues/2945)).
 - **Settings mxcli cannot write**: `(set-setting! 'enableNewStringBehavior #t)` and
   `'javaMajorVersion "25"` (Scheme). With the new string behaviour on, all 10 microflow tests
   and 11 browser checks still pass. v2 has no setting for the React client: its skill leaves
