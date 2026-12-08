@@ -18,3 +18,20 @@ $mxcli-theme-variant: auto;
 @import "mxcli-recipes";
 @import "mxcli-widgets";
 // mxcli:theme:end signal c2cc261b5978231c
+
+// Atlas 4 paints its success and danger buttons from its own shade scale
+// (--brand-success-600, --brand-danger-600), which the theme's Atlas map does not
+// set. White text on those shades fails WCAG AA (2.7:1 and 4.1:1), so the buttons
+// take the theme's status tokens instead, which pass in light and dark mode.
+// `:root.theme-dark` is listed so this also outranks Atlas's dark-mode block.
+:root,
+:root.theme-dark {
+  --btn-success-bg: var(--mxt-success);
+  --btn-success-border-color: var(--mxt-success);
+  --btn-success-bg-hover: var(--mxt-tone-ok);
+  --btn-success-bg-active: var(--mxt-tone-ok);
+  --btn-danger-bg: var(--mxt-danger);
+  --btn-danger-border-color: var(--mxt-danger);
+  --btn-danger-bg-hover: var(--mxt-tone-risk);
+  --btn-danger-bg-active: var(--mxt-tone-risk);
+}

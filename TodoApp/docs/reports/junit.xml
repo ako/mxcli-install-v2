@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <testsuites>
-  <testsuite name="tests" tests="10" failures="0" errors="0" skipped="0" time="0.230">
-    <testcase name="A new task is open, Medium priority and numbered" classname="tests.todo" file="tests/todo.test.mdl" time="0.034">
+  <testsuite name="tests" tests="10" failures="0" errors="0" skipped="0" time="0.206">
+    <testcase name="A new task is open, Medium priority and numbered" classname="tests.todo" file="tests/todo.test.mdl" time="0.028">
       <properties>
         <property name="assertions" value="1"></property>
       </properties>
     </testcase>
-    <testcase name="Two new tasks get different task numbers" classname="tests.todo" file="tests/todo.test.mdl" time="0.008">
+    <testcase name="Two new tasks get different task numbers" classname="tests.todo" file="tests/todo.test.mdl" time="0.007">
       <properties>
         <property name="assertions" value="1"></property>
       </properties>
     </testcase>
-    <testcase name="SUB_Task_ToggleDone marks an open task done and saves it" classname="tests.todo" file="tests/todo.test.mdl" time="0.033">
+    <testcase name="SUB_Task_ToggleDone marks an open task done and saves it" classname="tests.todo" file="tests/todo.test.mdl" time="0.037">
       <properties>
         <property name="assertions" value="1"></property>
       </properties>
@@ -21,22 +21,22 @@
         <property name="assertions" value="1"></property>
       </properties>
     </testcase>
-    <testcase name="SUB_Task_Save stores a valid task" classname="tests.todo" file="tests/todo.test.mdl" time="0.011">
+    <testcase name="SUB_Task_Save stores a valid task" classname="tests.todo" file="tests/todo.test.mdl" time="0.013">
       <properties>
         <property name="assertions" value="1"></property>
       </properties>
     </testcase>
-    <testcase name="SUB_Task_Delete removes the task from the database" classname="tests.todo" file="tests/todo.test.mdl" time="0.049">
+    <testcase name="SUB_Task_Delete removes the task from the database" classname="tests.todo" file="tests/todo.test.mdl" time="0.045">
       <properties>
         <property name="assertions" value="1"></property>
       </properties>
     </testcase>
-    <testcase name="VAL_Task refuses an empty title" classname="tests.todo" file="tests/todo.test.mdl" time="0.040">
+    <testcase name="VAL_Task refuses an empty title" classname="tests.todo" file="tests/todo.test.mdl" time="0.030">
       <properties>
         <property name="assertions" value="1"></property>
       </properties>
     </testcase>
-    <testcase name="VAL_Task refuses a title of only spaces" classname="tests.todo" file="tests/todo.test.mdl" time="0.008">
+    <testcase name="VAL_Task refuses a title of only spaces" classname="tests.todo" file="tests/todo.test.mdl" time="0.004">
       <properties>
         <property name="assertions" value="1"></property>
       </properties>

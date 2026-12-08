@@ -73,3 +73,24 @@ Surprises met while building this app, and how each was verified.
   an Atlas_Web_Content page template, which is never rendered.
 - Gates: mx check 0 errors (the remaining warnings come from Marketplace modules, plus
   CW0700), lint clean, report 100/100, microflow tests 10/10, browser test 11/11.
+
+## UI report fixes (contrast, spacing, headings, URLs)
+
+- **Atlas 4 buttons ignore the theme's status colours**: `--btn-success-bg` and
+  `--btn-danger-bg` come from Atlas's own `--brand-*-600` scale, which the mxcli theme's
+  Atlas map does not set. White on those shades measured 2.72:1 and 4.13:1. `theme/web/main.scss`
+  now points the buttons at `--mxt-success` and `--mxt-danger`. Verified in the browser:
+  rgb(31,122,77) and rgb(180,35,24), and the UI report finds no contrast issue on the
+  Todo page in either mode.
+- **The touching buttons were a phone-width problem**: at 390 px the 4/12 column wraps the
+  buttons onto stacked lines. Both row columns are now full width on phones, and the
+  buttons carry `spacing-outer-right`.
+- **Headings**: the page title is h1 and each task title h2 (before: h2, then h4).
+- **URLs for the Administration pages** (`/p/accounts`, `/p/admin/sessions`,
+  `/p/admin/runtime-instances`, `/p/admin/scheduled-events`), in
+  `mdlsource/marketplace-overrides.mdl`. Re-apply that script after updating Administration.
+  The UI report now measures 5 pages instead of 1. The FeedbackModule pages are popups, and
+  the remaining pages need an object, so those cannot have URLs.
+- **Measuring more pages raised the readiness risk count (3 → 18)**: nearly all of the new
+  findings are in the Administration module's own pages (Data Grid filters, contrast,
+  reflow). The one left on the Todo page is focus visibility on the navbar's language selector.

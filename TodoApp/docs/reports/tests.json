@@ -2,7 +2,7 @@
   "kind": "tests",
   "schema": 1,
   "project": "TodoApp",
-  "generated": "2026-12-08 09:36",
+  "generated": "2026-12-08 09:46",
   "mxcli": "nightly-20261207-faa12782f",
   "method": [
     "Microflow test results and per-test assertion counts come from `mxcli test --junit` (the `assertions` property), run by this command with `--run` or read from `--junit`.",
@@ -45,7 +45,7 @@
         "file": "tests/todo.test.mdl",
         "status": "passed",
         "assertions": 1,
-        "seconds": 0.034,
+        "seconds": 0.028,
         "calls": [
           "Todo.SUB_Task_Create"
         ],
@@ -58,7 +58,7 @@
         "file": "tests/todo.test.mdl",
         "status": "passed",
         "assertions": 1,
-        "seconds": 0.008,
+        "seconds": 0.007,
         "calls": [
           "Todo.SUB_Task_Create"
         ],
@@ -71,7 +71,7 @@
         "file": "tests/todo.test.mdl",
         "status": "passed",
         "assertions": 1,
-        "seconds": 0.033,
+        "seconds": 0.037,
         "calls": [
           "Todo.SUB_Task_ToggleDone"
         ],
@@ -97,7 +97,7 @@
         "file": "tests/todo.test.mdl",
         "status": "passed",
         "assertions": 1,
-        "seconds": 0.011,
+        "seconds": 0.013,
         "calls": [
           "Todo.SUB_Task_Save"
         ],
@@ -110,7 +110,7 @@
         "file": "tests/todo.test.mdl",
         "status": "passed",
         "assertions": 1,
-        "seconds": 0.049,
+        "seconds": 0.045,
         "calls": [
           "Todo.SUB_Task_Delete"
         ],
@@ -123,7 +123,7 @@
         "file": "tests/todo.test.mdl",
         "status": "passed",
         "assertions": 1,
-        "seconds": 0.04,
+        "seconds": 0.03,
         "calls": [
           "Todo.VAL_Task"
         ],
@@ -136,7 +136,7 @@
         "file": "tests/todo.test.mdl",
         "status": "passed",
         "assertions": 1,
-        "seconds": 0.008,
+        "seconds": 0.004,
         "calls": [
           "Todo.VAL_Task"
         ],

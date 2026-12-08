@@ -2,7 +2,7 @@
   "kind": "security",
   "schema": 1,
   "project": "TodoApp",
-  "generated": "2026-12-08 09:36",
+  "generated": "2026-12-08 09:46",
   "mxcli": "nightly-20261207-faa12782f",
   "method": [
     "A review of the model, read from the mxcli catalog (`refresh catalog full` and `source`) and the project security settings. Nothing ran against the app.",

@@ -125,7 +125,7 @@ svg text{fill:var(--fg);font:11px var(--mono)}svg .muted{fill:var(--muted)}
 <section id="limits"><h2>What this does not cover</h2>
 <ul><li>References made from Java actions are not in the graph (ako/mxcli#1819): a microflow called only from Java reads as unused, and a dependency through Java is invisible.</li><li>A name in a string — a constant&#39;s value, a <code>call microflow</code> by name, a URL — is not a reference. Such documents are marked &#34;verify&#34;, never &#34;used&#34;.</li><li>Some references have no row in the graph (a menu document&#39;s items, a template grid&#39;s content, a mapping&#39;s microflow, a disallow-concurrency error microflow — ako/mxcli#2799). Before a document is listed as unused, every other unit is searched for its qualified name; one that occurs is marked &#34;verify&#34; and names the document it occurs in.</li><li>Layers and cycles are about module dependencies, not runtime behaviour: a cycle closed by one reference is as much a cycle as one closed by a hundred.</li><li>Cluster labels are derived (dominant module, then most central member); they are not names. Name them with <code>--annotations</code>.</li></ul>
 </section>
-<footer>Generated 2026-12-08 09:36 by mxcli nightly-20261207-faa12782f</footer>
+<footer>Generated 2026-12-08 09:46 by mxcli nightly-20261207-faa12782f</footer>
 </main>
 </body>
 </html>

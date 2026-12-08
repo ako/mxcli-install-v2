@@ -2,7 +2,7 @@
   "kind": "map",
   "schema": 1,
   "project": "TodoApp",
-  "generated": "2026-12-08 09:36",
+  "generated": "2026-12-08 09:46",
   "mxcli": "nightly-20261207-faa12782f",
   "method": [
     "Everything is read from the mxcli catalog (`refresh catalog full`): modules, documents, the reference graph (`CATALOG.REFS`), access rules, navigation and task queues. Nothing ran against the app.",
@@ -301,13 +301,13 @@
         "kind": "flow opens"
       },
       {
-        "from": "Todo.Task_Overview",
-        "to": "Todo.Task_NewEdit",
+        "from": "Administration.Account_Overview",
+        "to": "Administration.Account_Edit",
         "kind": "show page"
       },
       {
-        "from": "Administration.Account_Overview",
-        "to": "Administration.Account_Edit",
+        "from": "Todo.Task_Overview",
+        "to": "Todo.Task_NewEdit",
         "kind": "show page"
       }
     ],

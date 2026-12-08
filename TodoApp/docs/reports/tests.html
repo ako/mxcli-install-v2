@@ -106,7 +106,7 @@ svg text{fill:var(--fg);font:11px var(--mono)}svg .muted{fill:var(--muted)}
 <section id="limits"><h2>What this does not cover</h2>
 <ul><li>Static reach overstates: a microflow that a test enters may have branches no test takes. &#34;Reached&#34; means entered, not exercised.</li><li>Nanoflows and page logic are not counted. A page whose data source is a database query runs no microflow, so journeys cannot be seen to reach it through spans.</li><li>Microflows called from Java actions are invisible to the call graph (ako/mxcli#1819), so static reach misses them; runtime reach does not.</li><li>Entity event handlers a test triggers by committing are not followed statically.</li><li>Journeys consume seed data. A run on a database earlier runs used can stop on its own precondition; the database state is stated above when the journey log records it.</li></ul>
 </section>
-<footer>Generated 2026-12-08 09:36 by mxcli nightly-20261207-faa12782f</footer>
+<footer>Generated 2026-12-08 09:46 by mxcli nightly-20261207-faa12782f</footer>
 </main>
 </body>
 </html>

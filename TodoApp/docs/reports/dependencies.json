@@ -2,7 +2,7 @@
   "kind": "dependencies",
   "schema": 1,
   "project": "TodoApp",
-  "generated": "2026-12-08 09:36",
+  "generated": "2026-12-08 09:46",
   "mxcli": "nightly-20261207-faa12782f",
   "method": [
     "The Mendix version is the project's; its release line (LTS, MTS or a monthly release) comes from mxcli's version registry, which records the lines but no support dates.",

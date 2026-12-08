@@ -113,7 +113,7 @@ svg text{fill:var(--fg);font:11px var(--mono)}svg .muted{fill:var(--muted)}
 <section id="limits"><h2>What this does not cover</h2>
 <ul><li>This is a model review, not a penetration test. Hosting (HTTPS, headers, TLS), Marketplace module vulnerabilities (<code>mxcli report dependencies</code> checks those), rate limiting and the deployment&#39;s own constant values are not covered.</li><li>Object parameters versus association values: an object parameter is a plain id, so a caller can substitute any object it may read; a forged association value is rejected by the runtime (&#34;Hash is invalid&#34;), and with strict mode <code>mx.data.get</code> is refused. Only the first is flagged here — confirm a flagged flow before fixing it.</li><li>A caller check is detected by name (<code>$currentUser</code>), in the flow or a sub-microflow it calls; whether that check constrains the object the page passed in is not proven, so a flow checked through a sub names it. A check in a Java action is not seen, and such a flow is shown as trusting its caller.</li><li>Access through Java actions, OQL datasets, published services&#39; own authentication and nanoflows is not analysed.</li><li>Demo accounts: dropping a demo user from the model does not delete its account from an existing database, and the runtime does not reactivate a deactivated demo account. Check each environment&#39;s database.</li></ul>
 </section>
-<footer>Generated 2026-12-08 09:36 by mxcli nightly-20261207-faa12782f</footer>
+<footer>Generated 2026-12-08 09:46 by mxcli nightly-20261207-faa12782f</footer>
 </main>
 </body>
 </html>

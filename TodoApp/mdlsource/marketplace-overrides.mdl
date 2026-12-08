@@ -1,0 +1,11 @@
+mdl 1;
+
+-- Local changes to Marketplace modules. `marketplace update` replaces a module
+-- wholesale, so re-apply this script after updating Administration.
+--
+-- URLs for the administration pages, so they can be bookmarked and opened
+-- directly (and measured by `mxcli report ui`).
+alter page Administration.Account_Overview { set (Url: 'accounts'); };
+alter page Administration.ActiveSessions { set (Url: 'admin/sessions'); };
+alter page Administration.RuntimeInstances { set (Url: 'admin/runtime-instances'); };
+alter page Administration.ScheduledEvents { set (Url: 'admin/scheduled-events'); };
