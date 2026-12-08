@@ -53,3 +53,39 @@ retrieve $Before from Todo.Task where Title = 'mxtest delete';
 call microflow Todo.SUB_Task_Delete(Task = $Task);
 retrieve $After from Todo.Task where Title = 'mxtest delete';
 /
+
+/**
+ * @test VAL_Task refuses an empty title
+ * Outside a page the runtime raises pending validation feedback as an error, so the
+ * message is what is asserted.
+ * @throws 'Please enter a title.'
+ */
+$Task = create Todo.Task (Title = '');
+$IsValid = call microflow Todo.VAL_Task(Task = $Task);
+/
+
+/**
+ * @test VAL_Task refuses a title of only spaces
+ * Outside a page the runtime raises pending validation feedback as an error, so the
+ * message is what is asserted.
+ * @throws 'Please enter a title.'
+ */
+$Task = create Todo.Task (Title = '   ');
+$IsValid = call microflow Todo.VAL_Task(Task = $Task);
+/
+
+/**
+ * @test VAL_Task accepts a title
+ * @expect $IsValid = true
+ */
+$Task = create Todo.Task (Title = 'mxtest valid');
+$IsValid = call microflow Todo.VAL_Task(Task = $Task);
+/
+
+/**
+ * @test The entity rule refuses to commit a task without a title
+ * @throws 'Please enter a title.'
+ */
+$Task = create Todo.Task;
+commit $Task;
+/

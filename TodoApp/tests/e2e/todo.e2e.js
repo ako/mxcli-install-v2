@@ -32,7 +32,7 @@ const pages = [];
 let passed = 0;
 async function step(name, fn) {
   try { await fn(); passed++; console.log(`  PASS  ${name}`); }
-  catch (e) { console.log(`  FAIL  ${name}\n        ${e.message.split('\n')[0]}`); throw e; }
+  catch (e) { console.log(`  FAIL  ${name}\n        ${e.message.split('\n').slice(0, process.env.E2E_VERBOSE ? 12 : 1).join('\n        ')}`); throw e; }
 }
 
 async function signIn(browser, user, password) {
@@ -88,17 +88,15 @@ async function newTask(page, title) {
       await admin.click('.mx-navbar-item:has-text("Accounts"), a:has-text("Accounts")');
       await admin.click('button:has-text("New local user")');
       const dlg = admin.locator('.modal-dialog', { has: admin.locator('.mx-name-textBox9') });
-      await dlg.locator('.mx-name-referenceSetSelector2 button').click();
-      const pick = admin.locator('.modal-dialog', { has: admin.locator('.mx-name-selectButton1') });
-      // Select the row, give the grid a moment to register the selection, then press Select.
-      await pick.locator('.mx-name-grid1 td.mx-name-column1[title="User"]').click();
-      await pick.locator('.mx-name-grid1 tr.selected').waitFor();
-      await admin.waitForTimeout(500);
-      await pick.locator('.mx-name-selectButton1').click();
-      await pick.waitFor({ state: 'detached' });
-      const roleInput = dlg.locator('.mx-name-referenceSetSelector2 input');
-      for (let i = 0; i < 20 && (await roleInput.inputValue()) !== 'User'; i++) await admin.waitForTimeout(250);
-      assert.strictEqual(await roleInput.inputValue(), 'User', 'the User role was not selected');
+      await dlg.waitFor();
+      // Administration 4.x picks roles with a multi-select Combo box.
+      const roles = dlg.locator('.mx-name-comboBox1');
+      await roles.locator('input').click();
+      const option = roles.locator('.widget-combobox-item').filter({ hasText: /^User$/ });
+      await option.click();
+      await roles.locator('.widget-combobox-item[aria-selected="true"]').filter({ hasText: /^User$/ }).waitFor({ timeout: 5000 });
+      await roles.locator('label.control-label').click(); // closes the menu; Escape would close the popup
+      assert.strictEqual((await roles.locator('.widget-combobox-placeholder-text').innerText()).trim(), 'User', 'the User role was not selected');
       await dlg.locator('.mx-name-textBox6 input').fill(`E2E ${S}`);
       await dlg.locator('.mx-name-textBox9 input').fill(USER);
       await dlg.locator('.mx-name-textBox5 input').fill(USER_PASSWORD);

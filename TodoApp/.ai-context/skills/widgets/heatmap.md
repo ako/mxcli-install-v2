@@ -2,12 +2,15 @@
 
 - **Widget ID:** `com.mendix.widget.web.heatmap.HeatMap`
 - **Type:** PLUGGABLEWIDGET
-- **Version:** 4.0.3
+- **Version:** 6.2.0
 
 ## MDL Example
 
 ```sql
 PLUGGABLEWIDGET 'com.mendix.widget.web.heatmap.HeatMap' widget1 {
+  playground slot1 {
+    -- widgets for `playground`
+  }
   scalecolor item1   -- one entry of `scaleColors`
 }
 ```
@@ -25,7 +28,8 @@ PLUGGABLEWIDGET 'com.mendix.widget.web.heatmap.HeatMap' widget1 {
 | `verticalSortAttribute` | attribute |  |  |  | General::Axis | Attribute to use for sorting the data. Sorting can only be used when data source is ‘Database’. For data source ‘Microflow’, the sorting should be done within the microflow. |
 | `verticalSortOrder` | enumeration | Yes | asc | `asc` \| `desc` | General::Axis | Y Axis Sort Order |
 | `enableAdvancedOptions` | boolean | Yes | false |  | General::General | Enable Advanced Options |
-| `enableDeveloperMode` | boolean | Yes | false |  | General::General | Enable Developer Mode |
+| `showPlaygroundSlot` | boolean | Yes | false |  | General::General | Show playground slot |
+| `playground` | widgets |  |  |  | General::General | Playground slot |
 | `xAxisLabel` | textTemplate |  |  |  | General::General | X axis label |
 | `yAxisLabel` | textTemplate |  |  |  | General::General | Y axis label |
 | `showScale` | boolean | Yes | false |  | General::General | Show Scale |
@@ -46,6 +50,12 @@ PLUGGABLEWIDGET 'com.mendix.widget.web.heatmap.HeatMap' widget1 {
 | `customLayout` | string |  |  |  | Advanced::Advanced | Custom layout |
 | `customConfigurations` | string |  |  |  | Advanced::Advanced | Custom configurations |
 | `customSeriesOptions` | string |  |  |  | Advanced::Advanced | Custom series options |
+
+## Child Slots (curly-brace blocks)
+
+| MDL keyword | Widget property |
+|-------------|----------------|
+| `playground` | `playground` |
 
 ## Object Lists (repeating child entries)
 

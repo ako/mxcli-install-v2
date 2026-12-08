@@ -2,13 +2,32 @@
 
 - **Widget ID:** `com.mendix.widget.native.feedback.Feedback`
 - **Type:** PLUGGABLEWIDGET
-- **Version:** 3.2.2
+- **Version:** 3.6.2
 
 ## MDL Example
 
 ```sql
 PLUGGABLEWIDGET 'com.mendix.widget.native.feedback.Feedback' widget1
 ```
+
+## Properties
+
+| Property | Type | Required | Default | Values / notes | Group | Description |
+|----------|------|----------|---------|----------------|-------|-------------|
+| `sprintrapp` | string | Yes |  |  | General | The App ID is a hash that uniquely identifies your app project. You can find this ID in Settings > General in the Developer Portal. |
+| `allowScreenshot` | boolean | Yes | true |  | General | If you are not allowed to send screenshots when submitting feedback for legal reasons, set this to ‘No’. |
+| `logo` | image |  |  |  | General | For customized branding, add a logo to the widget. The recommended size of the image is 90 by 90 pixels. |
+| `titleSendFeedback` | textTemplate |  |  |  | Localization::Dialog Titles | Title shown when composing feedback |
+| `titleSending` | textTemplate |  |  |  | Localization::Dialog Titles | Title shown while sending feedback |
+| `titleResult` | textTemplate |  |  |  | Localization::Dialog Titles | Title shown in result dialogs (success/error) |
+| `labelFeedbackInput` | textTemplate |  |  |  | Localization::Input Labels | Visible label shown above the feedback text field |
+| `labelIncludeScreenshot` | textTemplate |  |  |  | Localization::Input Labels | Label for screenshot toggle switch |
+| `buttonCancel` | textTemplate |  |  |  | Localization::Buttons | Label for cancel button |
+| `buttonSend` | textTemplate |  |  |  | Localization::Buttons | Label for send button |
+| `buttonOk` | textTemplate |  |  |  | Localization::Buttons | Label for OK button in result dialogs |
+| `accessibilityLabelFeedbackButton` | textTemplate |  |  |  | Localization::Buttons | Label announced by screen readers for the feedback button (not visible on screen) |
+| `messageSuccess` | textTemplate |  |  |  | Localization::Messages | Message shown when feedback is sent successfully |
+| `messageError` | textTemplate |  |  |  | Localization::Messages | Message shown when feedback fails to send |
 
 ---
 

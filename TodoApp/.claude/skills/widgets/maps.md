@@ -2,7 +2,7 @@
 
 - **Widget ID:** `com.mendix.widget.custom.Maps.Maps`
 - **Type:** PLUGGABLEWIDGET
-- **Version:** 3.1.3
+- **Version:** 4.0.0
 
 ## MDL Example
 
@@ -56,7 +56,7 @@ PLUGGABLEWIDGET 'com.mendix.widget.custom.Maps.Maps' widget1 {
 | `height` | integer | Yes | 75 |  | Dimensions::Dimensions | Height |
 | `zoom` | enumeration | Yes | automatic | `automatic` \| `world` \| `continent` \| `city` \| `street` \| `buildings` | Dimensions::Dimensions | Zoom level |
 | `mapProvider` | enumeration | Yes | googleMaps | `googleMaps` \| `openStreet` \| `mapBox` \| `hereMaps` | Advanced::General | Map provider |
-| `mapStyles` | string |  |  |  | Advanced::General | JSON array with Google Maps styles. |
+| `googleMapId` | string | Yes |  |  | Advanced::General | Used to render and style the Google map. This MapId key from Google can be found in https://developers.google.com/maps/documentation/get-map-id |
 
 ## Object Lists (repeating child entries)
 

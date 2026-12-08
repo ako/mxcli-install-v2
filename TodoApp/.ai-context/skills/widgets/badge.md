@@ -2,7 +2,7 @@
 
 - **Widget ID:** `com.mendix.widget.custom.badge.Badge`
 - **Type:** PLUGGABLEWIDGET
-- **Version:** 3.1.0
+- **Version:** 3.2.2
 
 ## MDL Example
 
@@ -16,7 +16,7 @@ PLUGGABLEWIDGET 'com.mendix.widget.custom.badge.Badge' widget1
 |----------|------|----------|---------|----------------|-------|-------------|
 | `type` | enumeration | Yes | badge | `badge` \| `label` | General::General | Render it as either a badge or a color label |
 | `value` | textTemplate |  |  |  | General::General | Value |
-| `onClick` | action | Yes |  |  | General::Events | On click |
+| `onClick` | action |  |  |  | General::Events | On click |
 
 ---
 

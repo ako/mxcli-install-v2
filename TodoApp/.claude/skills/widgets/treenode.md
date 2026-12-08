@@ -2,7 +2,7 @@
 
 - **Widget ID:** `com.mendix.widget.web.treenode.TreeNode`
 - **Type:** PLUGGABLEWIDGET
-- **Version:** 1.1.0
+- **Version:** 3.11.10
 
 ## MDL Example
 
@@ -23,10 +23,12 @@ PLUGGABLEWIDGET 'com.mendix.widget.web.treenode.TreeNode' widget1 {
 |----------|------|----------|---------|----------------|-------|-------------|
 | `advancedMode` | boolean | Yes | false |  | General::General | Enable advanced options |
 | `datasource` | datasource | Yes |  | list | General::General | Data source |
+| `parentAssociation` | association |  |  |  | General::General | Select the self-referencing association that connects each item to its parent, enabling infinite depth hierarchies. |
 | `headerType` | enumeration | Yes | text | `text` \| `custom` | General::General | Header type |
+| `openNodeOn` | enumeration | Yes | headerClick | `headerClick` \| `iconClick` | General::General | Define which part of the node, when clicked, should open or close this node. "Header is clicked" means the whole header is clickable, while "Icon is clicked" means only the icon is used to switch node state. |
 | `headerContent` | widgets |  |  |  | General::General | Header |
 | `headerCaption` | textTemplate |  |  |  | General::General | Header caption |
-| `hasChildren` | boolean | Yes | true |  | General::General | Indicate whether the node has children or is an end node. When set to yes, a composable region becomes available to define the child nodes. |
+| `hasChildren` | expression | Yes |  |  | General::General | Indicate whether the node has children or is an end node. When set to yes, a composable region becomes available to define the child nodes. |
 | `startExpanded` | boolean | Yes | false |  | General::General | Start expanded |
 | `children` | widgets |  |  |  | General::General | Place other Tree nodes here |
 | `animate` | boolean | Yes | true |  | General::General | Animate |
@@ -34,6 +36,7 @@ PLUGGABLEWIDGET 'com.mendix.widget.web.treenode.TreeNode' widget1 {
 | `expandedIcon` | icon |  |  |  | Visualization::Icon | Expanded icon |
 | `collapsedIcon` | icon |  |  |  | Visualization::Icon | Collapsed icon |
 | `animateIcon` | boolean | Yes | true |  | Visualization::Icon | Animate the icon when the group is collapsing or expanding. |
+| `noDataMessage` | textTemplate |  |  |  | Visualization::Texts | Message to show when there are no items to display. |
 
 ## Child Slots (curly-brace blocks)
 

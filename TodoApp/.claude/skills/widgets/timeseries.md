@@ -2,12 +2,15 @@
 
 - **Widget ID:** `com.mendix.widget.web.timeseries.TimeSeries`
 - **Type:** PLUGGABLEWIDGET
-- **Version:** 4.0.3
+- **Version:** 6.2.0
 
 ## MDL Example
 
 ```sql
 PLUGGABLEWIDGET 'com.mendix.widget.web.timeseries.TimeSeries' widget1 {
+  playground slot1 {
+    -- widgets for `playground`
+  }
   line item1   -- one entry of `lines`
 }
 ```
@@ -16,7 +19,7 @@ PLUGGABLEWIDGET 'com.mendix.widget.web.timeseries.TimeSeries' widget1 {
 
 | Property | Type | Required | Default | Values / notes | Group | Description |
 |----------|------|----------|---------|----------------|-------|-------------|
-| `lines` | object | Yes |  | list; 21 sub-properties below | General::Data source | Add one or more series. The order of series influences how lines overlay one another: the first line (from the top) is drawn lowest and other lines are drawn on top of it. |
+| `lines` | object | Yes |  | list; 22 sub-properties below | General::Data source | Add one or more series. The order of series influences how lines overlay one another: the first line (from the top) is drawn lowest and other lines are drawn on top of it. |
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ `dataSet` | enumeration | Yes | static | `static` \| `dynamic` |  | Data set |
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ `staticDataSource` | datasource |  |  | list |  | Data points for a single line. |
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ `dynamicDataSource` | datasource |  |  | list |  | Data points for all lines which will be divided into single lines based on the Group by attribute value. |
@@ -36,10 +39,12 @@ PLUGGABLEWIDGET 'com.mendix.widget.web.timeseries.TimeSeries' widget1 {
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ `markerColor` | textTemplate |  |  |  |  | Marker color |
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ `enableFillArea` | boolean | Yes | true |  |  | Fill area between data point and x-axis |
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ `fillColor` | textTemplate |  |  |  |  | By default, the border color with transparency is used |
-| &nbsp;&nbsp;&nbsp;&nbsp;↳ `onClickAction` | action |  |  |  |  | On click action |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ `staticOnClickAction` | action |  |  |  |  | On click action |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ `dynamicOnClickAction` | action |  |  |  |  | On click action |
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ `customSeriesOptions` | string |  |  |  |  | Custom series options |
 | `enableAdvancedOptions` | boolean | Yes | false |  | General::General | Enable advanced options |
-| `enableDeveloperMode` | boolean | Yes | false |  | General::General | Enable developer mode |
+| `showPlaygroundSlot` | boolean | Yes | false |  | General::General | Show playground slot |
+| `playground` | widgets |  |  |  | General::General | Playground slot |
 | `xAxisLabel` | textTemplate |  |  |  | General::General | X axis label |
 | `yAxisLabel` | textTemplate |  |  |  | General::General | Y axis label |
 | `showLegend` | boolean | Yes | true |  | General::General | Show legend |
@@ -53,6 +58,12 @@ PLUGGABLEWIDGET 'com.mendix.widget.web.timeseries.TimeSeries' widget1 {
 | `customLayout` | string |  |  |  | Advanced::Advanced | Custom layout |
 | `customConfigurations` | string |  |  |  | Advanced::Advanced | Custom configurations |
 | `yAxisRangeMode` | enumeration | Yes | tozero | `normal` \| `tozero` \| `nonnegative` | Advanced::Advanced | Controls the y-axis range. "From zero" starts the y-axis from zero. "Auto" sets the range based on the plotted values. "Non-negative" only shows a range of positive values. If the series "Fill area" property is set to "yes", the range mode is set to "From zero" by default. |
+
+## Child Slots (curly-brace blocks)
+
+| MDL keyword | Widget property |
+|-------------|----------------|
+| `playground` | `playground` |
 
 ## Object Lists (repeating child entries)
 
@@ -81,7 +92,8 @@ Item properties:
 | `markerColor` | texttemplate |
 | `enableFillArea` | primitive |
 | `fillColor` | texttemplate |
-| `onClickAction` | action |
+| `staticOnClickAction` | action |
+| `dynamicOnClickAction` | action |
 | `customSeriesOptions` | primitive |
 
 ---

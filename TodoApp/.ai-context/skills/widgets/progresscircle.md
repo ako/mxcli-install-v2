@@ -2,7 +2,7 @@
 
 - **Widget ID:** `com.mendix.widget.custom.progresscircle.ProgressCircle`
 - **Type:** PLUGGABLEWIDGET
-- **Version:** 3.1.0
+- **Version:** 3.3.2
 
 ## MDL Example
 
@@ -28,7 +28,7 @@ PLUGGABLEWIDGET 'com.mendix.widget.custom.progresscircle.ProgressCircle' widget1
 | `staticMaxValue` | integer | Yes | 100 |  | General::General | Maximum value |
 | `dynamicMaxValue` | attribute |  |  |  | General::General | Maximum value |
 | `expressionMaxValue` | expression |  |  |  | General::General | Maximum value |
-| `onClick` | action | Yes |  |  | General::Events | On click |
+| `onClick` | action |  |  |  | General::Events | On click |
 | `showLabel` | boolean | Yes | false |  | Progress Label::Progress Label | Show label |
 | `labelType` | enumeration | Yes | text | `text` \| `percentage` \| `custom` | Progress Label::Progress Label | Label type |
 | `labelText` | textTemplate |  |  |  | Progress Label::Progress Label | Label text |

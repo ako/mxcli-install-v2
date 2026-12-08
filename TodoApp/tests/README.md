@@ -7,15 +7,15 @@ Run both before and after any change that could break behaviour, such as a Mendi
 Logic of the Todo module, in a fresh test database. Each test is rolled back.
 
 ```bash
-./mxcli test tests/ -p TodoApp.mpr --local --legacy-runner
+./mxcli test tests/ -p TodoApp.mpr --local
 ```
 
-On Mendix 9.24 `--legacy-runner` is needed: the default runner's Java helper
-uses Java 16+ syntax and does not compile against the project's Java 11. Drop the
-flag once the project is on a Java version that compiles it. The legacy runner
-runs the suite at startup, where a validation message or an expected error stops
-the whole run (ako/mxcli#2934), so the title check and the entity rule are covered by the browser
-test instead.
+Covers the SUB_ microflows, VAL_Task, and the entity rule on Title. Outside a page
+the runtime raises validation feedback as an error, so the VAL_Task tests for a
+missing title assert the message with `@throws`.
+
+On Mendix 9.24 the default runner did not compile against Java 11 and needed
+`--legacy-runner` (ako/mxcli#2934). Since the 10.24 upgrade (Java 21) it is not needed.
 
 ## Browser test: `e2e/todo.e2e.js`
 

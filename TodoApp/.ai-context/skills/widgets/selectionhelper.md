@@ -2,7 +2,7 @@
 
 - **Widget ID:** `com.mendix.widget.web.selectionhelper.SelectionHelper`
 - **Type:** PLUGGABLEWIDGET
-- **Version:** 1.0.0
+- **Version:** 3.11.10
 
 ## MDL Example
 

@@ -2,7 +2,7 @@
 
 - **Widget ID:** `SprintrFeedbackWidget.SprintrFeedback`
 - **Type:** PLUGGABLEWIDGET
-- **Version:** 10.1.0
+- **Version:** 12.0.4
 
 ## MDL Example
 
@@ -14,44 +14,21 @@ PLUGGABLEWIDGET 'SprintrFeedbackWidget.SprintrFeedback' widget1
 
 | Property | Type | Required | Default | Values / notes | Group | Description |
 |----------|------|----------|---------|----------------|-------|-------------|
-| `allowScreenshot` | boolean | Yes | true |  | Project | If you don't want users to send screenshots (for legal reasons, etc.), set this to ‘No’. |
-| `submitSuccessImgUrl` | string |  |  |  | Project | You can change the url to customize the image for informing users the feedback has been submitted successfully. |
-| `submitFailedImgUrl` | string |  |  |  | Project | You can change the url to customize the image for informing users the feedback has not been submitted successfully. |
-| `authenticationMethod` | enumeration | Yes | mendixSSO | `mendixSSO` \| `customAuthentication` | Authentication::Authentication method | Authenticate using |
-| `idTokenProviderMf` | string |  |  |  | Authentication::MendixSSO | Microflow that will return the MendixSSO ID token. Skip Custom Authentication if MendixSSO is used in your app. For example, ModuleName.MicroflowName |
-| `decryptedTokenValue` | string |  | Value |  | Authentication::MendixSSO | The Value attribute of Decrypted Token of MendixSSO. The default value is "Value". |
-| `userProviderMf` | string |  |  |  | Authentication::Custom Authentication | Microflow that will return the User object for authentication. Skip MendixSSO Authentication if custom authentication is used in your app. For example, ModuleName.MicroflowName |
-| `userEntity` | string |  | System.User |  | Authentication::Custom Authentication | Entity that contains user name and email address attributes. For example, ModuleName.EntityName |
-| `usernameAttribute` | string |  | Name |  | Authentication::Custom Authentication | Username attribute of User Object |
-| `emailAttribute` | string |  | Email |  | Authentication::Custom Authentication | Email address attribute of User Object |
-| `sprintrapp` | string | Yes | 1 |  | Advanced::Project settings | This is generated automatically. You can find this ID in the Developer Portal > General Settings. |
-| `overrideFeedbackServerLocation` | string |  |  |  | Advanced::Project settings | You can configure a custom feedback server location, but Mendix recommends leaving this empty. |
-| `foreignObjectRendering` | boolean | Yes | false |  | Advanced::HTML2Canvas screenshot settings | Only enable this when you experience problems with creating screenshots. |
-| `scrollableAreaSelector` | string |  | .mx-scrollcontainer-fixed > .mx-scrollcontainer-middle > .mx-scrollcontainer-wrapper |  | Advanced::HTML2Canvas screenshot settings | If you use internal scrolling inside of a div container, screenshot feature might not work correctly. This allows you to specify this area with the CSS selector. |
-| `translation_Feedback` | textTemplate |  |  |  | Translation | Feedback |
-| `translation_Close` | textTemplate |  |  |  | Translation | Close |
-| `translation_Cancel` | textTemplate |  |  |  | Translation | Cancel |
-| `translation_Submit` | textTemplate |  |  |  | Translation | Submit |
-| `translation_Email_Address` | textTemplate |  |  |  | Translation | Email |
-| `translation_Subject` | textTemplate |  |  |  | Translation | Subject |
-| `translation_Description` | textTemplate |  |  |  | Translation | Description |
-| `translation_Attachment` | textTemplate |  |  |  | Translation | Attachment |
-| `translation_Done` | textTemplate |  |  |  | Translation | Done |
-| `translation_Enter_screenshot_mode` | textTemplate |  |  |  | Translation | Enter screenshot mode |
-| `translation_Upload_from_computer` | textTemplate |  |  |  | Translation | Upload from computer |
-| `translation_Take_screenshot` | textTemplate |  |  |  | Translation | Take screenshot |
-| `translation_Summarize_feedback_item` | textTemplate |  |  |  | Translation | Summarize your feedback... |
-| `translation_Add_as_many_details_as_you_can` | textTemplate |  |  |  | Translation | Add as many details as... |
-| `translation_Use_Screenshot_mode_to_take_a_snapshot` | textTemplate |  |  |  | Translation | Use Screenshot mode to... |
-| `translation_Your_email_address_is_optional` | textTemplate |  |  |  | Translation | Your email address is optional... |
-| `translation_Include_a_screenshot_of_the_current_page` | textTemplate |  |  |  | Translation | Include a screenshot... |
-| `translation_Screenshots_have_been_disabled_for_the_feedback_mode` | textTemplate |  |  |  | Translation | Screenshots have bee... |
-| `translation_Error` | textTemplate |  |  |  | Translation | Error |
-| `translation_Sending_feedback` | textTemplate |  |  |  | Translation | Sending... |
-| `translation_Feedback_submitted` | textTemplate |  |  |  | Translation | Thanks for sharing... |
-| `translation_Error_creating_a_screenshot` | textTemplate |  |  |  | Translation | Error creating a scr... |
-| `translation_Submit_Feedback_Error_Title` | textTemplate |  |  |  | Translation | Error title feedback |
-| `translation_Submit_Feedback_Error_Message` | textTemplate |  |  |  | Translation | Error message feedback |
+| `feedbackButtonAction` | action | Yes | FeedbackModule.ACT_Open_Feedback_Modal |  | Configuration::Feedback button action | The default on-click action is the 'ACT_Open_Feedback_Modal' nanoflow, which opens the Feedback Modal pop-up. |
+| `sprintrapp` | string | Yes | 1 |  | Configuration::Project settings | The App ID is added automatically by Studio Pro. You can find it in the Developer Portal under Your App > Settings > General. By overwriting the App ID you can send Feedback to another app. |
+| `showAdvancedSettings` | boolean | Yes | false |  | Configuration::Advanced settings | These options allow you to customize where the widget renders and how screenshots are captured when default behavior doesn't work as expected. |
+| `targetContainerSelector` | string | Yes | .mx-scrollcontainer-center |  | Configuration::Advanced settings | CSS selector for the container where the feedback widget should be rendered. Defaults to '.mx-scrollcontainer-center'. |
+| `foreignObjectRendering` | boolean | Yes | false |  | Configuration::Advanced settings | Only enable this when you experience problems with creating screenshots. This will enable the 'foreignObjectRendering' method which helps rendering complex HTML, including styles, SVGs, and embedded elements. |
+| `scrollableAreaSelector` | string |  | .mx-scrollcontainer-fixed > .mx-scrollcontainer-middle > .mx-scrollcontainer-wrapper |  | Configuration::Advanced settings | If your app doesn't use the default scrolling behavior in Studio Pro, the screenshot feature might not work correctly. Add a CSS selector to specify which element on your page scrolls the content. |
+| `title_label` | textTemplate |  |  |  | Customize button::Feedback and screenshot button labels | Feedback |
+| `feedbackStartButtonAriaLabel` | textTemplate |  |  |  | Customize button::Feedback and screenshot button labels | Web accessible aria label for the feedback start button. |
+| `take_screenshot_label` | textTemplate |  |  |  | Customize button::Feedback and screenshot button labels | Take screenshot |
+| `annotate_label` | textTemplate |  |  |  | Customize button::Feedback and screenshot button labels | Annotate |
+| `done_label` | textTemplate |  |  |  | Customize button::Feedback and screenshot button labels | Done |
+| `cancel_label` | textTemplate |  |  |  | Customize button::Feedback and screenshot button labels | Cancel |
+| `clear_label` | textTemplate |  |  |  | Customize button::Feedback and screenshot button labels | These button labels are only used by the Feedback Button, Take Screenshot and Annotation tool. If you would like to edit the button labels for the Feedback modal pop-up, please navigate to Feedback Module > USE_ME > Pages. |
+| `userDefinedButtonStyle` | enumeration | Yes | side | `side` \| `normal` \| `none` | Customize button::Feedback button styling | Choose how the feedback button renders on your apps page. If set to 'Do not render', the Feedback Button will not show to users visiting your app. |
+| `showInDesignMode` | boolean | Yes | true |  | Customize button::Feedback button styling | In Mendix Studio Pro you can show or hide the Feedback widget button from the page editor when using Design mode. |
 
 ---
 

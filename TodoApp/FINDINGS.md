@@ -24,3 +24,24 @@ Surprises met while building this app, and how each was verified.
   of sessions exceeded". `mxcli run clear-sessions` frees them; the e2e test signs out.
 - **With demo users off, admins need a way to add users**: added an Accounts menu
   item (Administration.Account_Overview, shown to administrators only).
+
+## Upgrade to Mendix 10.24.29
+
+- **`mx convert --in-place` takes the project directory**, not the .mpr. The result
+  was verified by comparing `_MetaData`'s version and schema hash with a fresh 10.24 project.
+- **10.24 refuses Java 11** (CE2513): the runtime is set to Java 21 in
+  `mdlsource/project-settings.mdl`.
+- **The converter removed the leading slash from the page URL** (10.x forbids it,
+  CE0899). `todo.mdl` now says `tasks` and passes a plain `check`, without `--no-check`.
+- **`marketplace diff` cannot build a baseline for the 9.x-era packages on 10.24**:
+  Administration 3.0.0, Atlas 3.x and WebActions 2.7.0 were built with Studio Pro
+  8.6/9.0, and `mx module-import` 10.24 refuses them. This project never changed those
+  modules, so they were updated with `--no-baseline`.
+- **Atlas_Core 3.22 brought its own module roles.** Without them, the layouts' account
+  widget fails mx check with CE2729 on `Atlas_Core.DS_Account_CurrentUser`. They are granted in
+  `mdlsource/user-roles.mdl`.
+- **The default test runner works on Java 21**, and the VAL_Task and entity-rule tests
+  are back in `todo.test.mdl`.
+- Remaining mx check warnings all come from Marketplace modules: page templates
+  (CE0635), Administration 4.x's optional granular roles (CW0029), and Atlas menu items
+  without an action (CW0055).

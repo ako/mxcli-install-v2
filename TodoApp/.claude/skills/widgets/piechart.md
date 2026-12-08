@@ -2,12 +2,16 @@
 
 - **Widget ID:** `com.mendix.widget.web.piechart.PieChart`
 - **Type:** PLUGGABLEWIDGET
-- **Version:** 4.0.3
+- **Version:** 6.2.0
 
 ## MDL Example
 
 ```sql
-PLUGGABLEWIDGET 'com.mendix.widget.web.piechart.PieChart' widget1
+PLUGGABLEWIDGET 'com.mendix.widget.web.piechart.PieChart' widget1 {
+  playground slot1 {
+    -- widgets for `playground`
+  }
+}
 ```
 
 ## Properties
@@ -19,9 +23,11 @@ PLUGGABLEWIDGET 'com.mendix.widget.web.piechart.PieChart' widget1
 | `seriesValueAttribute` | attribute | Yes |  |  | General::Data source | Value attribute |
 | `seriesSortAttribute` | attribute |  |  |  | General::Data source | Sort attribute |
 | `seriesSortOrder` | enumeration | Yes | asc | `asc` \| `desc` | General::Data source | Sort order |
-| `seriesColorAttribute` | textTemplate |  |  |  | General::Data source | Slice color |
+| `seriesColorAttribute` | expression |  |  |  | General::Data source | Slice color |
+| `seriesItemSelection` | selection | Yes |  |  | General::Data source | Selection type |
 | `enableAdvancedOptions` | boolean | Yes | false |  | General::General | Enable advanced options |
-| `enableDeveloperMode` | boolean | Yes | false |  | General::General | Enable developer mode |
+| `showPlaygroundSlot` | boolean | Yes | false |  | General::General | Show playground slot |
+| `playground` | widgets |  |  |  | General::General | Playground slot |
 | `showLegend` | boolean | Yes | true |  | General::General | Show legend |
 | `holeRadius` | integer | Yes | 0 |  | General::General | A percentage between 0 and 100 indicating the radius of the hole in the pie chart relative to the chart itself. Defaults to 0. |
 | `tooltipHoverText` | textTemplate |  |  |  | General::General | Tooltip hover text |
@@ -34,6 +40,12 @@ PLUGGABLEWIDGET 'com.mendix.widget.web.piechart.PieChart' widget1
 | `customLayout` | string |  |  |  | Advanced::Advanced | Custom layout |
 | `customConfigurations` | string |  |  |  | Advanced::Advanced | Custom configurations |
 | `customSeriesOptions` | string |  |  |  | Advanced::Advanced | Custom series options |
+
+## Child Slots (curly-brace blocks)
+
+| MDL keyword | Widget property |
+|-------------|----------------|
+| `playground` | `playground` |
 
 ---
 

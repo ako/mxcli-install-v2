@@ -1,0 +1,7 @@
+mdl 1;
+
+-- Module roles from Marketplace modules that the project's user roles need.
+-- Atlas_Core 3.22 introduced its own roles: the layouts' account widget calls
+-- Atlas_Core.DS_Account_CurrentUser, which only those roles may execute (CE2729).
+alter user role "Administrator" add module roles (Atlas_Core."Administrator");
+alter user role "User" add module roles (Atlas_Core."User");

@@ -2,12 +2,15 @@
 
 - **Widget ID:** `com.mendix.widget.web.barchart.BarChart`
 - **Type:** PLUGGABLEWIDGET
-- **Version:** 4.0.3
+- **Version:** 6.2.0
 
 ## MDL Example
 
 ```sql
 PLUGGABLEWIDGET 'com.mendix.widget.web.barchart.BarChart' widget1 {
+  playground slot1 {
+    -- widgets for `playground`
+  }
   series item1   -- one entry of `series`
 }
 ```
@@ -16,7 +19,7 @@ PLUGGABLEWIDGET 'com.mendix.widget.web.barchart.BarChart' widget1 {
 
 | Property | Type | Required | Default | Values / notes | Group | Description |
 |----------|------|----------|---------|----------------|-------|-------------|
-| `series` | object | Yes |  | list; 16 sub-properties below | General::Data source | Add one or more lines. The order influences how lines overlay one another: the first line (from the top) is drawn lowest and other lines are drawn on top of it. |
+| `series` | object | Yes |  | list; 18 sub-properties below | General::Data source | Add one or more lines. The order influences how lines overlay one another: the first line (from the top) is drawn lowest and other lines are drawn on top of it. |
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ `dataSet` | enumeration | Yes | static | `static` \| `dynamic` |  | Data set |
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ `staticDataSource` | datasource |  |  | list |  | Data points for a single line. |
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ `dynamicDataSource` | datasource |  |  | list |  | Data points for all lines which will be divided into single lines based on the Group by attribute value. |
@@ -30,11 +33,14 @@ PLUGGABLEWIDGET 'com.mendix.widget.web.barchart.BarChart' widget1 {
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ `aggregationType` | enumeration | Yes | none | `none` \| `count` \| `sum` \| `avg` \| `min` \| `max` \| `median` \| `mode` \| `first` \| `last` |  | Defines how data is aggregated when multiple Y values are available for a single X value |
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ `staticTooltipHoverText` | textTemplate |  |  |  |  | Tooltip hover text |
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ `dynamicTooltipHoverText` | textTemplate |  |  |  |  | Tooltip hover text |
-| &nbsp;&nbsp;&nbsp;&nbsp;↳ `barColor` | textTemplate |  |  |  |  | Color of the bar e.g. green, #00FF00, rgb(0,255,0) |
-| &nbsp;&nbsp;&nbsp;&nbsp;↳ `onClickAction` | action |  |  |  |  | On click action |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ `staticBarColor` | expression |  |  |  |  | Bar color |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ `dynamicBarColor` | expression |  |  |  |  | Bar color |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ `staticOnClickAction` | action |  |  |  |  | On click action |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ `dynamicOnClickAction` | action |  |  |  |  | On click action |
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ `customSeriesOptions` | string |  |  |  |  | Custom series options |
 | `enableAdvancedOptions` | boolean | Yes | false |  | General::General | Enable advanced options |
-| `enableDeveloperMode` | boolean | Yes | false |  | General::General | Enable developer mode |
+| `showPlaygroundSlot` | boolean | Yes | false |  | General::General | Show playground slot |
+| `playground` | widgets |  |  |  | General::General | Playground slot |
 | `xAxisLabel` | textTemplate |  |  |  | General::General | X axis label |
 | `yAxisLabel` | textTemplate |  |  |  | General::General | Y axis label |
 | `barmode` | enumeration | Yes | group | `group` \| `stack` | General::General | Bar format |
@@ -47,6 +53,12 @@ PLUGGABLEWIDGET 'com.mendix.widget.web.barchart.BarChart' widget1 {
 | `enableThemeConfig` | boolean | Yes | false |  | Advanced::Advanced | Enable theme folder config loading |
 | `customLayout` | string |  |  |  | Advanced::Advanced | Custom layout |
 | `customConfigurations` | string |  |  |  | Advanced::Advanced | Custom configurations |
+
+## Child Slots (curly-brace blocks)
+
+| MDL keyword | Widget property |
+|-------------|----------------|
+| `playground` | `playground` |
 
 ## Object Lists (repeating child entries)
 
@@ -69,8 +81,10 @@ Item properties:
 | `aggregationType` | primitive |
 | `staticTooltipHoverText` | texttemplate |
 | `dynamicTooltipHoverText` | texttemplate |
-| `barColor` | texttemplate |
-| `onClickAction` | action |
+| `staticBarColor` | expression |
+| `dynamicBarColor` | expression |
+| `staticOnClickAction` | action |
+| `dynamicOnClickAction` | action |
 | `customSeriesOptions` | primitive |
 
 ---

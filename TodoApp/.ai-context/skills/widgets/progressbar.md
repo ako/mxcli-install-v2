@@ -2,7 +2,7 @@
 
 - **Widget ID:** `com.mendix.widget.custom.progressbar.ProgressBar`
 - **Type:** PLUGGABLEWIDGET
-- **Version:** 3.1.0
+- **Version:** 3.2.2
 
 ## MDL Example
 
@@ -28,7 +28,7 @@ PLUGGABLEWIDGET 'com.mendix.widget.custom.progressbar.ProgressBar' widget1 {
 | `staticMaxValue` | integer | Yes | 100 |  | General::General | Maximum value |
 | `dynamicMaxValue` | attribute |  |  |  | General::General | Maximum value |
 | `expressionMaxValue` | expression |  |  |  | General::General | Maximum value |
-| `onClick` | action | Yes |  |  | General::Events | On click |
+| `onClick` | action |  |  |  | General::Events | On click |
 | `showLabel` | boolean | Yes | false |  | Progress Label::Progress Label | Show label |
 | `labelType` | enumeration | Yes | text | `text` \| `percentage` \| `custom` | Progress Label::Progress Label | Note: If the Size of the progress bar is set to "Small" in the Appearance tab, then text and percentage labels will be shown in a tooltip and custom labels will be ignored. |
 | `labelText` | textTemplate |  |  |  | Progress Label::Progress Label | Label text |

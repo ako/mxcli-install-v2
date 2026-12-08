@@ -2,7 +2,7 @@
 
 - **Widget ID:** `com.mendix.widget.web.image.Image`
 - **Type:** PLUGGABLEWIDGET
-- **Version:** 1.3.0
+- **Version:** 1.4.3
 
 ## MDL Example
 

@@ -2,7 +2,7 @@
 
 - **Widget ID:** `com.mendix.widget.web.dropdownsort.DropdownSort`
 - **Type:** PLUGGABLEWIDGET
-- **Version:** 1.1.0
+- **Version:** 3.11.10
 
 ## MDL Example
 
@@ -14,6 +14,10 @@ PLUGGABLEWIDGET 'com.mendix.widget.web.dropdownsort.DropdownSort' widget1
 
 | Property | Type | Required | Default | Values / notes | Group | Description |
 |----------|------|----------|---------|----------------|-------|-------------|
+| `linkedDs` | datasource | Yes |  | list | General::General | Datasource to sort |
+| `attributes` | object |  |  | list; 2 sub-properties below | General::General | Select the attributes that the end-user may use for sorting |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ `attribute` | attribute | Yes |  |  |  | Attribute |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ `caption` | textTemplate | Yes |  |  |  | Caption |
 | `emptyOptionCaption` | textTemplate |  |  |  | General::General | Empty option caption |
 | `screenReaderButtonCaption` | textTemplate |  |  |  | Accessibility::Accessibility | Assistive technology will read this upon reaching the sort order button. |
 | `screenReaderInputCaption` | textTemplate |  |  |  | Accessibility::Accessibility | Assistive technology will read this upon reaching the input element. |

@@ -2,7 +2,7 @@
 
 - **Widget ID:** `com.mendix.widget.web.timeline.Timeline`
 - **Type:** PLUGGABLEWIDGET
-- **Version:** 3.1.1
+- **Version:** 3.2.2
 
 ## MDL Example
 

@@ -2,7 +2,7 @@
 
 - **Widget ID:** `com.mendix.widget.web.datagriddatefilter.DatagridDateFilter`
 - **Type:** PLUGGABLEWIDGET
-- **Version:** 2.4.2
+- **Version:** 3.11.10
 
 ## MDL Example
 
@@ -14,7 +14,10 @@ PLUGGABLEWIDGET 'com.mendix.widget.web.datagriddatefilter.DatagridDateFilter' wi
 
 | Property | Type | Required | Default | Values / notes | Group | Description |
 |----------|------|----------|---------|----------------|-------|-------------|
-| `advanced` | boolean | Yes | false |  | General::General | Enable advanced options |
+| `attrChoice` | enumeration | Yes | auto | `auto` \| `linked` | General::General | Filter attributes |
+| `linkedDs` | datasource | Yes |  | list | General::General | Datasource to Filter |
+| `attributes` | object |  |  | list; 1 sub-properties below | General::General | Select the attributes that the end-user may use for filtering. |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ `attribute` | attribute | Yes |  |  |  | Attribute |
 | `defaultValue` | expression |  |  |  | General::General | Default value |
 | `defaultStartDate` | expression |  |  |  | General::General | Default start date |
 | `defaultEndDate` | expression |  |  |  | General::General | Default end date |

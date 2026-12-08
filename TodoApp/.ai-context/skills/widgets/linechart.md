@@ -2,12 +2,15 @@
 
 - **Widget ID:** `com.mendix.widget.web.linechart.LineChart`
 - **Type:** PLUGGABLEWIDGET
-- **Version:** 4.0.3
+- **Version:** 6.2.0
 
 ## MDL Example
 
 ```sql
 PLUGGABLEWIDGET 'com.mendix.widget.web.linechart.LineChart' widget1 {
+  playground slot1 {
+    -- widgets for `playground`
+  }
   line item1   -- one entry of `lines`
 }
 ```
@@ -16,7 +19,7 @@ PLUGGABLEWIDGET 'com.mendix.widget.web.linechart.LineChart' widget1 {
 
 | Property | Type | Required | Default | Values / notes | Group | Description |
 |----------|------|----------|---------|----------------|-------|-------------|
-| `lines` | object | Yes |  | list; 19 sub-properties below | General::Data source | Add one or more lines. The order influences how lines overlay one another: the first line (from the top) is drawn lowest and other lines are drawn on top of it. |
+| `lines` | object | Yes |  | list; 22 sub-properties below | General::Data source | Add one or more lines. The order influences how lines overlay one another: the first line (from the top) is drawn lowest and other lines are drawn on top of it. |
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ `dataSet` | enumeration | Yes | static | `static` \| `dynamic` |  | Data set |
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ `staticDataSource` | datasource |  |  | list |  | Data points for a single line. |
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ `dynamicDataSource` | datasource |  |  | list |  | Data points for all lines which will be divided into single lines based on the Group by attribute value. |
@@ -32,12 +35,16 @@ PLUGGABLEWIDGET 'com.mendix.widget.web.linechart.LineChart' widget1 {
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ `dynamicTooltipHoverText` | textTemplate |  |  |  |  | Tooltip hover text |
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ `interpolation` | enumeration | Yes | linear | `linear` \| `spline` |  | Interpolation |
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ `lineStyle` | enumeration | Yes | line | `line` \| `lineWithMarkers` \| `custom` |  | Line style |
-| &nbsp;&nbsp;&nbsp;&nbsp;↳ `lineColor` | textTemplate |  |  |  |  | Line color |
-| &nbsp;&nbsp;&nbsp;&nbsp;↳ `markerColor` | textTemplate |  |  |  |  | Marker color |
-| &nbsp;&nbsp;&nbsp;&nbsp;↳ `onClickAction` | action |  |  |  |  | On click action |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ `staticLineColor` | expression |  |  |  |  | Line color |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ `dynamicLineColor` | expression |  |  |  |  | Line color |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ `staticMarkerColor` | expression |  |  |  |  | Marker color |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ `dynamicMarkerColor` | expression |  |  |  |  | Marker color |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ `staticOnClickAction` | action |  |  |  |  | On click action |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ `dynamicOnClickAction` | action |  |  |  |  | On click action |
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ `customSeriesOptions` | string |  |  |  |  | Custom series options |
 | `enableAdvancedOptions` | boolean | Yes | false |  | General::General | Enable advanced options |
-| `enableDeveloperMode` | boolean | Yes | false |  | General::General | Enable developer mode |
+| `showPlaygroundSlot` | boolean | Yes | false |  | General::General | Show playground slot |
+| `playground` | widgets |  |  |  | General::General | Playground slot |
 | `xAxisLabel` | textTemplate |  |  |  | General::General | X axis label |
 | `yAxisLabel` | textTemplate |  |  |  | General::General | Y axis label |
 | `showLegend` | boolean | Yes | true |  | General::General | Show legend |
@@ -49,6 +56,12 @@ PLUGGABLEWIDGET 'com.mendix.widget.web.linechart.LineChart' widget1 {
 | `enableThemeConfig` | boolean | Yes | false |  | Advanced::Advanced | Enable theme folder config loading |
 | `customLayout` | string |  |  |  | Advanced::Advanced | Custom layout |
 | `customConfigurations` | string |  |  |  | Advanced::Advanced | Custom configurations |
+
+## Child Slots (curly-brace blocks)
+
+| MDL keyword | Widget property |
+|-------------|----------------|
+| `playground` | `playground` |
 
 ## Object Lists (repeating child entries)
 
@@ -73,9 +86,12 @@ Item properties:
 | `dynamicTooltipHoverText` | texttemplate |
 | `interpolation` | primitive |
 | `lineStyle` | primitive |
-| `lineColor` | texttemplate |
-| `markerColor` | texttemplate |
-| `onClickAction` | action |
+| `staticLineColor` | expression |
+| `dynamicLineColor` | expression |
+| `staticMarkerColor` | expression |
+| `dynamicMarkerColor` | expression |
+| `staticOnClickAction` | action |
+| `dynamicOnClickAction` | action |
 | `customSeriesOptions` | primitive |
 
 ---

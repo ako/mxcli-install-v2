@@ -1,6 +1,6 @@
 ---
 name: widgets
-description: "The pluggable and custom widgets installed in THIS project and how to write them in MDL — Badge, Badge button, Area chart, Bar chart, Bubble chart, Column chart, Heat map, Line chart, Pie chart, Time series, Maps, Progress Bar and 27 more. Use before placing any PLUGGABLEWIDGET or CUSTOMWIDGET on a page, or when a widget's property names, enumeration values or child blocks need checking."
+description: "The pluggable and custom widgets installed in THIS project and how to write them in MDL — Badge, Badge button, Area chart, Bar chart, Bubble chart, Column chart, Custom chart, Heat map, Line chart, Pie chart, Time series, Chart playground and 30 more. Use before placing any PLUGGABLEWIDGET or CUSTOMWIDGET on a page, or when a widget's property names, enumeration values or child blocks need checking."
 ---
 
 # Widgets in this project
@@ -14,34 +14,37 @@ this page.
 |--------|------|-----------|--------------|-------|
 | `PLUGGABLEWIDGET` | [BADGE](badge.md) | `com.mendix.widget.custom.badge.Badge` | Badge | 3 |
 | `PLUGGABLEWIDGET` | [BADGEBUTTON](badgebutton.md) | `com.mendix.widget.custom.badgebutton.BadgeButton` | Badge button | 3 |
-| `PLUGGABLEWIDGET` | [AREACHART](areachart.md) | `com.mendix.widget.web.areachart.AreaChart` | Area chart | 14 |
-| `PLUGGABLEWIDGET` | [BARCHART](barchart.md) | `com.mendix.widget.web.barchart.BarChart` | Bar chart | 15 |
-| `PLUGGABLEWIDGET` | [BUBBLECHART](bubblechart.md) | `com.mendix.widget.web.bubblechart.BubbleChart` | Bubble chart | 14 |
-| `PLUGGABLEWIDGET` | [COLUMNCHART](columnchart.md) | `com.mendix.widget.web.columnchart.ColumnChart` | Column chart | 15 |
-| `PLUGGABLEWIDGET` | [HEATMAP](heatmap.md) | `com.mendix.widget.web.heatmap.HeatMap` | Heat map | 28 |
-| `PLUGGABLEWIDGET` | [LINECHART](linechart.md) | `com.mendix.widget.web.linechart.LineChart` | Line chart | 14 |
-| `PLUGGABLEWIDGET` | [PIECHART](piechart.md) | `com.mendix.widget.web.piechart.PieChart` | Pie chart | 20 |
-| `PLUGGABLEWIDGET` | [TIMESERIES](timeseries.md) | `com.mendix.widget.web.timeseries.TimeSeries` | Time series | 16 |
+| `PLUGGABLEWIDGET` | [AREACHART](areachart.md) | `com.mendix.widget.web.areachart.AreaChart` | Area chart | 15 |
+| `PLUGGABLEWIDGET` | [BARCHART](barchart.md) | `com.mendix.widget.web.barchart.BarChart` | Bar chart | 16 |
+| `PLUGGABLEWIDGET` | [BUBBLECHART](bubblechart.md) | `com.mendix.widget.web.bubblechart.BubbleChart` | Bubble chart | 15 |
+| `PLUGGABLEWIDGET` | [COLUMNCHART](columnchart.md) | `com.mendix.widget.web.columnchart.ColumnChart` | Column chart | 16 |
+| `PLUGGABLEWIDGET` | [CUSTOMCHART](customchart.md) | `com.mendix.widget.web.customchart.CustomChart` | Custom chart | 20 |
+| `PLUGGABLEWIDGET` | [HEATMAP](heatmap.md) | `com.mendix.widget.web.heatmap.HeatMap` | Heat map | 29 |
+| `PLUGGABLEWIDGET` | [LINECHART](linechart.md) | `com.mendix.widget.web.linechart.LineChart` | Line chart | 15 |
+| `PLUGGABLEWIDGET` | [PIECHART](piechart.md) | `com.mendix.widget.web.piechart.PieChart` | Pie chart | 22 |
+| `PLUGGABLEWIDGET` | [TIMESERIES](timeseries.md) | `com.mendix.widget.web.timeseries.TimeSeries` | Time series | 17 |
+| `PLUGGABLEWIDGET` | [CHARTPLAYGROUND](chartplayground.md) | `com.mendix.widget.web.chartplayground.ChartPlayground` | Chart playground | 0 |
 | `PLUGGABLEWIDGET` | [MAPS](maps.md) | `com.mendix.widget.custom.Maps.Maps` | Maps | 23 |
 | `PLUGGABLEWIDGET` | [PROGRESSBAR](progressbar.md) | `com.mendix.widget.custom.progressbar.ProgressBar` | Progress Bar | 15 |
 | `PLUGGABLEWIDGET` | [PROGRESSCIRCLE](progresscircle.md) | `com.mendix.widget.custom.progresscircle.ProgressCircle` | Progress circle | 15 |
 | `PLUGGABLEWIDGET` | [RANGESLIDER](rangeslider.md) | `com.mendix.widget.custom.RangeSlider.RangeSlider` | Range Slider | 26 |
 | `PLUGGABLEWIDGET` | [SLIDER](slider.md) | `com.mendix.widget.custom.slider.Slider` | Slider | 24 |
-| `PLUGGABLEWIDGET` | [SPRINTRFEEDBACK](sprintrfeedback.md) | `SprintrFeedbackWidget.SprintrFeedback` | Feedback | 38 |
+| `PLUGGABLEWIDGET` | [SPRINTRFEEDBACK](sprintrfeedback.md) | `SprintrFeedbackWidget.SprintrFeedback` | Feedback | 15 |
 | `PLUGGABLEWIDGET` | [STARRATING](starrating.md) | `com.mendix.widget.custom.starrating.StarRating` | Rating | 6 |
 | `PLUGGABLEWIDGET` | [SWITCH](switch.md) | `com.mendix.widget.custom.switch.Switch` | Switch | 2 |
-| `PLUGGABLEWIDGET` | [NATIVEFEEDBACK](nativefeedback.md) | `com.mendix.widget.native.feedback.Feedback` | Feedback | 0 |
+| `PLUGGABLEWIDGET` | [NATIVEFEEDBACK](nativefeedback.md) | `com.mendix.widget.native.feedback.Feedback` | Feedback | 14 |
 | `PLUGGABLEWIDGET` | [ACCESSIBILITYHELPER](accessibilityhelper.md) | `com.mendix.widget.web.accessibilityhelper.AccessibilityHelper` | Accessibility helper | 3 |
 | `PLUGGABLEWIDGET` | [ACCORDION](accordion.md) | `com.mendix.widget.web.accordion.Accordion` | Accordion | 10 |
 | `PLUGGABLEWIDGET` | [BARCODESCANNER](barcodescanner.md) | `com.mendix.widget.web.barcodescanner.BarcodeScanner` | Barcode Scanner | 7 |
-| `PLUGGABLEWIDGET` | [DATAGRID](datagrid.md) | `com.mendix.widget.web.datagrid.Datagrid` | Data grid 2 | 25 |
-| `PLUGGABLEWIDGET` | [DATAGRIDDATEFILTER](datagriddatefilter.md) | `com.mendix.widget.web.datagriddatefilter.DatagridDateFilter` | Date filter | 14 |
-| `PLUGGABLEWIDGET` | [DATAGRIDDROPDOWNFILTER](datagriddropdownfilter.md) | `com.mendix.widget.web.datagriddropdownfilter.DatagridDropdownFilter` | Drop-down filter | 9 |
-| `PLUGGABLEWIDGET` | [DATAGRIDNUMBERFILTER](datagridnumberfilter.md) | `com.mendix.widget.web.datagridnumberfilter.DatagridNumberFilter` | Number filter | 10 |
-| `PLUGGABLEWIDGET` | [DATAGRIDTEXTFILTER](datagridtextfilter.md) | `com.mendix.widget.web.datagridtextfilter.DatagridTextFilter` | Text filter | 10 |
-| `PLUGGABLEWIDGET` | [DROPDOWNSORT](dropdownsort.md) | `com.mendix.widget.web.dropdownsort.DropdownSort` | Drop-down sort | 3 |
+| `PLUGGABLEWIDGET` | [COMBOBOX](combobox.md) | `com.mendix.widget.web.combobox.Combobox` | Combo box | 52 |
+| `PLUGGABLEWIDGET` | [DATAGRID](datagrid.md) | `com.mendix.widget.web.datagrid.Datagrid` | Data grid 2 | 58 |
+| `PLUGGABLEWIDGET` | [DATAGRIDDATEFILTER](datagriddatefilter.md) | `com.mendix.widget.web.datagriddatefilter.DatagridDateFilter` | Date filter | 16 |
+| `PLUGGABLEWIDGET` | [DATAGRIDDROPDOWNFILTER](datagriddropdownfilter.md) | `com.mendix.widget.web.datagriddropdownfilter.DatagridDropdownFilter` | Drop-down filter | 25 |
+| `PLUGGABLEWIDGET` | [DATAGRIDNUMBERFILTER](datagridnumberfilter.md) | `com.mendix.widget.web.datagridnumberfilter.DatagridNumberFilter` | Number filter | 12 |
+| `PLUGGABLEWIDGET` | [DATAGRIDTEXTFILTER](datagridtextfilter.md) | `com.mendix.widget.web.datagridtextfilter.DatagridTextFilter` | Text filter | 12 |
+| `PLUGGABLEWIDGET` | [DROPDOWNSORT](dropdownsort.md) | `com.mendix.widget.web.dropdownsort.DropdownSort` | Drop-down sort | 5 |
 | `PLUGGABLEWIDGET` | [FIELDSET](fieldset.md) | `com.mendix.widget.web.fieldset.Fieldset` | Fieldset | 2 |
-| `PLUGGABLEWIDGET` | [GALLERY](gallery.md) | `com.mendix.widget.web.gallery.Gallery` | Gallery | 20 |
+| `PLUGGABLEWIDGET` | [GALLERY](gallery.md) | `com.mendix.widget.web.gallery.Gallery` | Gallery | 45 |
 | `PLUGGABLEWIDGET` | [HTMLELEMENT](htmlelement.md) | `com.mendix.widget.web.htmlelement.HTMLElement` | HTML Element | 11 |
 | `PLUGGABLEWIDGET` | [IMAGE](image.md) | `com.mendix.widget.web.image.Image` | Image | 17 |
 | `PLUGGABLEWIDGET` | [LANGUAGESELECTOR](languageselector.md) | `com.mendix.widget.web.languageselector.LanguageSelector` | Language selector | 5 |
@@ -49,7 +52,7 @@ this page.
 | `PLUGGABLEWIDGET` | [SELECTIONHELPER](selectionhelper.md) | `com.mendix.widget.web.selectionhelper.SelectionHelper` | Selection helper | 5 |
 | `PLUGGABLEWIDGET` | [TIMELINE](timeline.md) | `com.mendix.widget.web.timeline.Timeline` | Timeline | 18 |
 | `PLUGGABLEWIDGET` | [TOOLTIP](tooltip.md) | `com.mendix.widget.web.tooltip.Tooltip` | Tooltip | 7 |
-| `PLUGGABLEWIDGET` | [TREENODE](treenode.md) | `com.mendix.widget.web.treenode.TreeNode` | Tree node | 13 |
+| `PLUGGABLEWIDGET` | [TREENODE](treenode.md) | `com.mendix.widget.web.treenode.TreeNode` | Tree node | 16 |
 | `PLUGGABLEWIDGET` | [VIDEOPLAYER](videoplayer.md) | `com.mendix.widget.web.videoplayer.VideoPlayer` | Video Player | 14 |
 
 ## Usage in MDL
