@@ -1,9 +1,16 @@
 mdl 1;
 
-create module "Todo";
+-- Apply with: ./mxcli exec --no-check mdlsource/todo.mdl -p TodoApp.mpr
+-- Mendix 9.x requires a page URL to start with '/' (CE0560 otherwise), but
+-- mxcli's MDL122 refuses the slash for every version (it is only wrong from
+-- Mendix 10 on). Until mxcli gates MDL122 by version, the plain `exec`/`check`
+-- refuse this script on Task_Overview's URL alone; everything else checks clean.
+
+/** Personal todo lists: each user keeps their own tasks, marks them done and removes them. */
+create or modify module "Todo";
 
 /** How urgent a task is. */
-create or modify enumeration Todo."Priority" (
+create or modify enumeration Todo."ENUM_Priority" (
   "Low" 'Low',
   "Medium" 'Medium',
   "High" 'High'
@@ -18,8 +25,10 @@ create or modify persistent entity Todo."Task" (
   /** Optional details. */
   "Notes": String(2000),
   "DueDate": DateTime,
-  "Priority": Enumeration(Todo."Priority") default 'Medium',
-  "IsDone": Boolean default false
+  "Priority": Enumeration(Todo."ENUM_Priority") default 'Medium',
+  "IsDone": Boolean default false,
+  /** The user who created the task; access rules limit each user to their own tasks. */
+  owner: AutoOwner
 );
 
 /** Creates a new, unsaved task. */
@@ -46,6 +55,41 @@ begin
   delete $Task refresh;
 end;
 
+/** Checks a task before it is saved; shows a message on each invalid field. */
+create or modify microflow Todo."VAL_Task" (
+  $Task: Todo."Task"
+)
+returns Boolean as $IsValid
+begin
+  declare $IsValid Boolean = true;
+  @caption 'Title missing?'
+  if trim($Task/Title) = '' then
+    set $IsValid = false;
+    validation feedback $Task/Title message 'Please enter a title.';
+  end if;
+  return $IsValid;
+end;
+
+/** Saves a task. */
+create or modify microflow Todo."SUB_Task_Save" (
+  $Task: Todo."Task"
+)
+begin
+  commit $Task with events refresh;
+end;
+
+/** Save button on the task popup: validates, saves and closes the popup. */
+create or modify microflow Todo."ACT_Task_Save" (
+  $Task: Todo."Task"
+)
+begin
+  $IsValid = call microflow Todo."VAL_Task"(Task = $Task);
+  if $IsValid then
+    call microflow Todo."SUB_Task_Save"(Task = $Task);
+    close page;
+  end if;
+end;
+
 /** New task button: creates a task and opens it for editing. */
 create or modify microflow Todo."ACT_Task_New" ()
 begin
@@ -69,6 +113,7 @@ begin
   call microflow Todo."SUB_Task_Delete"(Task = $Task);
 end;
 
+/** Popup to create or edit one task; opened from the todo list by New task and Edit. */
 create or modify page Todo."Task_NewEdit" folder 'Pages'
 (
   params: ( $Task: Todo."Task" ),
@@ -87,7 +132,7 @@ create or modify page Todo."Task_NewEdit" folder 'Pages'
           checkbox cbDone (label: 'Done', attribute: "IsDone")
 
           footer {
-            actionbutton btnSave (caption: 'Save', action: save changes, buttonstyle: success)
+            actionbutton btnSave (caption: 'Save', action: call microflow Todo."ACT_Task_Save"(Task = $Task), buttonstyle: success)
             actionbutton btnCancel (caption: 'Cancel', action: cancel changes)
           }
         }
@@ -96,9 +141,11 @@ create or modify page Todo."Task_NewEdit" folder 'Pages'
   }
 };
 
+/** The signed-in user's todo list and the app's home page: open tasks first, by due date. */
 create or modify page Todo."Task_Overview" folder 'Pages'
 (
   title: 'My todo list',
+  url: '/tasks',
   layout: MyFirstModule.App_Default
 )
 {
@@ -135,14 +182,17 @@ create or modify navigation Responsive
   menu item 'Todo list' ( OnClick: show page Todo."Task_Overview", Icon: glyph 57377 )
 };
 
-create or modify module role Todo."User" description 'Can manage todo tasks';
-grant read *, write * on entity Todo."Task" to Todo."User";
-grant execute on microflow Todo."ACT_Task_New" to Todo."User";
-grant execute on microflow Todo."ACT_Task_ToggleDone" to Todo."User";
-grant execute on microflow Todo."ACT_Task_Delete" to Todo."User";
-grant view on page Todo."Task_Overview" to Todo."User";
-grant view on page Todo."Task_NewEdit" to Todo."User";
-alter user role "Administrator" add module roles (Todo."User");
+create or modify module role Todo."User" description 'Can manage their own todo tasks';
+create or modify module role Todo."Administrator" description 'Administrators: can manage their own todo tasks';
+grant read *, write * on entity Todo."Task" to Todo."User" where [System.owner = '[%CurrentUser%]'];
+grant read *, write * on entity Todo."Task" to Todo."Administrator" where [System.owner = '[%CurrentUser%]'];
+grant execute on microflow Todo."ACT_Task_New" to Todo."User", Todo."Administrator";
+grant execute on microflow Todo."ACT_Task_Save" to Todo."User", Todo."Administrator";
+grant execute on microflow Todo."ACT_Task_ToggleDone" to Todo."User", Todo."Administrator";
+grant execute on microflow Todo."ACT_Task_Delete" to Todo."User", Todo."Administrator";
+grant view on page Todo."Task_Overview" to Todo."User", Todo."Administrator";
+grant view on page Todo."Task_NewEdit" to Todo."User", Todo."Administrator";
+alter user role "Administrator" add module roles (Todo."Administrator");
 alter user role "User" add module roles (Todo."User");
 
-alter app security ( SecurityLevel: prototype );
+alter app security ( SecurityLevel: production, EnableDemoUsers: false );

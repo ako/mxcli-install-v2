@@ -1,0 +1,26 @@
+mdl 1;
+
+/** Template module from mxcli new: holds the app's own layout and images. */
+create or modify module "MyFirstModule";
+
+/** Images used by the app's pages and layouts; empty so far. */
+create or modify image collection MyFirstModule.Images;
+
+/** The app's default page layout: Atlas top bar with the main menu and language selector, and a main content area. Pages place their content in its Main placeholder. */
+create or modify layout MyFirstModule.App_Default (
+  layouttype: 'Responsive',
+  class: 'layout-atlas layout-atlas-responsive-topbar'
+) {
+  scrollcontainer layoutContainer {
+    region top (Class: 'region-topbar') {
+      container topbarContent (Class: 'topbar-content') {
+        menubar mainMenu (Profile: 'Responsive')
+        snippetcall languageSelector (Snippet: Atlas_Core.LanguageSelectorWidget)
+      }
+    }
+    region center (Class: 'region-content') {
+      placeholder Main
+    }
+  }
+};
+
