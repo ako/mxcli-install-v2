@@ -64,10 +64,11 @@ Surprises met while building this app, and how each was verified.
   available, Strict mode is on (lint SEC005).
 - **The old string behaviour is still on** (deprecation CW0700). The flag is
   `EnableNewStringBehavior` in `Forms$WebUIProjectSettingsPart`, and mxcli's
-  `alter settings` cannot set it yet.
+  `alter settings` cannot set it yet. ako/mxcli#2942.
 - **The first `run --local` after the conversion failed** with "The database has to be
   updated": the runtime ran 7 sync commands, saw that a sync was still needed, and shut down.
-  Starting it a second time worked.
+  Starting it a second time worked. Already fixed upstream (ako/mxcli#2706), after the
+  nightly used here was built.
 - **React client and the browser test**: the empty Combo box's input is 0px wide in the
   React client, so the test clicks its container. CE0582 (static image not supported) is in
   an Atlas_Web_Content page template, which is never rendered.
