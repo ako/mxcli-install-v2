@@ -180,6 +180,7 @@ create or modify navigation Responsive
   home page Todo."Task_Overview"
 {
   menu item 'Todo list' ( OnClick: show page Todo."Task_Overview", Icon: glyph 57377 )
+  menu item 'Accounts' ( OnClick: show page Administration.Account_Overview )
 };
 
 create or modify module role Todo."User" description 'Can manage their own todo tasks';

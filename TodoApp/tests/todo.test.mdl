@@ -1,0 +1,55 @@
+
+/**
+ * @test A new task is open, Medium priority and numbered
+ * @expect $Task/IsDone = false and $Task/Priority = Todo.ENUM_Priority.Medium and $Task/TaskNumber > 0
+ */
+$Task = call microflow Todo.SUB_Task_Create();
+/
+
+/**
+ * @test Two new tasks get different task numbers
+ * @expect $First/TaskNumber != $Second/TaskNumber
+ */
+$First = call microflow Todo.SUB_Task_Create();
+$Second = call microflow Todo.SUB_Task_Create();
+/
+
+/**
+ * @test SUB_Task_ToggleDone marks an open task done and saves it
+ * @expect $Task/IsDone = true and count($Saved) = 1
+ */
+$Task = create Todo.Task (Title = 'mxtest toggle once');
+commit $Task with events;
+call microflow Todo.SUB_Task_ToggleDone(Task = $Task);
+retrieve $Saved from Todo.Task where Title = 'mxtest toggle once' and IsDone = true;
+/
+
+/**
+ * @test SUB_Task_ToggleDone twice puts the task back to open
+ * @expect $Task/IsDone = false
+ */
+$Task = create Todo.Task (Title = 'mxtest toggle twice');
+commit $Task with events;
+call microflow Todo.SUB_Task_ToggleDone(Task = $Task);
+call microflow Todo.SUB_Task_ToggleDone(Task = $Task);
+/
+
+/**
+ * @test SUB_Task_Save stores a valid task
+ * @expect count($Saved) = 1
+ */
+$Task = create Todo.Task (Title = 'mxtest save');
+call microflow Todo.SUB_Task_Save(Task = $Task);
+retrieve $Saved from Todo.Task where Title = 'mxtest save';
+/
+
+/**
+ * @test SUB_Task_Delete removes the task from the database
+ * @expect count($Before) = 1 and count($After) = 0
+ */
+$Task = create Todo.Task (Title = 'mxtest delete');
+commit $Task with events;
+retrieve $Before from Todo.Task where Title = 'mxtest delete';
+call microflow Todo.SUB_Task_Delete(Task = $Task);
+retrieve $After from Todo.Task where Title = 'mxtest delete';
+/
