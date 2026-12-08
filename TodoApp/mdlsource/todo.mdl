@@ -11,6 +11,8 @@ create or modify enumeration Todo."Priority" (
 
 /** One item on the todo list. */
 create or modify persistent entity Todo."Task" (
+  /** Sequential task number; the entity's business key. */
+  "TaskNumber": AutoNumber default 1 not null error message 'Task number is required.' unique error message 'Task number must be unique.',
   /** What needs to be done. */
   "Title": String(200) not null error message 'Please enter a title.',
   /** Optional details. */
@@ -20,13 +22,51 @@ create or modify persistent entity Todo."Task" (
   "IsDone": Boolean default false
 );
 
-/** Flips a task between open and done. */
+/** Creates a new, unsaved task. */
+create or modify microflow Todo."SUB_Task_Create" ()
+returns Todo."Task" as $Task
+begin
+  $Task = create Todo."Task";
+  return $Task;
+end;
+
+/** Flips a task between open and done and saves it. */
+create or modify microflow Todo."SUB_Task_ToggleDone" (
+  $Task: Todo."Task"
+)
+begin
+  change $Task ("IsDone" = not($Task/IsDone)) commit refresh;
+end;
+
+/** Deletes a task. */
+create or modify microflow Todo."SUB_Task_Delete" (
+  $Task: Todo."Task"
+)
+begin
+  delete $Task refresh;
+end;
+
+/** New task button: creates a task and opens it for editing. */
+create or modify microflow Todo."ACT_Task_New" ()
+begin
+  $Task = call microflow Todo."SUB_Task_Create"();
+  show page Todo."Task_NewEdit"(Task = $Task);
+end;
+
+/** Done / Undo button. */
 create or modify microflow Todo."ACT_Task_ToggleDone" (
   $Task: Todo."Task"
 )
 begin
-  change $Task ("IsDone" = not($Task/IsDone));
-  commit $Task refresh;
+  call microflow Todo."SUB_Task_ToggleDone"(Task = $Task);
+end;
+
+/** Delete button. */
+create or modify microflow Todo."ACT_Task_Delete" (
+  $Task: Todo."Task"
+)
+begin
+  call microflow Todo."SUB_Task_Delete"(Task = $Task);
 end;
 
 create or modify page Todo."Task_NewEdit" folder 'Pages'
@@ -66,7 +106,7 @@ create or modify page Todo."Task_Overview" folder 'Pages'
     row {
       column (desktopwidth: 12) {
         dynamictext heading (content: 'My todo list', rendermode: H2)
-        actionbutton btnNew (caption: 'New task', action: create object Todo."Task" then show page Todo."Task_NewEdit", buttonstyle: primary)
+        actionbutton btnNew (caption: 'New task', action: call microflow Todo."ACT_Task_New", buttonstyle: primary)
         listview lvTask (datasource: database from Todo."Task" sort by "IsDone" asc, "DueDate" asc, PageSize: 20) {
           layoutgrid taskGrid {
             row {
@@ -77,7 +117,7 @@ create or modify page Todo."Task_Overview" folder 'Pages'
               column (desktopwidth: 4) {
                 actionbutton btnToggle (caption: 'Done / Undo', action: call microflow Todo."ACT_Task_ToggleDone"(Task = $currentObject), buttonstyle: success)
                 actionbutton btnEdit (caption: 'Edit', action: show page Todo."Task_NewEdit"(Task = $currentObject))
-                actionbutton btnDelete (caption: 'Delete', action: delete, buttonstyle: danger)
+                actionbutton btnDelete (caption: 'Delete', action: call microflow Todo."ACT_Task_Delete"(Task = $currentObject), buttonstyle: danger)
               }
             }
           }
@@ -96,9 +136,13 @@ create or modify navigation Responsive
 };
 
 create or modify module role Todo."User" description 'Can manage todo tasks';
-grant create, delete, read *, write * on entity Todo."Task" to Todo."User";
+grant read *, write * on entity Todo."Task" to Todo."User";
+grant execute on microflow Todo."ACT_Task_New" to Todo."User";
 grant execute on microflow Todo."ACT_Task_ToggleDone" to Todo."User";
+grant execute on microflow Todo."ACT_Task_Delete" to Todo."User";
 grant view on page Todo."Task_Overview" to Todo."User";
 grant view on page Todo."Task_NewEdit" to Todo."User";
 alter user role "Administrator" add module roles (Todo."User");
 alter user role "User" add module roles (Todo."User");
+
+alter app security ( SecurityLevel: prototype );
